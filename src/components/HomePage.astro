@@ -1,0 +1,241 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight, ArrowUpRight, Play } from "@lucide/astro";
+import Base from "@/layouts/Base.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import Monogram from "@/components/Monogram.astro";
+import NewsletterForm from "@/components/NewsletterForm";
+import MobileNav from "@/components/MobileNav";
+import { ui, languages, formatDate, type Lang } from "@/i18n/ui";
+import { site, featured, interviews, analyses, shorts } from "@/data/content";
+import featuredImg from "@/assets/featured.jpeg";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT as string | undefined;
+
+const navLinks = [
+  { href: "#wywiady", label: t.nav.interviews },
+  { href: "#wideo", label: t.nav.video },
+  { href: "#newsletter", label: t.nav.newsletter },
+  { href: "#wspolpraca", label: t.nav.collab },
+];
+const langLinks = (Object.keys(languages) as Lang[]).map((l) => ({
+  href: l === "pl" ? "/" : `/${l}/`,
+  label: languages[l],
+  active: l === lang,
+}));
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+const nlProps = {
+  placeholder: t.nlPlaceholder,
+  cta: t.nlCta,
+  invalid: t.nlInvalid,
+  redirect: t.nlRedirect,
+  fallbackUrl: site.newsletterUrl,
+  endpoint,
+};
+---
+
+<Base lang={lang} title={`${site.name} ${site.nameAccent} — ${t.tagline}`} description={t.metaDescription}>
+  <div class="mx-auto max-w-[1180px] bg-white shadow-[0_1px_0_rgba(0,0,0,.04),0_24px_60px_-30px_rgba(0,0,0,.25)] md:my-8 md:overflow-hidden md:rounded-lg">
+    <!-- ===== Masthead + hero ===== -->
+    <header class="bg-ink text-white">
+      <div class="flex items-center justify-between gap-6 border-b border-white/15 px-5 py-5 md:mx-10 md:px-0 md:py-6">
+        <a href={lang === "pl" ? "/" : "/en/"} class="group leading-none" aria-label={`${site.name} ${site.nameAccent}`}>
+          <span class="block font-serif text-[26px] font-bold tracking-tight uppercase md:text-[30px]">
+            {site.name} <span class="text-eu">{site.nameAccent}</span>
+          </span>
+          <span class="kicker mt-1.5 block text-[10.5px] tracking-[0.14em] text-eu">{ui.pl.tagline}</span>
+        </a>
+
+        <nav aria-label="Main" class="hidden items-center gap-7 md:flex">
+          <ul class="flex items-center gap-6 font-condensed text-[17px]">
+            {navLinks.map((l) => (
+              <li>
+                <a href={l.href} class="relative py-1 text-white/90 transition-colors hover:text-white after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-eu after:transition-transform hover:after:scale-x-100">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="flex items-center gap-2 font-condensed text-[15px]">
+            {langLinks.map((l, i) => (
+              <>
+                {i > 0 && <span class="text-white/30" aria-hidden="true">|</span>}
+                <a
+                  href={l.href}
+                  hreflang={l.label.toLowerCase()}
+                  aria-current={l.active ? "page" : undefined}
+                  class:list={[l.active ? "font-bold text-white underline decoration-2 underline-offset-[6px]" : "text-white/55 hover:text-white"]}
+                >{l.label}</a>
+              </>
+            ))}
+          </div>
+        </nav>
+        <MobileNav client:media="(max-width: 767px)" label={t.menu} links={navLinks} langLinks={langLinks} />
+      </div>
+
+      <section id="main" class="grid gap-8 px-5 pt-6 pb-10 md:mx-10 md:grid-cols-[1.12fr_1fr] md:gap-10 md:px-0 md:pt-8 md:pb-12" aria-labelledby="hero-title">
+        <a href={featured.url} {...ext} class="group relative block overflow-hidden rounded-sm" tabindex="-1" aria-hidden="true">
+          <Image
+            src={featuredImg}
+            alt=""
+            widths={[480, 720, 960, 1280]}
+            sizes="(min-width: 768px) 560px, 100vw"
+            loading="eager"
+            fetchpriority="high"
+            class="aspect-[16/10] h-full w-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+          <span class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></span>
+        </a>
+
+        <div class="flex flex-col justify-center">
+          <p class="kicker inline-flex w-fit items-center gap-1.5 rounded-[3px] bg-eu px-2 py-1 text-[11.5px] text-white">
+            {t.latest} <span aria-hidden="true">•</span> {featured.readingMinutes} {t.minRead}
+          </p>
+          <h1 id="hero-title" class="mt-4 font-serif text-[30px] leading-[1.12] font-semibold tracking-[-0.01em] text-balance md:text-[38px]">
+            <a href={featured.url} {...ext} class="decoration-eu decoration-2 underline-offset-4 hover:underline">{featured.title}</a>
+          </h1>
+          <p class="mt-3 font-condensed text-[15px] text-white/70">
+            {featured.person}, {featured.affiliation} · <time datetime={featured.date}>{formatDate(featured.date, lang)}</time>
+          </p>
+          <ul class="mt-5 space-y-2.5 text-[15px] leading-snug text-white/85">
+            {featured.points.map((p) => (
+              <li class="flex gap-3">
+                <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-eu" aria-hidden="true"></span>{p}
+              </li>
+            ))}
+          </ul>
+          <a href={featured.url} {...ext} class="group/cta mt-7 inline-flex h-11 w-fit items-center gap-2 rounded-[5px] bg-eu px-5 font-condensed text-[16px] font-bold text-white transition-colors hover:bg-[#1f86c4] focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none">
+            {t.readInterview}
+            <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+          </a>
+        </div>
+      </section>
+    </header>
+
+    <main>
+      <!-- ===== Newsletter band ===== -->
+      <section id="newsletter" class="bg-mist" aria-labelledby="nl-title">
+        <div class="flex flex-col gap-5 px-5 py-8 md:mx-10 md:flex-row md:items-center md:justify-between md:gap-10 md:px-0 md:py-7">
+          <div class="max-w-xl">
+            <h2 id="nl-title" class="font-condensed text-[26px] leading-tight font-bold md:text-[28px]">{t.nlTitle}</h2>
+            <p class="mt-1 text-[14.5px] leading-snug text-ink/70">{t.nlBody}</p>
+          </div>
+          <div class="md:w-[440px] md:pt-5">
+            <NewsletterForm client:visible {...nlProps} />
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Recent interviews ===== -->
+      <section id="wywiady" class="scroll-mt-4 px-5 pt-10 md:mx-10 md:px-0 md:pt-12" aria-labelledby="recent-title">
+        <SectionHeading title={t.recent} id="recent-title" />
+        <ul class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+          {interviews.map((it, i) => (
+            <li>
+              <article class="group">
+                <a href={it.url} {...ext} class="block focus-visible:outline-none">
+                  <Monogram name={it.person} label={it.topic} tone={i} />
+                  <h3 class="mt-3.5 font-serif text-[19px] leading-[1.22] font-semibold text-pretty group-hover:text-eu-deep group-focus-visible:underline">
+                    {it.title}
+                  </h3>
+                </a>
+                <p class="mt-1.5 font-condensed text-[14px] text-ink/75">{it.person}, {it.affiliation}</p>
+                <time datetime={it.date} class="mt-0.5 block font-condensed text-[13px] text-ink/50">{formatDate(it.date, lang)}</time>
+              </article>
+            </li>
+          ))}
+        </ul>
+
+        <div class="mt-9 grid gap-4 border-t border-ink/10 pt-6 md:grid-cols-[auto_1fr_1fr] md:items-start md:gap-8">
+          <h3 class="kicker pt-0.5 text-eu-deep">{t.analyses}</h3>
+          {analyses.map((a) => (
+            <a href={a.url} {...ext} class="group flex gap-3 text-[15px] leading-snug">
+              <span class="kicker shrink-0 pt-[3px] text-[11px] text-ink/45">{a.part}</span>
+              <span class="font-serif font-semibold group-hover:text-eu-deep">{a.title}</span>
+              <ArrowUpRight class="mt-0.5 size-4 shrink-0 text-ink/40 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-eu-deep" />
+            </a>
+          ))}
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <a href={site.newsletterUrl} {...ext} class="group inline-flex items-center gap-1.5 font-condensed text-[15px] font-bold hover:text-eu-deep">
+            {t.allInterviews} <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
+          </a>
+        </div>
+      </section>
+
+      <!-- ===== Moderation & collaboration ===== -->
+      <section id="wspolpraca" class="scroll-mt-4 px-5 pt-10 md:mx-10 md:px-0 md:pt-12" aria-labelledby="collab-title">
+        <SectionHeading title={t.collabSection} />
+        <div class="grid overflow-hidden rounded-md bg-paper md:grid-cols-[1fr_1.1fr]">
+          <div class="relative min-h-56 overflow-hidden bg-gradient-to-br from-eu-deep to-ink" aria-hidden="true">
+            <!-- TODO: replace with a photo of Jakub moderating a panel -->
+            <span class="absolute inset-0 bg-[radial-gradient(circle_at_80%_10%,rgba(42,155,216,.5),transparent_55%)]"></span>
+            <p class="absolute top-6 left-6 kicker text-[11px] text-white/60">Bruksela · Warszawa</p>
+            <p class="absolute bottom-5 left-6 font-serif text-[64px] leading-none font-semibold tracking-tight text-white md:text-[84px]">
+              PL<span class="text-eu">/</span>EN
+            </p>
+          </div>
+          <div class="p-6 md:p-8">
+            <h2 id="collab-title" class="font-serif text-[24px] leading-[1.18] font-semibold text-balance md:text-[28px]">{t.collabTitle}</h2>
+            <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 font-condensed text-[15px] font-bold">
+              {t.collabTags.map((tag) => (
+                <li class="flex items-center gap-2"><span class="size-1.5 rounded-full bg-ink" aria-hidden="true"></span>{tag}</li>
+              ))}
+            </ul>
+            <p class="mt-4 max-w-md text-[14.5px] leading-relaxed text-ink/70">{t.collabBio}</p>
+            <a href={site.linkedinUrl} {...ext} class="group/cta mt-6 inline-flex h-11 items-center gap-2 rounded-[5px] bg-ink px-5 font-condensed text-[16px] font-bold text-white transition-colors hover:bg-eu-deep focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none">
+              {t.contact} <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Brussels in 60 seconds ===== -->
+      <section id="wideo" class="scroll-mt-4 px-5 pt-10 pb-12 md:mx-10 md:px-0 md:pt-12" aria-labelledby="shorts-title">
+        <SectionHeading title={t.shorts} id="shorts-title" />
+        <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-6 md:overflow-visible md:px-0 md:pb-0">
+          {shorts.map((s, i) => {
+            const Tag = s.url ? "a" : "div";
+            return (
+              <li class="w-[42%] shrink-0 snap-start sm:w-[30%] md:w-auto">
+                <Tag
+                  {...(s.url ? { href: s.url, ...ext } : {})}
+                  class="group relative flex aspect-[9/12] flex-col justify-end overflow-hidden rounded-sm bg-gradient-to-b from-[#1d3a66] to-ink p-3 text-white"
+                >
+                  <span class="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,rgba(42,155,216,.45),transparent_60%)]" aria-hidden="true"></span>
+                  <span class="absolute top-2.5 left-3 font-condensed text-[12px] font-bold text-white/60">#{String(i + 1).padStart(2, "0")}</span>
+                  <span class="absolute top-1/2 left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white text-ink shadow-lg transition-transform group-hover:scale-110" aria-hidden="true">
+                    <Play class="ml-0.5 size-4 fill-current" />
+                  </span>
+                  <span class="relative font-condensed text-[14px] leading-tight font-bold">{s.title}</span>
+                  {!s.url && <span class="kicker relative mt-1 text-[10px] text-eu">{t.soon}</span>}
+                </Tag>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </main>
+
+    <footer class="mx-5 flex items-center justify-between border-t border-ink/15 py-5 md:mx-10">
+      <p class="font-condensed text-[14px] text-ink/70">
+        <a href={site.url} class="hover:text-ink">{site.domain}</a>
+        <span class="mx-2 text-ink/25">·</span>© {new Date().getFullYear()} {site.author}
+      </p>
+      <div class="flex items-center gap-3">
+        <a href={site.linkedinUrl} {...ext} aria-label="LinkedIn" class="text-ink/80 hover:text-eu-deep">
+          <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href={site.instagramUrl} {...ext} aria-label="Instagram" class="text-ink/80 hover:text-eu-deep">
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+      </div>
+    </footer>
+  </div>
+</Base>
