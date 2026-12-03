@@ -158,3 +158,51 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* Interview / transcript body. Questions = paragraphs that are entirely bold. */
+.article-body {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  line-height: 1.65;
+  color: color-mix(in oklab, var(--ink) 92%, white);
+}
+.article-body > * + * { margin-top: 1.1em; }
+.article-body h2 {
+  margin-top: 2em;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.article-body p > strong:only-child {
+  display: block;
+  margin-top: 0.6em;
+  padding-left: 0.9em;
+  border-left: 3px solid var(--eu);
+  font-family: var(--font-condensed);
+  font-size: 19px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--eu-deep);
+}
+.article-body a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--eu); }
+.article-body blockquote { border-left: 3px solid color-mix(in oklab, var(--ink) 20%, white); padding-left: 1em; font-style: italic; }
+.article-body ul { list-style: none; padding: 0; }
+.article-body ul li { position: relative; padding-left: 1.4em; }
+.article-body ul li + li { margin-top: 0.6em; }
+.article-body ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--eu);
+}
+.article-body ol { padding-left: 1.4em; }
+@media (max-width: 767px) {
+  .article-body { font-size: 17px; }
+  .article-body h2 { font-size: 23px; }
+}

@@ -1,0 +1,73 @@
+---
+import { render } from "astro:content";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+import Inner from "@/layouts/Inner.astro";
+import { categories } from "@/data/taxonomy";
+import { formatDate } from "@/i18n/ui";
+import { getEnglishInterviews, isoDate } from "@/lib/interviews-en";
+
+export async function getStaticPaths() {
+  const entries = await getEnglishInterviews();
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const minutes = Math.max(1, Math.round((entry.body ?? "").split(/\s+/).length / 200));
+const who = [d.interviewee, d.role, d.organization].filter(Boolean).join(", ");
+const pill = "rounded-full border border-ink/20 px-3 py-1 font-condensed text-[14px] text-ink/80 hover:border-ink/50";
+---
+
+<Inner lang="en" title={`${d.title} — Janas Reports EU`} description={d.dek ?? d.title}>
+  <article class="px-5 pt-8 pb-12 md:mx-10 md:px-0 md:pt-10 md:pb-16">
+    <a href="/en/interviews/" class="group inline-flex items-center gap-1.5 font-condensed text-[15px] font-bold text-ink/70 hover:text-eu-deep">
+      <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5" /> All interviews
+    </a>
+
+    <header class="mx-auto mt-6 max-w-[760px]">
+      <p class="kicker inline-flex items-center gap-1.5 rounded-[3px] bg-eu px-2 py-1 text-[11.5px] text-white">
+        {d.categories.length ? categories[d.categories[0]] : "Interview"} <span aria-hidden="true">•</span> {minutes} min read
+        {d.draft && <span class="ml-1 rounded bg-amber-200 px-1.5 text-amber-900">Draft</span>}
+      </p>
+      <h1 class="mt-4 font-serif text-[32px] leading-[1.1] font-semibold tracking-[-0.01em] text-balance md:text-[44px]">{d.title}</h1>
+      {d.dek && <p class="mt-5 font-serif text-[19px] leading-[1.45] text-ink/80 md:text-[21px]">{d.dek}</p>}
+      <p class="mt-5 font-condensed text-[15px] text-ink/70">
+        {who} · <time datetime={isoDate(d.date)}>{formatDate(isoDate(d.date), "en")}</time>
+      </p>
+      <p class="mt-1 font-condensed text-[14px] text-ink/55">Interviewer: {d.interviewer}</p>
+    </header>
+
+    {d.photo && (
+      <figure class="mx-auto mt-8 max-w-[960px]">
+        <img src={d.photo} alt={d.photo_alt ?? d.interviewee} width="1536" height="864" loading="eager" fetchpriority="high" class="aspect-[16/9] w-full rounded-sm object-cover" />
+      </figure>
+    )}
+
+    <div class="article-body mx-auto mt-9 max-w-[680px]" data-transcript>
+      <Content />
+    </div>
+
+    <footer class="mx-auto mt-12 max-w-[680px] border-t border-ink/15 pt-6 font-condensed text-[15px] text-ink/70">
+      {(d.categories.length > 0 || d.tags.length > 0) && (
+        <ul class="mb-5 flex flex-wrap gap-2">
+          {d.categories.map((c) => (
+            <li><a href={`/en/interviews/?category=${c}`} class={pill}>{categories[c]}</a></li>
+          ))}
+          {d.tags.map((t) => (
+            <li><a href={`/en/interviews/?tag=${encodeURIComponent(t)}`} class={pill}># {t}</a></li>
+          ))}
+        </ul>
+      )}
+      {d.source_url && (
+        <p>
+          Originally published online.
+          <a href={d.source_url} target="_blank" rel="noopener noreferrer" class="ml-1 inline-flex items-center gap-1 font-bold text-ink hover:text-eu-deep">
+            Read the original <ArrowUpRight class="size-4" />
+          </a>
+        </p>
+      )}
+      <p class="mt-3"><a href="/en/#newsletter" class="font-bold text-ink hover:text-eu-deep">Subscribe to the newsletter →</a></p>
+    </footer>
+  </article>
+</Inner>

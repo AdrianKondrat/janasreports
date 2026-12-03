@@ -1,0 +1,50 @@
+---
+import Base from "@/layouts/Base.astro";
+import { site } from "@/data/content";
+import { ui as dict, type Lang } from "@/i18n/ui";
+
+interface Props {
+  title: string;
+  description: string;
+  lang?: Lang;
+}
+const { title, description, lang = "pl" } = Astro.props;
+const ui = dict[lang];
+const home = lang === "pl" ? "/" : "/en/";
+const interviewsHref = lang === "pl" ? "/wywiady/" : "/en/interviews/";
+const ext = { target: "_blank", rel: "noopener noreferrer" };
+---
+
+<Base lang={lang} title={title} description={description}>
+  <div class="mx-auto max-w-[1180px] bg-white shadow-[0_1px_0_rgba(0,0,0,.04),0_24px_60px_-30px_rgba(0,0,0,.25)] md:my-8 md:overflow-hidden md:rounded-lg">
+    <header class="bg-ink text-white">
+      <div class="flex items-center justify-between gap-6 px-5 py-5 md:mx-10 md:px-0 md:py-6">
+        <a href={home} class="leading-none" aria-label={`${site.name} ${site.nameAccent}`}>
+          <span class="block font-serif text-[26px] font-bold tracking-tight uppercase md:text-[30px]">
+            {site.name} <span class="text-eu">{site.nameAccent}</span>
+          </span>
+          <span class="kicker mt-1.5 block text-[10.5px] tracking-[0.14em] text-eu">{ui.tagline}</span>
+        </a>
+        <nav aria-label="Main" class="flex items-center gap-5 font-condensed text-[16px] md:gap-7 md:text-[17px]">
+          <a href={interviewsHref} class="text-white/90 hover:text-white">{ui.nav.interviews}</a>
+          <a href={`${home}#newsletter`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.newsletter}</a>
+          <a href={`${home}#wspolpraca`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.collab}</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="mx-5 flex items-center justify-between border-t border-ink/15 py-5 md:mx-10">
+      <p class="font-condensed text-[14px] text-ink/70">
+        <a href={home} class="hover:text-ink">{site.domain}</a>
+        <span class="mx-2 text-ink/25">·</span>© {new Date().getFullYear()} {site.author}
+      </p>
+      <a href={site.linkedinUrl} {...ext} aria-label="LinkedIn" class="text-ink/80 hover:text-eu-deep">
+        <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+      </a>
+    </footer>
+  </div>
+</Base>

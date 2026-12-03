@@ -1,0 +1,27 @@
+---
+import Inner from "@/layouts/Inner.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import InterviewCard from "@/components/InterviewCard.astro";
+import { getInterviewCards } from "@/lib/interviews";
+import { site } from "@/data/content";
+
+const cards = await getInterviewCards();
+---
+
+<Inner
+  title="Wywiady — Janas Reports EU"
+  description="Wszystkie wywiady i reportaże z serii „Przebijanie brukselskiej bańki”: jak polski biznes i instytucje działają w Brukseli."
+>
+  <section class="px-5 pt-10 pb-14 md:mx-10 md:px-0 md:pt-12" aria-labelledby="all-title">
+    <SectionHeading title="Wszystkie wywiady" id="all-title" />
+    <ul class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+      {cards.map((card, i) => (
+        <li><InterviewCard card={card} tone={i} /></li>
+      ))}
+    </ul>
+    <p class="mt-10 font-condensed text-[15px] text-ink/70">
+      Starsze wydania znajdziesz w
+      <a href={site.newsletterUrl} target="_blank" rel="noopener noreferrer" class="font-bold text-ink hover:text-eu-deep">newsletterze na LinkedIn</a>.
+    </p>
+  </section>
+</Inner>

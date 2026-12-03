@@ -1,0 +1,117 @@
+# Pages CMS configuration — https://pagescms.org/docs/configuration/
+# Lets editors add and edit English interview transcripts without touching code.
+# Every save is a Git commit to this repository, which triggers a new site deploy.
+
+media:
+  input: public/interviews
+  output: /interviews
+  extensions: [jpg, jpeg, png, webp]
+  rename: safe
+
+content:
+  - name: interviews-en
+    label: Interviews (English)
+    type: collection
+    path: src/content/interviews-en
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    exclude: [README.md]
+    create:
+      label: Add an interview
+    view:
+      fields: [title, interviewee, organization, date, categories, draft]
+      primary: title
+      sort: [date, title]
+      search: [title, interviewee, organization, tags]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: The headline, e.g. “Lobbying is a team sport”.
+
+      - name: dek
+        label: Summary
+        type: text
+        description: Two or three sentences shown under the title and used for search results.
+
+      - name: interviewee
+        label: Interviewee
+        type: string
+        required: true
+        description: Full name of the guest.
+
+      - name: role
+        label: Role
+        type: string
+        description: Job title, e.g. Director of the Brussels office.
+
+      - name: organization
+        label: Organisation
+        type: string
+
+      - name: interviewer
+        label: Interviewer
+        type: string
+        default: Jakub Janas
+
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+
+      - name: photo
+        label: Photo
+        type: image
+        description: Landscape photo (16:9 works best, at least 1500 px wide).
+
+      - name: photo_alt
+        label: Photo description
+        type: string
+        description: One short sentence describing the photo, for screen readers.
+
+      - name: categories
+        label: Categories
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: lobbying, label: Lobbying & advocacy }
+            - { value: eu-institutions, label: EU institutions }
+            - { value: defence, label: Defence & security }
+            - { value: finance, label: Finance & banking }
+            - { value: energy-climate, label: Energy & climate }
+            - { value: digital-tech, label: Digital & tech }
+            - { value: trade, label: Trade & competitiveness }
+            - { value: labour, label: Labour & social affairs }
+            - { value: geopolitics, label: Geopolitics }
+        description: Pick one to three. The first one is shown on the card.
+
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+        description: Free keywords, lower case, e.g. SAFE, Omnibus, Mercosur, EPSO.
+
+      - name: source_url
+        label: Original publication URL
+        type: string
+        description: Optional link to where the interview first appeared.
+
+      - name: draft
+        label: Draft (hidden on the live site)
+        type: boolean
+        default: true
+
+      - name: body
+        label: Transcript
+        type: rich-text
+        required: true
+        description: >-
+          Write every QUESTION as a single fully BOLD paragraph (select it, press Bold).
+          ANSWERS are normal paragraphs. Pasting from Google Docs keeps the bold.
+        options:
+          media: false

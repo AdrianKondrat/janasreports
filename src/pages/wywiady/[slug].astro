@@ -1,0 +1,66 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+import Inner from "@/layouts/Inner.astro";
+import { formatDate } from "@/i18n/ui";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("interviews");
+  return entries.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { title, dek, person, topic, date, photo, source } = entry.data;
+const minutes = Math.max(1, Math.round((entry.body ?? "").split(/\s+/).length / 200));
+---
+
+<Inner title={`${title} — Janas Reports EU`} description={dek}>
+  <article class="px-5 pt-8 pb-12 md:mx-10 md:px-0 md:pt-10 md:pb-16">
+    <a href="/wywiady/" class="group inline-flex items-center gap-1.5 font-condensed text-[15px] font-bold text-ink/70 hover:text-eu-deep">
+      <ArrowLeft class="size-4 transition-transform group-hover:-translate-x-0.5" /> Wszystkie wywiady
+    </a>
+
+    <header class="mx-auto mt-6 max-w-[760px]">
+      <p class="kicker inline-flex items-center gap-1.5 rounded-[3px] bg-eu px-2 py-1 text-[11.5px] text-white">
+        {topic} <span aria-hidden="true">•</span> {minutes} min czytania
+      </p>
+      <h1 class="mt-4 font-serif text-[32px] leading-[1.1] font-semibold tracking-[-0.01em] text-balance md:text-[44px]">{title}</h1>
+      <p class="mt-5 font-serif text-[19px] leading-[1.45] text-ink/80 md:text-[21px]">{dek}</p>
+      <p class="mt-5 font-condensed text-[15px] text-ink/70">
+        {person} · <time datetime={date}>{formatDate(date, "pl")}</time>
+      </p>
+    </header>
+
+    <figure class="mx-auto mt-8 max-w-[960px]">
+      <Image
+        src={photo}
+        alt={`${person}`}
+        widths={[480, 720, 960, 1280]}
+        sizes="(min-width: 1024px) 960px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="aspect-[16/9] w-full rounded-sm object-cover"
+      />
+    </figure>
+
+    <div class="article-body mx-auto mt-9 max-w-[680px]">
+      <Content />
+    </div>
+
+    <footer class="mx-auto mt-12 max-w-[680px] border-t border-ink/15 pt-6 font-condensed text-[15px] text-ink/70">
+      {source && (
+        <p>
+          Tekst oryginalnie ukazał się w serwisie Euronews.
+          <a href={source} target="_blank" rel="noopener noreferrer" class="ml-1 inline-flex items-center gap-1 font-bold text-ink hover:text-eu-deep">
+            Czytaj oryginał <ArrowUpRight class="size-4" />
+          </a>
+        </p>
+      )}
+      <p class="mt-3">
+        <a href="/#newsletter" class="font-bold text-ink hover:text-eu-deep">Zapisz się do newslettera →</a>
+      </p>
+    </footer>
+  </article>
+</Inner>

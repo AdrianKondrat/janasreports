@@ -1,0 +1,160 @@
+---
+import Inner from "@/layouts/Inner.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import Monogram from "@/components/Monogram.astro";
+import { categories } from "@/data/taxonomy";
+import { formatDate } from "@/i18n/ui";
+import { getEnglishInterviews, isoDate } from "@/lib/interviews-en";
+
+const items = await getEnglishInterviews();
+const usedCategories = Object.entries(categories).filter(([slug]) =>
+  items.some((i) => (i.data.categories as string[]).includes(slug)),
+);
+const usedTags = [...new Set(items.flatMap((i) => i.data.tags))].sort((a, b) => a.localeCompare(b));
+const chip =
+  "rounded-full border border-ink/20 px-3 py-1 font-condensed text-[14px] text-ink/80 transition-colors hover:border-ink/50 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none";
+---
+
+<Inner
+  lang="en"
+  title="Interviews — Janas Reports EU"
+  description="Full English transcripts of interviews from “Piercing the Brussels bubble”: how Polish business and institutions work the EU."
+>
+  <section class="px-5 pt-10 pb-14 md:mx-10 md:px-0 md:pt-12" aria-labelledby="all-title" data-filter-root>
+    <SectionHeading title="Interviews" id="all-title" />
+    <p class="-mt-2 mb-7 max-w-2xl font-serif text-[18px] leading-snug text-ink/75">
+      Full English transcripts of conversations from <em>Piercing the Brussels bubble</em>. Questions are marked in blue; answers follow.
+    </p>
+
+    {items.length > 0 && (
+      <div class="mb-8 space-y-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <label for="q" class="sr-only">Search interviews</label>
+          <input
+            id="q"
+            type="search"
+            placeholder="Search by name, organisation or topic…"
+            class="h-10 w-full max-w-sm rounded-[5px] border border-ink/20 px-3 font-sans text-[15px] focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none"
+            data-search
+          />
+          <p class="font-condensed text-[14px] text-ink/60" aria-live="polite" data-count></p>
+        </div>
+        {usedCategories.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by category">
+            <span class="kicker mr-1 text-[11px] text-ink/50">Category</span>
+            <button type="button" class={chip} aria-pressed="true" data-group="category" data-value="">All</button>
+            {usedCategories.map(([slug, label]) => (
+              <button type="button" class={chip} aria-pressed="false" data-group="category" data-value={slug}>{label}</button>
+            ))}
+          </div>
+        )}
+        {usedTags.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter by tag">
+            <span class="kicker mr-1 text-[11px] text-ink/50">Tag</span>
+            <button type="button" class={chip} aria-pressed="true" data-group="tag" data-value="">All</button>
+            {usedTags.map((tag) => (
+              <button type="button" class={chip} aria-pressed="false" data-group="tag" data-value={tag}>{tag}</button>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
+
+    {items.length === 0 ? (
+      <p class="font-serif text-[18px] text-ink/70">The first English transcripts are coming soon.</p>
+    ) : (
+      <ul class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" data-list>
+        {items.map((it) => {
+          const d = it.data;
+          const label = categories[d.categories[0] as keyof typeof categories] ?? "Interview";
+          const search = [d.title, d.interviewee, d.organization, d.role, d.dek, ...d.tags, ...d.categories.map((c) => categories[c])]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+          return (
+            <li data-item data-categories={d.categories.join(" ")} data-tags={d.tags.map((t) => t.toLowerCase()).join("|")} data-text={search}>
+              <article class="group">
+                <a href={`/en/interviews/${it.id}/`} class="block focus-visible:outline-none">
+                  {d.photo ? (
+                    <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink">
+                      <img src={d.photo} alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                      <span class="kicker absolute top-3 left-3 rounded-[3px] bg-ink/70 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">{label}</span>
+                    </div>
+                  ) : (
+                    <Monogram name={d.interviewee} label={label} tone={it.id.length} />
+                  )}
+                  <h3 class="mt-3.5 font-serif text-[20px] leading-[1.22] font-semibold text-pretty group-hover:text-eu-deep group-focus-visible:underline">
+                    {d.title}
+                    {d.draft && <span class="ml-2 rounded bg-amber-200 px-1.5 py-0.5 align-middle font-condensed text-[11px] font-bold text-amber-900 uppercase">Draft</span>}
+                  </h3>
+                </a>
+                <p class="mt-1.5 font-condensed text-[14px] text-ink/75">{[d.interviewee, d.organization].filter(Boolean).join(", ")}</p>
+                <time datetime={isoDate(d.date)} class="mt-0.5 block font-condensed text-[13px] text-ink/50">{formatDate(isoDate(d.date), "en")}</time>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    )}
+    <p class="mt-4 hidden font-serif text-[18px] text-ink/70" data-empty>No interviews match these filters.</p>
+
+    <p class="mt-10 font-condensed text-[15px] text-ink/70">
+      Polish originals: <a href="/wywiady/" class="font-bold text-ink hover:text-eu-deep">Wywiady →</a>
+    </p>
+  </section>
+</Inner>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-filter-root]");
+  if (root) {
+    const items = [...root.querySelectorAll<HTMLElement>("[data-item]")];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>("button[data-group]")];
+    const search = root.querySelector<HTMLInputElement>("[data-search]");
+    const count = root.querySelector<HTMLElement>("[data-count]");
+    const empty = root.querySelector<HTMLElement>("[data-empty]");
+    const params = new URLSearchParams(location.search);
+    const state: Record<string, string> = {
+      category: params.get("category") ?? "",
+      tag: (params.get("tag") ?? "").toLowerCase(),
+      q: params.get("q") ?? "",
+    };
+    if (search) search.value = state.q;
+
+    const apply = () => {
+      let shown = 0;
+      for (const el of items) {
+        const cats = (el.dataset.categories ?? "").split(" ").filter(Boolean);
+        const tags = (el.dataset.tags ?? "").split("|").filter(Boolean);
+        const ok =
+          (!state.category || cats.includes(state.category)) &&
+          (!state.tag || tags.includes(state.tag)) &&
+          (!state.q || (el.dataset.text ?? "").includes(state.q.toLowerCase()));
+        el.hidden = !ok;
+        if (ok) shown++;
+      }
+      for (const b of buttons) {
+        const g = b.dataset.group!;
+        b.setAttribute("aria-pressed", String((b.dataset.value ?? "").toLowerCase() === state[g]));
+      }
+      if (count) count.textContent = `${shown} of ${items.length} interviews`;
+      empty?.classList.toggle("hidden", shown !== 0);
+      const next = new URLSearchParams();
+      if (state.category) next.set("category", state.category);
+      if (state.tag) next.set("tag", state.tag);
+      if (state.q) next.set("q", state.q);
+      history.replaceState(null, "", next.size ? `?${next}` : location.pathname);
+    };
+
+    for (const b of buttons) {
+      b.addEventListener("click", () => {
+        state[b.dataset.group!] = (b.dataset.value ?? "").toLowerCase();
+        apply();
+      });
+    }
+    search?.addEventListener("input", () => {
+      state.q = search.value.trim();
+      apply();
+    });
+    apply();
+  }
+</script>

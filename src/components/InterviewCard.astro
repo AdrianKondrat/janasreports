@@ -1,0 +1,38 @@
+---
+import { Image } from "astro:assets";
+import Monogram from "@/components/Monogram.astro";
+import { formatDate, type Lang } from "@/i18n/ui";
+import type { InterviewCard } from "@/lib/interviews";
+
+interface Props {
+  card: InterviewCard;
+  tone?: number;
+  lang?: Lang;
+}
+const { card, tone = 0, lang = "pl" } = Astro.props;
+const linkProps = card.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
+---
+
+<article class="group">
+  <a href={card.href} {...linkProps} class="block focus-visible:outline-none">
+    {card.photo ? (
+      <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink">
+        <Image
+          src={card.photo}
+          alt=""
+          widths={[320, 480, 640]}
+          sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 100vw"
+          class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+        />
+        <span class="kicker absolute top-3 left-3 rounded-[3px] bg-ink/70 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">{card.topic}</span>
+      </div>
+    ) : (
+      <Monogram name={card.person} label={card.topic} tone={tone} />
+    )}
+    <h3 class="mt-3.5 line-clamp-5 font-serif text-[19px] leading-[1.22] font-semibold text-pretty group-hover:text-eu-deep group-focus-visible:underline">
+      {card.title}
+    </h3>
+  </a>
+  <p class="mt-1.5 font-condensed text-[14px] text-ink/75">{card.person}</p>
+  <time datetime={card.date} class="mt-0.5 block font-condensed text-[13px] text-ink/50">{formatDate(card.date, lang)}</time>
+</article>
