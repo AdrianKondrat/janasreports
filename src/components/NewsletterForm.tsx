@@ -12,6 +12,10 @@ type Props = {
   fallbackUrl: string;
   /** Optional POST endpoint (e.g. Buttondown, ConvertKit, Cloudflare Worker). */
   endpoint?: string;
+  /** MailerLite embedded-form URL (…/forms/<id>/subscribe). Takes precedence over `endpoint`. */
+  mailerliteUrl?: string;
+  /** Message shown after a successful signup (defaults to a check mark). */
+  success?: string;
   variant?: "light" | "dark";
 };
 
@@ -24,6 +28,8 @@ export default function NewsletterForm({
   redirect,
   fallbackUrl,
   endpoint,
+  mailerliteUrl,
+  success = "✓",
   variant = "light",
 }: Props) {
   const [email, setEmail] = useState("");
@@ -39,7 +45,22 @@ export default function NewsletterForm({
     }
     setStatus("loading");
 
-    if (endpoint) {
+    if (mailerliteUrl) {
+      try {
+        const body = new FormData();
+        body.append("fields[email]", email.trim());
+        body.append("ml-submit", "1");
+        body.append("anticsrf", "true");
+        const res = await fetch(mailerliteUrl, { method: "POST", body });
+        const json = await res.json().catch(() => ({}));
+        if (!res.ok || json.success === false) throw new Error(String(res.status));
+        setStatus("done");
+        setMessage(success);
+        return;
+      } catch {
+        /* fall through to LinkedIn */
+      }
+    } else if (endpoint) {
       try {
         const res = await fetch(endpoint, {
           method: "POST",
@@ -48,7 +69,7 @@ export default function NewsletterForm({
         });
         if (!res.ok) throw new Error(String(res.status));
         setStatus("done");
-        setMessage("✓");
+        setMessage(success);
         return;
       } catch {
         /* fall through to LinkedIn */
@@ -106,7 +127,7 @@ export default function NewsletterForm({
         aria-live="polite"
         className={cn(
           "mt-2 min-h-5 text-sm",
-          status === "error" ? "text-red-600" : "text-muted-foreground",
+          status === "error" ? (variant === "dark" ? "text-red-300" : "text-red-600") : variant === "dark" ? "text-white/75" : "text-muted-foreground",
         )}
       >
         {message}

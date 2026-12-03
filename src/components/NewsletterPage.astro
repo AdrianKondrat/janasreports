@@ -1,0 +1,191 @@
+---
+import { Image } from "astro:assets";
+import { ArrowRight, ArrowUpRight, Check, Inbox, Languages, MailCheck } from "@lucide/astro";
+import Inner from "@/layouts/Inner.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import InterviewCard from "@/components/InterviewCard.astro";
+import NewsletterForm from "@/components/NewsletterForm";
+import { newsletter } from "@/data/newsletter";
+import { site } from "@/data/content";
+import { getInterviewCards } from "@/lib/interviews";
+import { ui, formatDate, type Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = newsletter[lang];
+const t = ui[lang];
+const other: Lang = lang === "pl" ? "en" : "pl";
+const homePath = lang === "pl" ? "/" : "/en/";
+const interviewsPath = lang === "pl" ? "/wywiady/" : "/en/interviews/";
+const alternates = { pl: newsletter.pl.path, en: newsletter.en.path };
+
+const mailerliteUrl = (lang === "pl" ? import.meta.env.PUBLIC_MAILERLITE_FORM_PL : import.meta.env.PUBLIC_MAILERLITE_FORM_EN) as
+  | string
+  | undefined;
+const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT as string | undefined;
+const nlProps = {
+  placeholder: t.nlPlaceholder,
+  cta: t.nlCta,
+  invalid: t.nlInvalid,
+  redirect: t.nlRedirect,
+  fallbackUrl: site.newsletterUrl,
+  endpoint,
+  mailerliteUrl,
+  success: c.successTitle,
+};
+
+const cards = (await getInterviewCards(lang)).length ? await getInterviewCards(lang) : await getInterviewCards("pl");
+const latest = cards.slice(0, 3);
+const hero = cards.find((x) => x.photo) ?? cards[0];
+const url = new URL(c.path, site.url).href;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: c.crumbs.home, item: new URL(homePath, site.url).href },
+    { "@type": "ListItem", position: 2, name: c.crumbs.here, item: url },
+  ],
+};
+const faqLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: c.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+};
+const icons = [Inbox, MailCheck, Languages];
+const links = [
+  { href: site.newsletterUrl, label: c.other.linkedinNl },
+  { href: site.linkedinUrl, label: c.other.linkedin },
+  { href: site.tiktokUrl, label: c.other.tiktok },
+  { href: site.instagramUrl, label: c.other.instagram },
+];
+---
+
+<Inner title={c.meta.title} description={c.meta.description} lang={lang} alternates={alternates}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqLd)} />
+
+  <!-- ===== Hero + signup ===== -->
+  <section id="newsletter" class="bg-ink text-white" aria-labelledby="nl-hero">
+    <div class="px-5 pt-3 pb-10 md:mx-10 md:px-0 md:pb-14">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 border-t border-white/15 pt-4 font-condensed text-[14px] text-white/60">
+        <a href={homePath} class="hover:text-white">{c.crumbs.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-white">{c.crumbs.here}</span>
+        <a href={newsletter[other].path} hreflang={other} class="ml-auto text-white/60 hover:text-white">{other.toUpperCase()}</a>
+      </nav>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-[1.25fr_1fr] md:gap-12 md:pt-4">
+        <div>
+          <p class="kicker inline-flex w-fit items-center rounded-[3px] bg-eu px-2 py-1 text-[11.5px] text-white">{c.kicker}</p>
+          <h1 id="nl-hero" class="mt-4 font-serif text-[32px] leading-[1.1] font-semibold tracking-[-0.01em] text-balance md:text-[46px]">{c.title}</h1>
+          <p class="mt-5 max-w-xl text-[16.5px] leading-relaxed text-white/80 md:text-[17.5px]">{c.lead}</p>
+        </div>
+
+        <div class="self-start rounded-md bg-white/[0.07] p-6 ring-1 ring-white/15 md:mt-2">
+          <h2 class="font-condensed text-[22px] font-bold">{c.form.title}</h2>
+          <div class="mt-4">
+            <NewsletterForm client:load variant="dark" {...nlProps} />
+          </div>
+          <p class="flex items-center gap-2 font-condensed text-[14.5px] text-white/70">
+            <Check class="size-4 shrink-0 text-eu" aria-hidden="true" />{c.form.note}
+          </p>
+          <p class="mt-4 border-t border-white/15 pt-4 text-[12.5px] leading-snug text-white/55">{c.consent}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== What you get ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="get-title">
+    <SectionHeading title={c.getTitle} id="get-title" />
+    <ul class="grid gap-8 md:grid-cols-3 md:gap-10">
+      {c.get.map((g, i) => {
+        const Icon = icons[i];
+        return (
+          <li>
+            <span class="grid size-11 place-items-center rounded-full bg-ink text-white"><Icon class="size-5" aria-hidden="true" /></span>
+            <h3 class="mt-4 font-serif text-[20px] leading-snug font-semibold text-balance">{g.title}</h3>
+            <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{g.body}</p>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <!-- ===== Email preview ===== -->
+  {hero && (
+    <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="preview-title">
+      <SectionHeading title={c.previewTitle} id="preview-title" />
+      <div class="rounded-md bg-mist p-4 md:p-8">
+        <div class="mx-auto max-w-[600px] overflow-hidden bg-white shadow-sm" aria-hidden="true">
+          <div class="bg-ink px-6 py-4 font-serif text-[18px] font-bold tracking-tight text-white uppercase">{site.name} <span class="text-eu">{site.nameAccent}</span></div>
+          {hero.photo && <Image src={hero.photo} alt="" widths={[600, 1200]} sizes="600px" class="aspect-[16/9] w-full object-cover" />}
+          <div class="p-6">
+            <p class="kicker text-[11.5px] text-eu">{c.previewKicker}</p>
+            <p class="mt-2 font-serif text-[22px] leading-[1.2] font-bold">{hero.title}</p>
+            <p class="mt-2 font-condensed text-[14px] text-ink/60">{hero.person} · {formatDate(hero.date, lang)}</p>
+            <span class="mt-5 inline-flex h-11 items-center gap-2 rounded-[5px] bg-ink px-5 font-condensed text-[16px] font-bold text-white">{c.previewCta} <ArrowRight class="size-4" /></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ===== Steps ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="steps-title">
+    <SectionHeading title={c.stepsTitle} id="steps-title" />
+    <ol class="grid gap-px overflow-hidden rounded-md bg-ink/10 sm:grid-cols-3">
+      {c.steps.map((s, i) => (
+        <li class="bg-white p-5 md:p-6">
+          <span class="kicker text-[12px] text-eu-deep">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="mt-2 font-serif text-[19px] leading-snug font-semibold">{s.title}</h3>
+          <p class="mt-1.5 text-[14.5px] leading-relaxed text-ink/75">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ===== Latest ===== -->
+  {latest.length > 0 && (
+    <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="latest-title">
+      <SectionHeading title={c.latestTitle} id="latest-title">
+        <a href={interviewsPath} class="shrink-0 font-condensed text-[15px] font-bold hover:text-eu-deep">{c.latestAll} →</a>
+      </SectionHeading>
+      <ul class="grid gap-x-6 gap-y-9 sm:grid-cols-3">
+        {latest.map((card, i) => <li><InterviewCard card={card} tone={i} lang={lang} /></li>)}
+      </ul>
+    </section>
+  )}
+
+  <!-- ===== Other channels ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="other-title">
+    <SectionHeading title={c.otherTitle} id="other-title" />
+    <div class="rounded-md bg-paper p-6 md:p-8">
+      <p class="text-[15.5px] text-ink/80">{c.otherLead}</p>
+      <ul class="mt-4 flex flex-wrap gap-x-7 gap-y-3 font-condensed text-[16px] font-bold">
+        {links.map((l) => (
+          <li>
+            <a href={l.href} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-eu-deep">
+              {l.label} <ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="px-5 pt-12 pb-14 md:mx-10 md:px-0 md:pt-14" aria-labelledby="faq-title">
+    <SectionHeading title={c.faqTitle} id="faq-title" />
+    <div class="divide-y divide-ink/15 border-y border-ink/15">
+      {c.faq.map((f) => (
+        <details class="group py-1">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-serif text-[18px] leading-snug font-semibold marker:content-none focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">{f.q}</summary>
+          <p class="max-w-3xl pb-5 text-[15.5px] leading-relaxed text-ink/80">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Inner>

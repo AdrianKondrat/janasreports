@@ -1,0 +1,54 @@
+name: Newsletter — announce new interviews
+
+# Every Pages CMS save is a commit to main. When a commit makes an interview public
+# (new interview, draft switched off, or a new language added), this emails the MailerLite
+# list with its title, photo, summary and link — once the live site actually serves the page.
+on:
+  push:
+    branches: [main]
+    paths: ["src/content/interviews/**"]
+  workflow_dispatch:
+    inputs:
+      interview:
+        description: "Manual (re)announce: interview file name, e.g. zpp-binkowski"
+        required: false
+      mode:
+        description: "draft = create campaign only, send = send immediately (default: repository variable NEWSLETTER_MODE, else draft)"
+        required: false
+        type: choice
+        options: ["", draft, send]
+
+# One run at a time so two quick saves cannot send the same email twice.
+concurrency:
+  group: newsletter
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Announce
+        run: node scripts/newsletter.mjs
+        env:
+          MAILERLITE_API_KEY: ${{ secrets.MAILERLITE_API_KEY }}
+          NEWSLETTER_FROM_EMAIL: ${{ vars.NEWSLETTER_FROM_EMAIL }}
+          NEWSLETTER_FROM_NAME: ${{ vars.NEWSLETTER_FROM_NAME }}
+          NEWSLETTER_GROUP_PL: ${{ vars.NEWSLETTER_GROUP_PL }}
+          NEWSLETTER_GROUP_EN: ${{ vars.NEWSLETTER_GROUP_EN }}
+          NEWSLETTER_MODE: ${{ inputs.mode || vars.NEWSLETTER_MODE || 'draft' }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          INTERVIEW: ${{ inputs.interview }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}

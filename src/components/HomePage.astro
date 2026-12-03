@@ -27,7 +27,7 @@ const collabPath = lang === "pl" ? "/wspolpraca/" : "/en/work-with-me/";
 const navLinks = [
   { href: "#wywiady", label: t.nav.interviews },
   { href: videosPath(lang), label: t.nav.video },
-  { href: "#newsletter", label: t.nav.newsletter },
+  { href: lang === "pl" ? "/newsletter/" : "/en/newsletter/", label: t.nav.newsletter },
   { href: collabPath, label: t.nav.collab },
 ];
 const langLinks = (Object.keys(languages) as Lang[]).map((l) => ({
@@ -44,6 +44,8 @@ const nlProps = {
   redirect: t.nlRedirect,
   fallbackUrl: site.newsletterUrl,
   endpoint,
+  mailerliteUrl: (lang === "pl" ? import.meta.env.PUBLIC_MAILERLITE_FORM_PL : import.meta.env.PUBLIC_MAILERLITE_FORM_EN) as string | undefined,
+  success: lang === "pl" ? "Gotowe! Sprawdź skrzynkę i potwierdź zapis." : "Done! Check your inbox and confirm your subscription.",
 };
 ---
 

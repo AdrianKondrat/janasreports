@@ -1,6 +1,7 @@
 ---
 import Inner from "@/layouts/Inner.astro";
 import InterviewArticle from "@/components/InterviewArticle.astro";
+import { getImage } from "astro:assets";
 import { getInterviews } from "@/lib/interviews";
 
 export async function getStaticPaths() {
@@ -9,8 +10,11 @@ export async function getStaticPaths() {
 }
 
 const { interview } = Astro.props;
+const og = interview.photo ? await getImage({ src: interview.photo, width: 1200, height: 630, fit: "cover", format: "jpeg" }) : undefined;
 ---
 
 <Inner title={`${interview.title} — Janas Reports EU`} description={interview.dek ?? interview.title}>
+  {og && <meta slot="head" property="og:image" content={new URL(og.src, "https://janasreports.eu").href} />}
+  {og && <meta slot="head" name="twitter:image" content={new URL(og.src, "https://janasreports.eu").href} />}
   <InterviewArticle interview={interview} />
 </Inner>

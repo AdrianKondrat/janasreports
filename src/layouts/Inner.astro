@@ -32,7 +32,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <nav aria-label="Main" class="flex items-center gap-5 font-condensed text-[16px] md:gap-7 md:text-[17px]">
           <a href={interviewsHref} class="text-white/90 hover:text-white">{ui.nav.interviews}</a>
           <a href={videoHref} class="text-white/90 hover:text-white">{ui.nav.video}</a>
-          <a href={`${home}#newsletter`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.newsletter}</a>
+          <a href={lang === "pl" ? "/newsletter/" : "/en/newsletter/"} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.newsletter}</a>
           <a href={collabHref} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.collab}</a>
         </nav>
       </div>
