@@ -1,53 +1,50 @@
 # Pages CMS configuration — https://pagescms.org/docs/configuration/
-# Lets editors add and edit English interview transcripts without touching code.
+# One "Interview" entry holds the Polish AND English version together: fields marked
+# `localized: true` have a value per language (switch between PL / EN while editing),
+# everything else (name, photo, date, categories, tags…) is entered once and shared.
 # Every save is a Git commit to this repository, which triggers a new site deploy.
 
+i18n:
+  default: pl
+  locales:
+    - { code: pl, label: Polski }
+    - { code: en, label: English }
+
 media:
-  input: public/interviews
-  output: /interviews
+  input: src/assets/interviews
+  output: /src/assets/interviews
   extensions: [jpg, jpeg, png, webp]
   rename: safe
 
 content:
-  - name: interviews-en
-    label: Interviews (English)
+  - name: interviews
+    label: Interviews
     type: collection
-    path: src/content/interviews-en
-    format: yaml-frontmatter
-    filename: "{primary}.md"
+    path: src/content/interviews
+    format: yaml
+    filename:
+      template: "{interviewee}.yml"
+      field: create
     exclude: [README.md]
     create:
       label: Add an interview
+    i18n:
+      scheme: fields
     view:
-      fields: [title, interviewee, organization, date, categories, draft]
-      primary: title
-      sort: [date, title]
-      search: [title, interviewee, organization, tags]
+      fields: [interviewee, organization, date, categories, draft]
+      primary: interviewee
+      sort: [date, interviewee]
+      search: [interviewee, organization, tags]
       default:
         sort: date
         order: desc
     fields:
-      - name: title
-        label: Title
-        type: string
-        required: true
-        description: The headline, e.g. “Lobbying is a team sport”.
-
-      - name: dek
-        label: Summary
-        type: text
-        description: Two or three sentences shown under the title and used for search results.
-
+      # ---- Shared (entered once) --------------------------------------------------------
       - name: interviewee
-        label: Interviewee
+        label: Interviewee name
         type: string
         required: true
-        description: Full name of the guest.
-
-      - name: role
-        label: Role
-        type: string
-        description: Job title, e.g. Director of the Brussels office.
+        description: Full name of the guest (same in both languages). With two guests, separate with a comma.
 
       - name: organization
         label: Organisation
@@ -66,12 +63,7 @@ content:
       - name: photo
         label: Photo
         type: image
-        description: Landscape photo (16:9 works best, at least 1500 px wide).
-
-      - name: photo_alt
-        label: Photo description
-        type: string
-        description: One short sentence describing the photo, for screen readers.
+        description: Landscape photo (16:9 works best, at least 1500 px wide). Used for both languages.
 
       - name: categories
         label: Categories
@@ -88,30 +80,63 @@ content:
             - { value: trade, label: Trade & competitiveness }
             - { value: labour, label: Labour & social affairs }
             - { value: geopolitics, label: Geopolitics }
-        description: Pick one to three. The first one is shown on the card.
+        description: Pick one to three. The first one is shown on the card. Labels are translated on the site.
 
       - name: tags
         label: Tags
         type: string
         list: true
-        description: Free keywords, lower case, e.g. SAFE, Omnibus, Mercosur, EPSO.
-
-      - name: source_url
-        label: Original publication URL
-        type: string
-        description: Optional link to where the interview first appeared.
+        description: Free keywords, e.g. SAFE, Omnibus, Mercosur, EPSO. Shared by both languages.
 
       - name: draft
         label: Draft (hidden on the live site)
         type: boolean
         default: true
 
-      - name: body
+      # ---- Translated (one value per language) -------------------------------------------
+      - name: title
+        label: Title
+        type: string
+        localized: true
+        description: The headline.
+
+      - name: short
+        label: Short headline for cards
+        type: string
+        localized: true
+        description: Optional, up to about 70 characters. Falls back to the title.
+
+      - name: dek
+        label: Summary
+        type: text
+        localized: true
+        description: Two or three sentences shown under the title and used for search results.
+
+      - name: role
+        label: Job title / role
+        type: string
+        localized: true
+        description: e.g. Director of the Brussels office.
+
+      - name: photo_alt
+        label: Photo description
+        type: string
+        localized: true
+        description: One short sentence describing the photo, for screen readers.
+
+      - name: source_url
+        label: Original publication URL
+        type: string
+        localized: true
+        description: Optional link to where this language version first appeared.
+
+      - name: transcript
         label: Transcript
         type: rich-text
-        required: true
+        localized: true
         description: >-
           Write every QUESTION as a single fully BOLD paragraph (select it, press Bold).
           ANSWERS are normal paragraphs. Pasting from Google Docs keeps the bold.
+          Leave a language empty and the interview simply won't appear on that language's site.
         options:
           media: false

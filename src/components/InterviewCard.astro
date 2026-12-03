@@ -15,15 +15,19 @@ const linkProps = card.external ? { target: "_blank", rel: "noopener noreferrer"
 
 <article class="group">
   <a href={card.href} {...linkProps} class="block focus-visible:outline-none">
-    {card.photo ? (
+    {card.photo || card.photoUrl ? (
       <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink">
-        <Image
-          src={card.photo}
-          alt=""
-          widths={[320, 480, 640]}
-          sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 100vw"
-          class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-        />
+        {card.photo ? (
+          <Image
+            src={card.photo}
+            alt=""
+            widths={[320, 480, 640]}
+            sizes="(min-width: 1024px) 270px, (min-width: 640px) 45vw, 100vw"
+            class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <img src={card.photoUrl} alt="" loading="lazy" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        )}
         <span class="kicker absolute top-3 left-3 rounded-[3px] bg-ink/70 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">{card.topic}</span>
       </div>
     ) : (

@@ -4,47 +4,34 @@ import { z } from "astro/zod";
 import { categorySlugs } from "./data/taxonomy";
 
 /**
- * Full-text interviews and reports from the "Przebijanie brukselskiej bańki" series,
- * originally published on Euronews. One Markdown file per piece.
+ * Interviews, one YAML file per interview holding BOTH languages (edited in Pages CMS, see
+ * `.pages.yml`). Translated fields are `{ pl, en }` objects; everything else is shared.
+ * `transcript` is Markdown: every question is a fully bold paragraph, answers are normal paragraphs.
+ * An interview shows up on the Polish / English site only when its transcript exists in that language.
  */
-const interviews = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/interviews" }),
-  schema: ({ image }) =>
-    z.object({
-      title: z.string(),
-      /** Shorter headline for cards; falls back to `title`. */
-      short: z.string().optional(),
-      dek: z.string(),
-      person: z.string(),
-      topic: z.string(),
-      date: z.string(),
-      photo: image(),
-      source: z.string().url().optional(),
-    }),
-});
+const localized = z.object({ pl: z.string().optional(), en: z.string().optional() }).default({});
 
-/**
- * English interview transcripts, edited through Pages CMS (see `.pages.yml`).
- * Body = rich text: every question is a fully bold paragraph, answers are normal paragraphs.
- */
-const interviewsEn = defineCollection({
-  loader: glob({ pattern: "*.md", base: "./src/content/interviews-en" }),
+const interviews = defineCollection({
+  loader: glob({ pattern: "*.yml", base: "./src/content/interviews" }),
   schema: z.object({
-    title: z.string(),
-    dek: z.string().optional(),
     interviewee: z.string(),
-    role: z.string().optional(),
     organization: z.string().optional(),
     interviewer: z.string().default("Jakub Janas"),
     date: z.coerce.date(),
-    /** Path inside /public, e.g. /interviews/photo.jpg (uploaded via Pages CMS). */
+    /** Path to the photo, e.g. /src/assets/interviews/name.jpg (uploaded through Pages CMS). */
     photo: z.string().optional(),
-    photo_alt: z.string().optional(),
     categories: z.array(z.enum(categorySlugs)).default([]),
     tags: z.array(z.string()).default([]),
-    source_url: z.string().url().optional(),
     draft: z.boolean().default(false),
+    // translated
+    title: localized,
+    short: localized,
+    dek: localized,
+    role: localized,
+    photo_alt: localized,
+    source_url: localized,
+    transcript: localized,
   }),
 });
 
-export const collections = { interviews, interviewsEn };
+export const collections = { interviews };

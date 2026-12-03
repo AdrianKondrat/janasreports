@@ -16,7 +16,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const recentCards = (await getInterviewCards()).slice(0, 8);
+// English home shows English transcripts when there are any, otherwise the Polish list.
+const enCards = lang === "en" ? await getInterviewCards("en") : [];
+const recentCards = (enCards.length ? enCards : await getInterviewCards("pl")).slice(0, 8);
 const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT as string | undefined;
 
 const navLinks = [

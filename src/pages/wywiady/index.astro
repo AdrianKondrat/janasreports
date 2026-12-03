@@ -5,7 +5,7 @@ import InterviewCard from "@/components/InterviewCard.astro";
 import { getInterviewCards } from "@/lib/interviews";
 import { site } from "@/data/content";
 
-const cards = await getInterviewCards();
+const cards = await getInterviewCards("pl");
 ---
 
 <Inner

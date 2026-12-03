@@ -2,15 +2,16 @@
 import Inner from "@/layouts/Inner.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import Monogram from "@/components/Monogram.astro";
-import { categories } from "@/data/taxonomy";
+import { Image } from "astro:assets";
+import { categories, categoryLabel } from "@/data/taxonomy";
 import { formatDate } from "@/i18n/ui";
-import { getEnglishInterviews, isoDate } from "@/lib/interviews-en";
+import { getInterviews, interviewPath } from "@/lib/interviews";
 
-const items = await getEnglishInterviews();
-const usedCategories = Object.entries(categories).filter(([slug]) =>
-  items.some((i) => (i.data.categories as string[]).includes(slug)),
-);
-const usedTags = [...new Set(items.flatMap((i) => i.data.tags))].sort((a, b) => a.localeCompare(b));
+const items = await getInterviews("en");
+const usedCategories = (Object.keys(categories) as (keyof typeof categories)[])
+  .filter((slug) => items.some((i) => i.categories.includes(slug)))
+  .map((slug) => [slug, categoryLabel(slug, "en")] as const);
+const usedTags = [...new Set(items.flatMap((i) => i.tags))].sort((a, b) => a.localeCompare(b));
 const chip =
   "rounded-full border border-ink/20 px-3 py-1 font-condensed text-[14px] text-ink/80 transition-colors hover:border-ink/50 aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-white focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none";
 ---
@@ -64,24 +65,27 @@ const chip =
       <p class="font-serif text-[18px] text-ink/70">The first English transcripts are coming soon.</p>
     ) : (
       <ul class="grid gap-x-6 gap-y-9 sm:grid-cols-2 lg:grid-cols-3" data-list>
-        {items.map((it) => {
-          const d = it.data;
-          const label = categories[d.categories[0] as keyof typeof categories] ?? "Interview";
-          const search = [d.title, d.interviewee, d.organization, d.role, d.dek, ...d.tags, ...d.categories.map((c) => categories[c])]
+        {items.map((d) => {
+          const label = d.categories.length ? categoryLabel(d.categories[0], "en") : "Interview";
+          const search = [d.title, d.interviewee, d.organization, d.role, d.dek, ...d.tags, ...d.categories.map((c) => categoryLabel(c, "en"))]
             .filter(Boolean)
             .join(" ")
             .toLowerCase();
           return (
             <li data-item data-categories={d.categories.join(" ")} data-tags={d.tags.map((t) => t.toLowerCase()).join("|")} data-text={search}>
               <article class="group">
-                <a href={`/en/interviews/${it.id}/`} class="block focus-visible:outline-none">
-                  {d.photo ? (
+                <a href={interviewPath("en", d.id)} class="block focus-visible:outline-none">
+                  {d.photo || d.photoUrl ? (
                     <div class="relative aspect-[16/10] overflow-hidden rounded-sm bg-ink">
-                      <img src={d.photo} alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                      {d.photo ? (
+                        <Image src={d.photo} alt="" widths={[320, 480, 640]} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 100vw" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                      ) : (
+                        <img src={d.photoUrl} alt="" loading="lazy" decoding="async" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+                      )}
                       <span class="kicker absolute top-3 left-3 rounded-[3px] bg-ink/70 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">{label}</span>
                     </div>
                   ) : (
-                    <Monogram name={d.interviewee} label={label} tone={it.id.length} />
+                    <Monogram name={d.interviewee} label={label} tone={d.id.length} />
                   )}
                   <h3 class="mt-3.5 font-serif text-[20px] leading-[1.22] font-semibold text-pretty group-hover:text-eu-deep group-focus-visible:underline">
                     {d.title}
@@ -89,7 +93,7 @@ const chip =
                   </h3>
                 </a>
                 <p class="mt-1.5 font-condensed text-[14px] text-ink/75">{[d.interviewee, d.organization].filter(Boolean).join(", ")}</p>
-                <time datetime={isoDate(d.date)} class="mt-0.5 block font-condensed text-[13px] text-ink/50">{formatDate(isoDate(d.date), "en")}</time>
+                <time datetime={d.iso} class="mt-0.5 block font-condensed text-[13px] text-ink/50">{formatDate(d.iso, "en")}</time>
               </article>
             </li>
           );
