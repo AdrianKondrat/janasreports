@@ -14,6 +14,7 @@ export const site = {
     "https://www.linkedin.com/newsletters/przebijanie-brukselskiej-ba%C5%84ki-7514217847607193600/",
   linkedinUrl: "https://be.linkedin.com/in/james-janas",
   instagramUrl: "https://www.instagram.com/",
+  tiktokUrl: "https://www.tiktok.com/@janasreports.eu",
   author: "Jakub James Janas",
 } as const;
 
@@ -93,12 +94,39 @@ export const analyses = [
   },
 ];
 
-/** "Bruksela w 60 sekund" — fill `url` once episodes are published. */
-export const shorts = [
-  { title: "Lobbing to gra zespołowa", url: "" },
-  { title: "Energia ponad gazem", url: "" },
-  { title: "Tajwańskie inwestycje", url: "" },
-  { title: "Prawa pracownicze z UE", url: "" },
-  { title: "Deregulacja po unijnemu", url: "" },
-  { title: "Jak działa trilog?", url: "" },
+/** TikTok videos from @janasreports.eu, newest first (source: profile scrape, 2026-12-03). */
+export const videos = [
+  { title: "Zarządzamy unijnym ryzykiem", date: "2026-05-06", url: "https://www.tiktok.com/@janasreports.eu/video/7636713283327741206" },
+  { title: "Jak Chiny rozgrywają Europę?", date: "2025-12-11", url: "https://www.tiktok.com/@janasreports.eu/video/7580775293917400322" },
+  { title: "Chiny to już nie „tania fabryka”", date: "2025-12-10", url: "https://www.tiktok.com/@janasreports.eu/video/7580774327096724758" },
+  { title: "Prawa człowieka w relacjach z Chinami", date: "2025-12-09", url: "https://www.tiktok.com/@janasreports.eu/video/7580772700570832150" },
+  { title: "Dlaczego polityka UE wobec Chin jest tak skomplikowana?", date: "2025-12-08", url: "https://www.tiktok.com/@janasreports.eu/video/7580756063855709462" },
+  { title: "Czy UE powinna zakazać TikToka?", date: "2025-12-07", url: "https://www.tiktok.com/@janasreports.eu/video/7580752548160638230" },
+  { title: "Jaka strategia Polski wobec Chin?", date: "2025-12-06", url: "https://www.tiktok.com/@janasreports.eu/video/7580751431905381654" },
+  { title: "Czy migracja uratuje rynek pracy w UE?", date: "2025-11-24", url: "https://www.tiktok.com/@janasreports.eu/video/7573035908329409794" },
+  { title: "Wiek emerytalny kobiet i mężczyzn", date: "2025-11-23", url: "https://www.tiktok.com/@janasreports.eu/video/7573030051684355350" },
+  { title: "Emerytura za 40 lat a kredyt hipoteczny", date: "2025-11-22", url: "https://www.tiktok.com/@janasreports.eu/video/7573027782091967766" },
+  { title: "Jak społeczeństwo widzi dojrzałe kobiety?", date: "2025-11-21", url: "https://www.tiktok.com/@janasreports.eu/video/7573022410430106883" },
+  { title: "Dlaczego młodzi nie chcą mieć dzieci?", date: "2025-11-20", url: "https://www.tiktok.com/@janasreports.eu/video/7573058989299141911" },
+  { title: "Kto zapłaci za kryzys demograficzny?", date: "2025-11-19", url: "https://www.tiktok.com/@janasreports.eu/video/7573025864820985110" },
+  { title: "Czy biurokracja zabija innowacyjność?", date: "2025-11-18", url: "https://www.tiktok.com/@janasreports.eu/video/7573092198833556758" },
+  { title: "Czy UE uzależnia się od Pekinu?", date: "2025-11-17", url: "https://www.tiktok.com/@janasreports.eu/video/7573091231165713686" },
+  { title: "Budżet UE: kto zapłaci za transformację?", date: "2025-11-16", url: "https://www.tiktok.com/@janasreports.eu/video/7573090043623918870" },
+  { title: "Czy OZE to tylko klimat?", date: "2025-11-15", url: "https://www.tiktok.com/@janasreports.eu/video/7567384516944301314" },
+  { title: "Skąd UE ma wziąć pieniądze na obronność?", date: "2025-11-14", url: "https://www.tiktok.com/@janasreports.eu/video/7567384049895902486" },
+  { title: "Mercosur a polskie rolnictwo", date: "2025-11-13", url: "https://www.tiktok.com/@janasreports.eu/video/7567383439582760214" },
+  { title: "Klimat czy konkurencyjność?", date: "2025-11-12", url: "https://www.tiktok.com/@janasreports.eu/video/7567382923641441558" },
+  { title: "ETS i cel redukcji emisji o 90%", date: "2025-11-11", url: "https://www.tiktok.com/@janasreports.eu/video/7567382639393393942" },
+  { title: "Bez stali nie ma przemysłu zbrojeniowego", date: "2025-11-10", url: "https://www.tiktok.com/@janasreports.eu/video/7567381702952193302" },
+  { title: "Zielony Ład jako pole bitwy", date: "2025-11-09", url: "https://www.tiktok.com/@janasreports.eu/video/7567381120493358358" },
+  { title: "Lobby chińskie a polityka klimatyczna", date: "2025-11-08", url: "https://www.tiktok.com/@janasreports.eu/video/7567380906319629590" },
+  { title: "Kto zamyka polskie kopalnie?", date: "2025-11-07", url: "https://www.tiktok.com/@janasreports.eu/video/7567380536507895062" },
+  { title: "Czy banki zamrożą nasze oszczędności?", date: "2025-11-06", url: "https://www.tiktok.com/@janasreports.eu/video/7567324937640332566" },
+  { title: "Dlaczego PEPP okazał się klapą?", date: "2025-11-05", url: "https://www.tiktok.com/@janasreports.eu/video/7567324543988075798" },
+  { title: "Czy nasze oszczędności sfinansują Europę?", date: "2025-11-04", url: "https://www.tiktok.com/@janasreports.eu/video/7566649294829145366" },
+  { title: "Polska bezgotówkowa", date: "2025-11-02", url: "https://www.tiktok.com/@janasreports.eu/video/7566646289803300118" },
+  { title: "Oszczędności emerytalne zamiast gotówki", date: "2025-11-01", url: "https://www.tiktok.com/@janasreports.eu/video/7566645178459524374" },
+  { title: "Europejczycy trzymają majątek w gotówce", date: "2025-10-31", url: "https://www.tiktok.com/@janasreports.eu/video/7566644690921983254" },
+  { title: "Trzyetapowy model życia jest martwy", date: "2025-10-30", url: "https://www.tiktok.com/@janasreports.eu/video/7566644126343630102" },
+  { title: "Moja emerytura to ćwierć pensji", date: "2025-10-29", url: "https://www.tiktok.com/@janasreports.eu/video/7566626052856974614" },
 ];

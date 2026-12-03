@@ -29,6 +29,7 @@ export const ui = {
     contact: "Skontaktuj się",
     shorts: "Bruksela w 60 sekund",
     soon: "Wkrótce",
+    allVideos: "Wszystkie wideo",
     menu: "Menu",
   },
   en: {
@@ -58,6 +59,7 @@ export const ui = {
     contact: "Get in touch",
     shorts: "Brussels in 60 seconds",
     soon: "Coming soon",
+    allVideos: "All videos",
     menu: "Menu",
   },
 } as const;

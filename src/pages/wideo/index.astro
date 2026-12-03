@@ -1,0 +1,25 @@
+---
+import Inner from "@/layouts/Inner.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import VideoCard from "@/components/VideoCard.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import { videoCards } from "@/lib/videos";
+import { site } from "@/data/content";
+import { ui } from "@/i18n/ui";
+---
+
+<Inner
+  title="Wideo — Janas Reports EU"
+  description="Krótkie wideo z serii „Bruksela w 60 sekund”: najważniejsze wątki z rozmów o unijnej polityce, biznesie i regulacjach."
+>
+  <section class="px-5 pt-10 pb-14 md:mx-10 md:px-0 md:pt-12" aria-labelledby="videos-title">
+    <SectionHeading title={ui.pl.shorts} id="videos-title" />
+    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-x-3 md:gap-y-4 lg:grid-cols-6">
+      {videoCards.map((v) => <li><VideoCard video={v} lang="pl" /></li>)}
+    </ul>
+    <p class="mt-10 font-condensed text-[15px] text-ink/70">
+      Więcej na
+      <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-ink hover:text-eu-deep">TikToku <ArrowUpRight class="size-4" /></a>.
+    </p>
+  </section>
+</Inner>

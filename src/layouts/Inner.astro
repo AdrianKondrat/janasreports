@@ -12,6 +12,7 @@ const { title, description, lang = "pl" } = Astro.props;
 const ui = dict[lang];
 const home = lang === "pl" ? "/" : "/en/";
 const interviewsHref = lang === "pl" ? "/wywiady/" : "/en/interviews/";
+const videoHref = lang === "pl" ? "/wideo/" : "/en/videos/";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
@@ -27,6 +28,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         </a>
         <nav aria-label="Main" class="flex items-center gap-5 font-condensed text-[16px] md:gap-7 md:text-[17px]">
           <a href={interviewsHref} class="text-white/90 hover:text-white">{ui.nav.interviews}</a>
+          <a href={videoHref} class="text-white/90 hover:text-white">{ui.nav.video}</a>
           <a href={`${home}#newsletter`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.newsletter}</a>
           <a href={`${home}#wspolpraca`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.collab}</a>
         </nav>
