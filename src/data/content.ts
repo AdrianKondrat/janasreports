@@ -13,9 +13,16 @@ export const site = {
   newsletterUrl:
     "https://www.linkedin.com/newsletters/przebijanie-brukselskiej-ba%C5%84ki-7514217847607193600/",
   linkedinUrl: "https://be.linkedin.com/in/james-janas",
-  instagramUrl: "https://www.instagram.com/",
+  instagramUrl: "https://www.instagram.com/janasreports.eu/",
   tiktokUrl: "https://www.tiktok.com/@janasreports.eu",
   author: "Jakub James Janas",
+  /**
+   * Offer page contact. Fill these in to switch the CTAs from "message on LinkedIn" to real booking:
+   * - bookingUrl: Calendly / Cal.com / Google Calendar appointment link (15-minute intro call)
+   * - email: opens a pre-filled brief email
+   */
+  bookingUrl: "",
+  email: "",
 } as const;
 
 export type Interview = {
