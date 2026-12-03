@@ -1,6 +1,7 @@
 import { getCollection } from "astro:content";
 import type { ImageMetadata } from "astro";
-import { marked } from "marked";
+import { Marked } from "marked";
+import { getImage } from "astro:assets";
 import { interviews as legacy } from "@/data/content";
 import { categoryLabel, type CategorySlug } from "@/data/taxonomy";
 
@@ -84,8 +85,39 @@ export async function getInterviews(lang: Lang): Promise<Interview[]> {
 export const interviewPath = (lang: Lang, id: string) =>
   lang === "pl" ? `/wywiady/${id}/` : `/en/interviews/${id}/`;
 
-export function renderMarkdown(md: string): string {
-  return marked.parse(md, { async: false, gfm: true }) as string;
+const esc = (t: string) =>
+  t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/**
+ * Markdown -> HTML. Images inserted in the CMS (stored as /src/assets/interviews/…) are optimised
+ * with Astro; an image on its own line becomes a <figure>, and its title (if any) the caption.
+ */
+export async function renderMarkdown(md: string): Promise<string> {
+  const optimised = new Map<string, { src: string; width?: number; height?: number }>();
+  const paths = new Set([...md.matchAll(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/g)].map((m) => m[1]));
+  for (const p of paths) {
+    const loader = images[p.startsWith("/") ? p : `/${p}`];
+    if (!loader) continue;
+    const meta = (await loader()).default;
+    const img = await getImage({ src: meta, width: Math.min(1280, meta.width), format: "webp" });
+    optimised.set(p, { src: img.src, width: img.attributes.width, height: img.attributes.height });
+  }
+  const marked = new Marked({
+    gfm: true,
+    renderer: {
+      image({ href, title, text }) {
+        const o = optimised.get(href);
+        const dims = o?.width && o?.height ? ` width="${o.width}" height="${o.height}"` : "";
+        const img = `<img src="${esc(o?.src ?? href)}" alt="${esc(text)}"${dims} loading="lazy" decoding="async">`;
+        return title ? `<figure>${img}<figcaption>${esc(title)}</figcaption></figure>` : `<figure>${img}</figure>`;
+      },
+      paragraph({ tokens }) {
+        if (tokens.length === 1 && tokens[0].type === "image") return this.parser.parseInline(tokens);
+        return false;
+      },
+    },
+  });
+  return marked.parse(md, { async: false }) as string;
 }
 
 // ---- Cards (homepage + archives) -------------------------------------------------------------
@@ -151,7 +183,7 @@ export function parseTranscript(body: string): Turn[] {
   const turns: Turn[] = [];
   for (const block of body.split(/\n\s*\n/)) {
     const text = block.trim();
-    if (!text || /^#{1,6}\s/.test(text)) continue;
+    if (!text || /^#{1,6}\s/.test(text) || /^!\[/.test(text)) continue;
     const isQuestion = /^\*\*[^*].*\*\*$/s.test(text) && !text.slice(2, -2).includes("**");
     const isIntro = turns.length === 0 && /^\*[^*].*\*$/s.test(text);
     const speaker = isQuestion ? "interviewer" : isIntro ? "intro" : "interviewee";

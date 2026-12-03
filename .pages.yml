@@ -137,6 +137,6 @@ content:
         description: >-
           Write every QUESTION as a single fully BOLD paragraph (select it, press Bold).
           ANSWERS are normal paragraphs. Pasting from Google Docs keeps the bold.
+          To put a photo between paragraphs, place the cursor where it should go and use the image
+          button in the toolbar (a caption is optional). Add the same photo in each language you publish.
           Leave a language empty and the interview simply won't appear on that language's site.
-        options:
-          media: false

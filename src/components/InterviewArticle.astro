@@ -41,7 +41,7 @@ const t = {
   },
 }[lang];
 
-const html = renderMarkdown(d.markdown);
+const html = await renderMarkdown(d.markdown);
 const minutes = Math.max(1, Math.round(d.markdown.split(/\s+/).length / 200));
 const who = [d.interviewee, d.role, d.organization].filter(Boolean).join(", ");
 const pill = "rounded-full border border-ink/20 px-3 py-1 font-condensed text-[14px] text-ink/80 hover:border-ink/50";
