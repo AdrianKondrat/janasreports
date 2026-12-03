@@ -6,8 +6,10 @@ interface Props {
   lang: Lang;
   title: string;
   description: string;
+  /** Language versions of this page (absolute paths). Defaults to the two home pages. */
+  alternates?: { pl: string; en: string };
 }
-const { lang, title, description } = Astro.props;
+const { lang, title, description, alternates = { pl: "/", en: "/en/" } } = Astro.props;
 const canonical = new URL(Astro.url.pathname, "https://janasreports.eu");
 ---
 
@@ -20,13 +22,17 @@ const canonical = new URL(Astro.url.pathname, "https://janasreports.eu");
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="pl" href="https://janasreports.eu/" />
-    <link rel="alternate" hreflang="en" href="https://janasreports.eu/en/" />
+    <link rel="alternate" hreflang="pl" href={new URL(alternates.pl, "https://janasreports.eu")} />
+    <link rel="alternate" hreflang="en" href={new URL(alternates.en, "https://janasreports.eu")} />
+    <link rel="alternate" hreflang="x-default" href={new URL(alternates.pl, "https://janasreports.eu")} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={lang === "pl" ? "pl_PL" : "en_GB"} />
+    <meta name="twitter:card" content="summary" />
     <meta name="theme-color" content="#111214" />
+    <slot name="head" />
     <meta name="generator" content={Astro.generator} />
   </head>
   <body class="min-h-dvh">

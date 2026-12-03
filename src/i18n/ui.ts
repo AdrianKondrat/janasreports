@@ -27,6 +27,7 @@ export const ui = {
     collabBio:
       "Jakub Janas, dziennikarz i producent The Parliament Magazine, wcześniej Euronews oraz Investment & Pensions Europe.",
     contact: "Skontaktuj się",
+    collabCta: "Zobacz ofertę",
     shorts: "Bruksela w 60 sekund",
     soon: "Wkrótce",
     allVideos: "Wszystkie wideo",
@@ -57,6 +58,7 @@ export const ui = {
     collabBio:
       "Jakub Janas, journalist and producer at The Parliament Magazine, formerly Euronews and Investment & Pensions Europe.",
     contact: "Get in touch",
+    collabCta: "See what I offer",
     shorts: "Brussels in 60 seconds",
     soon: "Coming soon",
     allVideos: "All videos",

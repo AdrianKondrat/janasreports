@@ -1,0 +1,352 @@
+---
+import {
+  ArrowRight,
+  ArrowUpRight,
+  CalendarCheck,
+  Check,
+  ChevronDown,
+  Clock,
+  Mail,
+  Mic,
+  Newspaper,
+  Presentation,
+  Video,
+} from "@lucide/astro";
+import Inner from "@/layouts/Inner.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { collab } from "@/data/collab";
+import { site } from "@/data/content";
+import { getInterviews } from "@/lib/interviews";
+import { videoCards } from "@/lib/videos";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const c = collab[lang];
+const other: Lang = lang === "pl" ? "en" : "pl";
+
+// ---- Real numbers + guest organisations, taken from the site's own content -------------------
+const interviews = (await getInterviews("pl")).filter((i) => !i.draft);
+const orgs = [
+  ...new Set(
+    interviews
+      .flatMap((i) => (i.organization ?? "").split(",").map((o) => o.trim()))
+      .filter(Boolean),
+  ),
+];
+const statValues = [`${interviews.length}`, `${videoCards.length}`, "PL / EN"];
+
+// ---- CTA wiring: booking link > pre-filled email > LinkedIn --------------------------------
+const hasBooking = Boolean(site.bookingUrl);
+const mailto = (subject: string) =>
+  `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(c.briefEmailBody)}`;
+const primaryHref = site.bookingUrl || site.linkedinUrl;
+const primaryLabel = hasBooking ? c.hero.primary : c.hero.primaryNoBooking;
+const primaryExt = { target: "_blank", rel: "noopener noreferrer" };
+const offerHref = (title: string) => (site.email ? mailto(`${c.briefEmailSubject}: ${title}`) : primaryHref);
+const briefHref = site.email ? mailto(c.briefEmailSubject) : null;
+
+const icons = { mic: Mic, stage: Presentation, video: Video, newspaper: Newspaper } as const;
+const interviewsPath = lang === "pl" ? "/wywiady/" : "/en/interviews/";
+const videosPath = lang === "pl" ? "/wideo/" : "/en/videos/";
+const homePath = lang === "pl" ? "/" : "/en/";
+const url = new URL(c.path, site.url).href;
+
+// ---- Structured data ----------------------------------------------------------------------
+const jsonLd = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "@id": `${site.url}/#jakub-janas`,
+    name: "Jakub Janas",
+    alternateName: site.author,
+    jobTitle: lang === "pl" ? "Dziennikarz, moderator, producent" : "Journalist, moderator, producer",
+    url: site.url,
+    sameAs: [site.linkedinUrl, site.tiktokUrl],
+    knowsLanguage: ["pl", "en"],
+    worksFor: { "@type": "Organization", name: "The Parliament Magazine" },
+    knowsAbout: ["European Union", "EU regulation", "Public affairs", "Lobbying"],
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    name: `${site.name} ${site.nameAccent}`,
+    url,
+    description: c.meta.description,
+    provider: { "@id": `${site.url}/#jakub-janas` },
+    areaServed: ["Brussels", "Warsaw", "Online"],
+    availableLanguage: ["Polish", "English"],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: c.offersTitle,
+      itemListElement: c.offers.map((o) => ({
+        "@type": "Offer",
+        itemOffered: { "@type": "Service", name: o.title, description: o.lead },
+      })),
+    },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: c.faq.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: c.crumbs.home, item: new URL(homePath, site.url).href },
+      { "@type": "ListItem", position: 2, name: c.crumbs.here, item: url },
+    ],
+  },
+];
+
+const btnPrimary =
+  "group/cta inline-flex h-12 items-center justify-center gap-2 rounded-[5px] bg-eu px-6 font-condensed text-[17px] font-bold text-white transition-colors hover:bg-[#1f86c4] focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none";
+const btnDark =
+  "group/cta inline-flex h-11 items-center gap-2 rounded-[5px] bg-ink px-5 font-condensed text-[16px] font-bold text-white transition-colors hover:bg-eu-deep focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none";
+const alternates = { pl: "/wspolpraca/", en: "/en/work-with-me/" };
+---
+
+<Inner title={c.meta.title} description={c.meta.description} lang={lang} alternates={alternates}>
+  {jsonLd.map((d) => <script slot="head" type="application/ld+json" set:html={JSON.stringify(d)} />)}
+
+  <!-- ===== Hero ===== -->
+  <section class="bg-ink text-white" aria-labelledby="collab-hero">
+    <div class="px-5 pt-3 pb-10 md:mx-10 md:px-0 md:pb-14">
+      <nav aria-label="Breadcrumb" class="flex items-center gap-2 border-t border-white/15 pt-4 font-condensed text-[14px] text-white/60">
+        <a href={homePath} class="hover:text-white">{c.crumbs.home}</a>
+        <span aria-hidden="true">/</span>
+        <span aria-current="page" class="text-white">{c.crumbs.here}</span>
+        <a href={c.path === "/wspolpraca/" ? "/en/work-with-me/" : "/wspolpraca/"} hreflang={other} class="ml-auto text-white/60 hover:text-white">{other.toUpperCase()}</a>
+      </nav>
+
+      <div class="mt-8 grid gap-8 md:grid-cols-[1.35fr_1fr] md:gap-12 md:pt-4">
+        <div>
+          <p class="kicker inline-flex w-fit items-center rounded-[3px] bg-eu px-2 py-1 text-[11.5px] text-white">{c.hero.kicker}</p>
+          <h1 id="collab-hero" class="mt-4 font-serif text-[32px] leading-[1.1] font-semibold tracking-[-0.01em] text-balance md:text-[46px]">
+            {c.hero.title}
+          </h1>
+          <p class="mt-5 max-w-xl text-[16.5px] leading-relaxed text-white/80 md:text-[17.5px]">{c.hero.lead}</p>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <a href={primaryHref} {...primaryExt} class={btnPrimary} data-cta="hero-primary">
+              {hasBooking ? <CalendarCheck class="size-5" /> : null}
+              {primaryLabel}
+              <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+            </a>
+            <a href="#oferta" class="inline-flex h-12 items-center justify-center gap-2 rounded-[5px] border border-white/30 px-6 font-condensed text-[17px] font-bold text-white transition-colors hover:border-white hover:bg-white/10 focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none">
+              {c.hero.secondary}
+            </a>
+          </div>
+
+          <p class="mt-6 max-w-xl border-l-2 border-eu pl-3 font-condensed text-[14.5px] leading-snug text-white/70">{c.hero.trust}</p>
+        </div>
+
+        <aside class="self-start rounded-md bg-white/[0.07] p-6 ring-1 ring-white/15 md:mt-2" aria-labelledby="quick-start">
+          <h2 id="quick-start" class="kicker text-eu">{c.hero.cardTitle}</h2>
+          <ul class="mt-4 space-y-3 text-[15px] leading-snug text-white/90">
+            {c.hero.cardPoints.map((p) => (
+              <li class="flex gap-3"><Check class="mt-0.5 size-4 shrink-0 text-eu" aria-hidden="true" />{p}</li>
+            ))}
+          </ul>
+          <p class="mt-5 flex items-center gap-2 border-t border-white/15 pt-4 font-condensed text-[14.5px] text-white/70">
+            <Clock class="size-4 text-eu" aria-hidden="true" />{c.hero.cardNote}
+          </p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Stats strip ===== -->
+  <section class="bg-mist" aria-label={lang === "pl" ? "W liczbach" : "In numbers"}>
+    <ul class="grid grid-cols-1 divide-y divide-ink/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:mx-10 md:px-0">
+      {c.stats.map((s, i) => (
+        <li class="flex items-baseline gap-3 py-4 sm:justify-center sm:px-4">
+          <span class="font-serif text-[30px] leading-none font-semibold text-eu-deep">{statValues[i]}</span>
+          <span class="font-condensed text-[14.5px] leading-tight text-ink/75">{s.label}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <!-- ===== Offers ===== -->
+  <section id="oferta" class="scroll-mt-4 px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="offers-title">
+    <SectionHeading title={c.offersTitle} id="offers-title" />
+    <p class="-mt-2 mb-8 max-w-2xl text-[16px] leading-relaxed text-ink/75">{c.offersLead}</p>
+    <ul class="grid gap-5 md:grid-cols-2">
+      {c.offers.map((o) => {
+        const Icon = icons[o.icon];
+        return (
+          <li id={o.id} class="scroll-mt-4">
+            <article class="flex h-full flex-col rounded-md bg-paper p-6 md:p-7">
+              <div class="flex items-start gap-4">
+                <span class="grid size-11 shrink-0 place-items-center rounded-full bg-ink text-white"><Icon class="size-5" aria-hidden="true" /></span>
+                <h3 class="font-serif text-[22px] leading-[1.2] font-semibold text-balance md:text-[24px]">{o.title}</h3>
+              </div>
+              <p class="mt-4 text-[15px] leading-relaxed text-ink/80">{o.lead}</p>
+
+              <dl class="mt-5 space-y-4 text-[14.5px] leading-snug">
+                <div>
+                  <dt class="kicker text-[11.5px] text-eu-deep">{c.includesLabel}</dt>
+                  <dd>
+                    <ul class="mt-2 space-y-1.5">
+                      {o.includes.map((i) => (
+                        <li class="flex gap-2.5"><Check class="mt-0.5 size-4 shrink-0 text-eu-deep" aria-hidden="true" />{i}</li>
+                      ))}
+                    </ul>
+                  </dd>
+                </div>
+                <div>
+                  <dt class="kicker text-[11.5px] text-eu-deep">{c.forWhoLabel}</dt>
+                  <dd class="mt-1 text-ink/80">{o.forWho}</dd>
+                </div>
+                <div>
+                  <dt class="kicker text-[11.5px] text-eu-deep">{c.formatsLabel}</dt>
+                  <dd class="mt-1 text-ink/80">{o.formats}</dd>
+                </div>
+              </dl>
+
+              <a
+                href={offerHref(o.title)}
+                {...(site.email ? {} : primaryExt)}
+                class={`${btnDark} mt-6 w-fit`}
+                data-cta={`offer-${o.id}`}
+              >
+                {c.offerCta} <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+              </a>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <!-- ===== Why ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="why-title">
+    <SectionHeading title={c.whyTitle} id="why-title" />
+    <ol class="grid gap-8 md:grid-cols-3 md:gap-10">
+      {c.why.map((w, i) => (
+        <li>
+          <span class="font-serif text-[40px] leading-none font-semibold text-eu" aria-hidden="true">{i + 1}</span>
+          <h3 class="mt-3 font-serif text-[20px] leading-snug font-semibold text-balance">{w.title}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{w.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ===== Proof ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="proof-title">
+    <SectionHeading title={c.proofTitle} id="proof-title" />
+    <div class="rounded-md bg-paper p-6 md:p-8">
+      <p class="text-[15.5px] text-ink/80">{c.proofLead}</p>
+      <ul class="mt-4 flex flex-wrap gap-2">
+        {orgs.map((o) => (
+          <li class="rounded-full bg-white px-3.5 py-1.5 font-condensed text-[15px] font-bold ring-1 ring-ink/10">{o}</li>
+        ))}
+        <li class="px-1.5 py-1.5 font-condensed text-[15px] text-ink/60">{c.proofGuests}</li>
+      </ul>
+      <div class="mt-6 flex flex-wrap gap-x-7 gap-y-2 border-t border-ink/10 pt-4 font-condensed text-[15px] font-bold">
+        <a href={interviewsPath} class="group inline-flex items-center gap-1.5 hover:text-eu-deep">
+          {c.proofInterviews} <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <a href={videosPath} class="group inline-flex items-center gap-1.5 hover:text-eu-deep">
+          {c.proofVideos} <ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
+        </a>
+        <a href={site.linkedinUrl} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-eu-deep">
+          LinkedIn <ArrowUpRight class="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Process ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="process-title">
+    <SectionHeading title={c.processTitle} id="process-title" />
+    <ol class="grid gap-px overflow-hidden rounded-md bg-ink/10 sm:grid-cols-2 lg:grid-cols-4">
+      {c.process.map((s, i) => (
+        <li class="bg-white p-5 md:p-6">
+          <span class="kicker text-[12px] text-eu-deep">{String(i + 1).padStart(2, "0")}</span>
+          <h3 class="mt-2 font-serif text-[19px] leading-snug font-semibold">{s.title}</h3>
+          <p class="mt-1.5 text-[14.5px] leading-relaxed text-ink/75">{s.body}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <!-- ===== Brief + contact ===== -->
+  <section id="kontakt" class="scroll-mt-4 px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="brief-title">
+    <div class="grid overflow-hidden rounded-md bg-ink text-white md:grid-cols-[1.1fr_1fr]">
+      <div class="p-6 md:p-9">
+        <h2 id="brief-title" class="font-serif text-[26px] leading-[1.15] font-semibold text-balance md:text-[32px]">{c.briefTitle}</h2>
+        <p class="mt-3 max-w-md text-[15px] leading-relaxed text-white/75">{c.briefLead}</p>
+        <ul class="mt-5 space-y-2.5 text-[15px] leading-snug text-white/90">
+          {c.briefItems.map((b) => (
+            <li class="flex gap-3"><span class="mt-[8px] size-1.5 shrink-0 rounded-full bg-eu" aria-hidden="true"></span>{b}</li>
+          ))}
+        </ul>
+      </div>
+      <div class="flex flex-col justify-center gap-4 bg-white/[0.06] p-6 md:p-9">
+        <a href={primaryHref} {...primaryExt} class={btnPrimary} data-cta="brief-primary">
+          {hasBooking ? <CalendarCheck class="size-5" /> : null}{primaryLabel}
+          <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+        </a>
+        {briefHref && (
+          <a href={briefHref} class="inline-flex h-12 items-center justify-center gap-2 rounded-[5px] border border-white/30 px-6 font-condensed text-[17px] font-bold transition-colors hover:border-white hover:bg-white/10 focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none" data-cta="brief-email">
+            <Mail class="size-5" aria-hidden="true" />{site.email}
+          </a>
+        )}
+        {hasBooking && (
+          <a href={site.linkedinUrl} {...primaryExt} class="text-center font-condensed text-[15px] text-white/70 underline underline-offset-4 hover:text-white">
+            {lang === "pl" ? "albo napisz na LinkedIn" : "or message me on LinkedIn"}
+          </a>
+        )}
+        <p class="flex items-center justify-center gap-2 font-condensed text-[14.5px] text-white/65">
+          <Clock class="size-4 text-eu" aria-hidden="true" />{c.briefResponse}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="px-5 pt-12 md:mx-10 md:px-0 md:pt-14" aria-labelledby="faq-title">
+    <SectionHeading title={c.faqTitle} id="faq-title" />
+    <div class="divide-y divide-ink/15 border-y border-ink/15">
+      {c.faq.map((f) => (
+        <details class="group py-1">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-serif text-[18px] leading-snug font-semibold marker:content-none focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none [&::-webkit-details-marker]:hidden">
+            {f.q}
+            <ChevronDown class="size-5 shrink-0 text-ink/50 transition-transform group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <p class="max-w-3xl pb-5 text-[15.5px] leading-relaxed text-ink/80">{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <!-- ===== Final CTA ===== -->
+  <section class="px-5 pt-12 pb-24 md:mx-10 md:px-0 md:pt-14 md:pb-14" aria-labelledby="final-title">
+    <div class="flex flex-col items-start gap-5 rounded-md bg-paper p-6 md:flex-row md:items-center md:justify-between md:p-9">
+      <div class="max-w-xl">
+        <h2 id="final-title" class="font-serif text-[24px] leading-[1.18] font-semibold text-balance md:text-[30px]">{c.finalTitle}</h2>
+        <p class="mt-2 text-[15px] leading-relaxed text-ink/75">{c.finalBody}</p>
+      </div>
+      <a href={primaryHref} {...primaryExt} class={`${btnDark} h-12 shrink-0 px-6 text-[17px]`} data-cta="final-primary">
+        {primaryLabel} <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
+      </a>
+    </div>
+  </section>
+
+  <!-- Sticky CTA on small screens -->
+  <div class="fixed inset-x-0 bottom-0 z-40 border-t border-white/10 bg-ink/95 px-4 py-3 backdrop-blur md:hidden">
+    <a href={primaryHref} {...primaryExt} class="flex h-12 w-full items-center justify-center gap-2 rounded-[5px] bg-eu font-condensed text-[17px] font-bold text-white" data-cta="sticky">
+      {hasBooking ? c.stickyCta : primaryLabel} <ArrowRight class="size-4" />
+    </a>
+  </div>
+</Inner>

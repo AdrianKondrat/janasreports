@@ -7,16 +7,19 @@ interface Props {
   title: string;
   description: string;
   lang?: Lang;
+  alternates?: { pl: string; en: string };
 }
-const { title, description, lang = "pl" } = Astro.props;
+const { title, description, lang = "pl", alternates } = Astro.props;
 const ui = dict[lang];
 const home = lang === "pl" ? "/" : "/en/";
 const interviewsHref = lang === "pl" ? "/wywiady/" : "/en/interviews/";
 const videoHref = lang === "pl" ? "/wideo/" : "/en/videos/";
+const collabHref = lang === "pl" ? "/wspolpraca/" : "/en/work-with-me/";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
 
-<Base lang={lang} title={title} description={description}>
+<Base lang={lang} title={title} description={description} alternates={alternates}>
+  <slot name="head" slot="head" />
   <div class="mx-auto max-w-[1180px] bg-white shadow-[0_1px_0_rgba(0,0,0,.04),0_24px_60px_-30px_rgba(0,0,0,.25)] md:my-8 md:overflow-hidden md:rounded-lg">
     <header class="bg-ink text-white">
       <div class="flex items-center justify-between gap-6 px-5 py-5 md:mx-10 md:px-0 md:py-6">
@@ -30,7 +33,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
           <a href={interviewsHref} class="text-white/90 hover:text-white">{ui.nav.interviews}</a>
           <a href={videoHref} class="text-white/90 hover:text-white">{ui.nav.video}</a>
           <a href={`${home}#newsletter`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.newsletter}</a>
-          <a href={`${home}#wspolpraca`} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.collab}</a>
+          <a href={collabHref} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.collab}</a>
         </nav>
       </div>
     </header>
