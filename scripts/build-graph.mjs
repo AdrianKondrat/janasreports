@@ -124,6 +124,7 @@ for (const it of items) {
     c: primary,
     l: pair(it.titles),
     who: who || null,
+    p: it.type === "video" ? (it.platform === "instagram" ? "ig" : "tt") : undefined,
     d: it.date,
     u: Object.fromEntries(Object.entries(it.urls ?? {}).map(([l, u]) => [l, it.type === "video" || it.type === "external" ? u : path(u)])),
     s: it.summaries ? pair(it.summaries, "") : null,

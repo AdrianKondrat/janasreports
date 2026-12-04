@@ -7,10 +7,10 @@ import InterviewCard from "@/components/InterviewCard.astro";
 import NewsletterForm from "@/components/NewsletterForm";
 import MobileNav from "@/components/MobileNav";
 import { ui, languages, formatDate, type Lang } from "@/i18n/ui";
-import { site, featured, analyses } from "@/data/content";
+import { site, analyses } from "@/data/content";
 import VideoCard from "@/components/VideoCard.astro";
-import { getInterviewCards } from "@/lib/interviews";
-import { videoCards, videosPath } from "@/lib/videos";
+import { getInterviewCards, getInterviews, interviewPath } from "@/lib/interviews";
+import { socialItems, videosPath } from "@/lib/videos";
 import featuredImg from "@/assets/featured.jpeg";
 
 interface Props {
@@ -21,6 +21,12 @@ const t = ui[lang];
 // English home shows English transcripts when there are any, otherwise the Polish list.
 const enCards = lang === "en" ? await getInterviewCards("en") : [];
 const recentCards = (enCards.length ? enCards : await getInterviewCards("pl")).slice(0, 8);
+// Hero = the newest interview that has a transcript in this language (falls back to Polish).
+const heroLang: Lang = lang === "en" && (await getInterviews("en")).length ? "en" : "pl";
+const latest = (await getInterviews(heroLang))[0];
+const heroPhoto = latest.photo ?? featuredImg;
+const heroHref = interviewPath(heroLang, latest.id);
+const heroMinutes = Math.max(1, Math.round(latest.markdown.split(/\s+/).length / 200));
 const endpoint = import.meta.env.PUBLIC_NEWSLETTER_ENDPOINT as string | undefined;
 
 const collabPath = lang === "pl" ? "/wspolpraca/" : "/en/work-with-me/";
@@ -36,7 +42,7 @@ const langLinks = (Object.keys(languages) as Lang[]).map((l) => ({
   label: languages[l],
   active: l === lang,
 }));
-const shown = videoCards.slice(0, 5);
+const shown = socialItems.slice(0, 5);
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const nlProps = {
   placeholder: t.nlPlaceholder,
@@ -90,37 +96,31 @@ const nlProps = {
       </div>
 
       <section id="main" class="grid gap-8 px-5 pt-6 pb-10 md:mx-10 md:grid-cols-[1.12fr_1fr] md:gap-10 md:px-0 md:pt-8 md:pb-12" aria-labelledby="hero-title">
-        <a href={featured.url} {...ext} class="group relative block overflow-hidden rounded-sm" tabindex="-1" aria-hidden="true">
+        <a href={heroHref} class="group relative block overflow-hidden rounded-sm" tabindex="-1" aria-hidden="true">
           <Image
-            src={featuredImg}
+            src={heroPhoto}
             alt=""
             widths={[480, 720, 960, 1280]}
             sizes="(min-width: 768px) 560px, 100vw"
             loading="eager"
             fetchpriority="high"
-            class="aspect-[16/10] h-full w-full object-cover object-[30%_center] transition-transform duration-700 group-hover:scale-[1.03]"
+            class="aspect-[16/10] h-full w-full object-cover object-[50%_25%] transition-transform duration-700 group-hover:scale-[1.03]"
           />
           <span class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent"></span>
         </a>
 
         <div class="flex flex-col justify-center">
           <p class="kicker inline-flex w-fit items-center gap-1.5 rounded-[3px] bg-eu px-2 py-1 text-[11.5px] text-white">
-            {t.latest} <span aria-hidden="true">•</span> {featured.readingMinutes} {t.minRead}
+            {t.latest} <span aria-hidden="true">•</span> {heroMinutes} {t.minRead}
           </p>
           <h1 id="hero-title" class="mt-4 font-serif text-[30px] leading-[1.12] font-semibold tracking-[-0.01em] text-balance md:text-[38px]">
-            <a href={featured.url} {...ext} class="decoration-eu decoration-2 underline-offset-4 hover:underline">{featured.title}</a>
+            <a href={heroHref} class="decoration-eu decoration-2 underline-offset-4 hover:underline">{latest.short}</a>
           </h1>
           <p class="mt-3 font-condensed text-[15px] text-white/70">
-            {featured.person}, {featured.affiliation} · <time datetime={featured.date}>{formatDate(featured.date, lang)}</time>
+            {[latest.interviewee, latest.organization].filter(Boolean).join(", ")} · <time datetime={latest.iso}>{formatDate(latest.iso, lang)}</time>
           </p>
-          <ul class="mt-5 space-y-2.5 text-[15px] leading-snug text-white/85">
-            {featured.points.map((p) => (
-              <li class="flex gap-3">
-                <span class="mt-[7px] size-1.5 shrink-0 rounded-full bg-eu" aria-hidden="true"></span>{p}
-              </li>
-            ))}
-          </ul>
-          <a href={featured.url} {...ext} class="group/cta mt-7 inline-flex h-11 w-fit items-center gap-2 rounded-[5px] bg-eu px-5 font-condensed text-[16px] font-bold text-white transition-colors hover:bg-[#1f86c4] focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none">
+          {latest.dek && <p class="mt-5 text-[15px] leading-snug text-white/85">{latest.dek}</p>}
+          <a href={heroHref} class="group/cta mt-7 inline-flex h-11 w-fit items-center gap-2 rounded-[5px] bg-eu px-5 font-condensed text-[16px] font-bold text-white transition-colors hover:bg-[#1f86c4] focus-visible:ring-3 focus-visible:ring-eu/50 focus-visible:outline-none">
             {t.readInterview}
             <ArrowRight class="size-4 transition-transform group-hover/cta:translate-x-0.5" />
           </a>
@@ -196,7 +196,7 @@ const nlProps = {
         </div>
       </section>
 
-      <!-- ===== Brussels in 60 seconds ===== -->
+      <!-- ===== Social media ===== -->
       <section id="wideo" class="scroll-mt-4 px-5 pt-10 pb-12 md:mx-10 md:px-0 md:pt-12" aria-labelledby="shorts-title">
         <SectionHeading title={t.shorts} id="shorts-title" />
         <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">

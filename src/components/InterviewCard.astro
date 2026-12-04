@@ -28,7 +28,7 @@ const linkProps = card.external ? { target: "_blank", rel: "noopener noreferrer"
         ) : (
           <img src={card.photoUrl} alt="" loading="lazy" class="size-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
         )}
-        <span class="kicker absolute top-3 left-3 rounded-[3px] bg-ink/70 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">{card.topic}</span>
+        <span class="kicker absolute bottom-3 left-3 rounded-[3px] bg-ink/70 px-2 py-0.5 text-[11px] text-white backdrop-blur-sm">{card.topic}</span>
       </div>
     ) : (
       <Monogram name={card.person} label={card.topic} tone={tone} />

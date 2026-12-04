@@ -10,9 +10,13 @@ import { ArrowUpRight, Minus, Plus, Search, X } from "lucide-react";
 type Lang = "pl" | "en";
 type L = { pl: string; en: string };
 type NodeType = "cat" | "int" | "vid" | "ext" | "tag";
+/** Copy key for a node: Instagram videos have their own label and "open" text. */
+const kindKey = (n: { t: NodeType; p?: "tt" | "ig" }): NodeType | "vig" => (n.t === "vid" && n.p === "ig" ? "vig" : n.t);
 type GNode = {
   id: string;
   t: NodeType;
+  /** Platform of a video node: tt = TikTok, ig = Instagram. */
+  p?: "tt" | "ig";
   c: string | null;
   l: L;
   who?: string | null;
@@ -40,9 +44,9 @@ const T = {
   pl: {
     search: "Szukaj osoby, tematu, instytucji…",
     all: "Wszystkie",
-    kinds: { cat: "Temat", int: "Wywiad", vid: "Wideo · TikTok", ext: "Wywiad · LinkedIn", tag: "Hasło" } as Record<NodeType, string>,
+    kinds: { cat: "Temat", int: "Wywiad", vid: "Wideo · TikTok", vig: "Wideo · Instagram", ext: "Wywiad · LinkedIn", tag: "Hasło" } as Record<NodeType | "vig", string>,
     legend: { int: "Wywiad", vid: "Wideo", ext: "Zewnętrzny", tag: "Hasło" },
-    open: { int: "Czytaj wywiad", vid: "Oglądaj na TikToku", ext: "Czytaj na LinkedIn" } as Record<string, string>,
+    open: { int: "Czytaj wywiad", vid: "Oglądaj na TikToku", vig: "Oglądaj na Instagramie", ext: "Czytaj na LinkedIn" } as Record<string, string>,
     related: "Powiązane",
     inTopic: "W tym temacie",
     withTag: "Wywiady z tym hasłem",
@@ -62,9 +66,9 @@ const T = {
   en: {
     search: "Search a person, topic, institution…",
     all: "All",
-    kinds: { cat: "Topic", int: "Interview", vid: "Video · TikTok", ext: "Interview · LinkedIn", tag: "Keyword" } as Record<NodeType, string>,
+    kinds: { cat: "Topic", int: "Interview", vid: "Video · TikTok", vig: "Video · Instagram", ext: "Interview · LinkedIn", tag: "Keyword" } as Record<NodeType | "vig", string>,
     legend: { int: "Interview", vid: "Video", ext: "External", tag: "Keyword" },
-    open: { int: "Read the interview", vid: "Watch on TikTok", ext: "Read on LinkedIn" } as Record<string, string>,
+    open: { int: "Read the interview", vid: "Watch on TikTok", vig: "Watch on Instagram", ext: "Read on LinkedIn" } as Record<string, string>,
     related: "Related",
     inTopic: "In this topic",
     withTag: "Interviews with this keyword",
@@ -724,7 +728,7 @@ export default function KnowledgeGraph({ lang }: { lang: Lang }) {
                     style={{ background: selCat ? selCat.fill : graph!.neutral[0], borderColor: selCat ? selCat.stroke : graph!.neutral[1] }}
                     aria-hidden="true"
                   />
-                  {t.kinds[sel.t]}
+                  {t.kinds[kindKey(sel)]}
                   {selCat && sel.t !== "cat" && <span className="font-normal text-ink/50 normal-case tracking-normal">· {selCat.l[lang]}</span>}
                 </p>
                 <button type="button" aria-label={t.close} onClick={() => setSelected(null)} className="-mt-1 -mr-1 grid size-7 place-items-center rounded-sm text-ink/60 hover:bg-mist hover:text-ink">
@@ -741,7 +745,7 @@ export default function KnowledgeGraph({ lang }: { lang: Lang }) {
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   className="mt-3 inline-flex items-center gap-1 font-condensed text-[15px] font-bold text-ink underline decoration-eu decoration-2 underline-offset-4 hover:text-eu-deep"
                 >
-                  {t.open[sel.t]} <ArrowUpRight className="size-4" />
+                  {t.open[kindKey(sel)]} <ArrowUpRight className="size-4" />
                 </a>
               )}
               {related.length > 0 && (

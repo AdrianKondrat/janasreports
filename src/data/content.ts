@@ -35,58 +35,8 @@ export type Interview = {
   topic: string;
 };
 
-export const featured = {
-  slug: "przyborowicz-peih",
-  title: "„W Brukseli nie mówię tylko o gazie, ale przede wszystkim…”",
-  person: "Jakub Przyborowicz",
-  affiliation: "PEIH",
-  date: "2026-11-26",
-  url: "https://pl.linkedin.com/pulse/jakub-przyborowicz-peih-w-brukseli-nie-m%C3%B3wi%C4%99-o-tylko-gazie-janas-exe8e",
-  readingMinutes: 5,
-  points: [
-    "Jak branża energetyczna buduje pozycję Polski w unijnych negocjacjach.",
-    "Dlaczego rozmowa o bezpieczeństwie energetycznym w Brukseli to dużo więcej niż gaz.",
-  ],
-};
-
-export const interviews: Interview[] = [
-  {
-    slug: "kobosko",
-    title: "Tajwan inwestuje w Polsce, a Wielki Brat…",
-    person: "Michał Kobosko",
-    affiliation: "Renew / Unia Centrum",
-    date: "2026-11-19",
-    topic: "Geopolityka",
-    url: "https://pl.linkedin.com/pulse/micha%C5%82-kobosko-renewunia-centrum-tajwan-inwestuje-w-polsce-janas-xubaf",
-  },
-  {
-    slug: "moleda-zdziech",
-    title: "Lobbing to gra zespołowa. Nikogo w Brukseli nie obchodzą nasze kłótnie",
-    person: "Prof. Małgorzata Molęda-Zdziech",
-    affiliation: "SGH",
-    date: "2026-11-12",
-    topic: "Lobbing",
-    url: "https://pl.linkedin.com/pulse/dr-hab-prof-sgh-mol%C4%99da-zdziech-lobbing-gra-zespo%C5%82owa-nikogo-janas-upzee",
-  },
-  {
-    slug: "szymanski",
-    title: "Gdyby nie Unia, wielu praw pracowniczych by nie było",
-    person: "Mateusz Szymański",
-    affiliation: "NSZZ Solidarność",
-    date: "2026-11-03",
-    topic: "Rynek pracy",
-    url: "https://pl.linkedin.com/pulse/mateusz-szyma%C5%84ski-nszz-solidarno%C5%9B%C4%87-gdyby-nie-unia-wielu-janas-wg5ce",
-  },
-  {
-    slug: "bigaj",
-    title: "Jedną ręką zdejmuje się wymogi, drugą tworzy…",
-    person: "Bartosz Bigaj",
-    affiliation: "PIU w Brukseli",
-    date: "2026-10-22",
-    topic: "Regulacje",
-    url: "https://pl.linkedin.com/pulse/bartosz-bigaj-piu-w-brukseli-jedn%C4%85-r%C4%99k%C4%85-zdejmuje-si%C4%99-wymogi-janas-5fk7e",
-  },
-];
+/** LinkedIn-only editions without a hosted page (all current interviews are hosted, see src/content/interviews). */
+export const interviews: Interview[] = [];
 
 export const analyses = [
   {
@@ -101,7 +51,7 @@ export const analyses = [
   },
 ];
 
-/** TikTok videos from @janasreports.eu, newest first (source: profile scrape, 2026-12-03). */
+/** TikTok videos from @janasreports.eu (no new ones planned for now), newest first (source: profile scrape, 2026-12-03). */
 export const videos = [
   { title: "Zarządzamy unijnym ryzykiem", date: "2026-05-06", url: "https://www.tiktok.com/@janasreports.eu/video/7636713283327741206" },
   { title: "Jak Chiny rozgrywają Europę?", date: "2025-12-11", url: "https://www.tiktok.com/@janasreports.eu/video/7580775293917400322" },
@@ -136,4 +86,21 @@ export const videos = [
   { title: "Europejczycy trzymają majątek w gotówce", date: "2025-10-31", url: "https://www.tiktok.com/@janasreports.eu/video/7566644690921983254" },
   { title: "Trzyetapowy model życia jest martwy", date: "2025-10-30", url: "https://www.tiktok.com/@janasreports.eu/video/7566644126343630102" },
   { title: "Moja emerytura to ćwierć pensji", date: "2025-10-29", url: "https://www.tiktok.com/@janasreports.eu/video/7566626052856974614" },
+];
+
+/** Instagram posts and reels from @janasreports.eu (incl. collabs with The Parliament Magazine), source: profile scrape 2026-12-04. Cover file: src/assets/videos/ig-<code>.jpg. `lang` defaults to Polish. */
+export const instagramPosts = [
+  { title: "Rozmowa z Michałem Kobosko (Renew)", date: "2026-11-19", url: "https://www.instagram.com/p/Df7CDONjAlp/", kind: "post" },
+  { title: "EU budget: the red lines", date: "2026-10-16", url: "https://www.instagram.com/p/Dejzb76KEgI/", kind: "reel", lang: "en" },
+  { title: "Brussels Climate Week", date: "2026-10-12", url: "https://www.instagram.com/p/DeZV7fZIaG5/", kind: "reel", lang: "en" },
+  { title: "Serbia’s new political era", date: "2026-10-26", url: "https://www.instagram.com/p/De9toMyqd8W/", kind: "reel", lang: "en" },
+  { title: "Northern Ireland after Brexit", date: "2026-10-14", url: "https://www.instagram.com/p/Ded4mELKlxK/", kind: "reel", lang: "en" },
+  { title: "What awaits Europe in 2027?", date: "2026-11-27", url: "https://www.instagram.com/p/DgPpAEcKXXH/", kind: "reel", lang: "en" },
+  { title: "Chasing a Eurojob in the era of AI", date: "2026-10-21", url: "https://www.instagram.com/p/DewjgEYKcI-/", kind: "reel", lang: "en" },
+  { title: "This week’s top stories", date: "2026-11-27", url: "https://www.instagram.com/p/DgP7LkLq1RB/", kind: "reel", lang: "en" },
+  { title: "Someone stole my voice", date: "2026-06-15", url: "https://www.instagram.com/p/DZmKSfAsNSW/", kind: "reel", lang: "en" },
+  { title: "Zarządzamy unijnym ryzykiem", date: "2026-05-06", url: "https://www.instagram.com/p/DX_hCsmsvNF/", kind: "reel" },
+  { title: "From rapper to explainer", date: "2026-05-07", url: "https://www.instagram.com/p/DYC953DjL6d/", kind: "post", lang: "en" },
+  { title: "Maybe it’s because I’m a Londoner", date: "2026-08-06", url: "https://www.instagram.com/p/DbtvGhssAhz/", kind: "post", lang: "en" },
+  { title: "US midterms and policy on Ukraine", date: "2026-11-06", url: "https://www.instagram.com/p/DfZkAlVq2oo/", kind: "reel", lang: "en" },
 ];

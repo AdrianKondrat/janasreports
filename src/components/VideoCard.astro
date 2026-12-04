@@ -2,10 +2,10 @@
 import { Image } from "astro:assets";
 import { Play } from "@lucide/astro";
 import { formatDate, type Lang } from "@/i18n/ui";
-import type { videoCards } from "@/lib/videos";
+import { platforms, type SocialItem } from "@/lib/videos";
 
 interface Props {
-  video: (typeof videoCards)[number];
+  video: SocialItem;
   lang: Lang;
   eager?: boolean;
 }
@@ -29,9 +29,10 @@ const { video, lang, eager = false } = Astro.props;
     />
   )}
   <span class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/10" aria-hidden="true"></span>
-  <span class="absolute top-1/2 left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lg transition-transform group-hover:scale-110" aria-hidden="true">
+  <span class="kicker absolute top-2.5 left-2.5 rounded-[3px] bg-ink/70 px-1.5 py-0.5 text-[10px] text-white backdrop-blur-sm">{platforms[video.platform]}</span>
+  {video.kind === "video" && <span class="absolute top-1/2 left-1/2 grid size-11 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-white/95 text-ink shadow-lg transition-transform group-hover:scale-110" aria-hidden="true">
     <Play class="ml-0.5 size-4 fill-current" />
-  </span>
+  </span>}
   <span class="relative font-condensed text-[14px] leading-tight font-bold">{video.title}</span>
   <span class="kicker relative mt-1 text-[10px] text-white/75">{formatDate(video.date, lang)}</span>
 </a>
