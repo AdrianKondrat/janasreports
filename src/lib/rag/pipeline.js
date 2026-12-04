@@ -5,7 +5,9 @@ import { loadIndex, rankItems, search } from "./retrieve.js";
 export { loadIndex };
 
 /** Hides the JSON footer from streamed text (holds back a tail in case the marker is split across chunks). */
-export function footerFilter(write) {
+export function footerFilter(rawWrite) {
+  // Some models write citations as 【2】 instead of [2]; normalise so the UI can link them.
+  const write = (t) => rawWrite(t.replace(/【/g, "[").replace(/】/g, "]"));
   let pending = "";
   let hidden = false;
   return {

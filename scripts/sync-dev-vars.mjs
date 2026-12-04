@@ -16,7 +16,10 @@ function readEnv(text) {
   }
   return out;
 }
-const merged = { ...fromFile, ...Object.fromEntries(KEYS.filter((k) => process.env[k]).map((k) => [k, process.env[k]])) };
+// The project's .env wins over variables inherited from the shell: a stale OPENROUTER_API_KEY exported in a terminal or app
+// environment would otherwise silently replace the key in .env (Node's --env-file behaves that way too).
+const merged = { ...Object.fromEntries(KEYS.filter((k) => process.env[k]).map((k) => [k, process.env[k]])), ...fromFile };
+for (const k of KEYS) if (fromFile[k] && process.env[k] && fromFile[k] !== process.env[k]) console.warn(`! ${k} in your shell differs from .env; using .env here (npm run rag:* scripts still prefer the shell value)`);
 const lines = KEYS.filter((k) => merged[k]).map((k) => `${k}=${merged[k]}`);
 const out = lines.join("\n") + "\n";
 writeFileSync(".dev.vars", out);
