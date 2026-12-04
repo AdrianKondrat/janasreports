@@ -17,7 +17,7 @@ import SectionHeading from "@/components/SectionHeading.astro";
 import { collab } from "@/data/collab";
 import { site } from "@/data/content";
 import { getInterviews } from "@/lib/interviews";
-import { videoCards } from "@/lib/videos";
+import { socialItems } from "@/lib/videos";
 import type { Lang } from "@/i18n/ui";
 
 interface Props {
@@ -36,7 +36,7 @@ const orgs = [
       .filter(Boolean),
   ),
 ];
-const statValues = [`${interviews.length}`, `${videoCards.length}`, "PL / EN"];
+const statValues = [`${interviews.length}`, `${socialItems.filter((i) => i.kind === "video").length}`, "PL / EN"];
 
 // ---- CTA wiring: booking link > pre-filled email > LinkedIn --------------------------------
 const hasBooking = Boolean(site.bookingUrl);

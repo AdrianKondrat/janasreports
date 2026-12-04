@@ -101,7 +101,7 @@ export const analyses = [
   },
 ];
 
-/** TikTok videos from @janasreports.eu, newest first (source: profile scrape, 2026-12-03). */
+/** TikTok videos from @janasreports.eu (no new ones planned for now), newest first (source: profile scrape, 2026-12-03). */
 export const videos = [
   { title: "Zarządzamy unijnym ryzykiem", date: "2026-05-06", url: "https://www.tiktok.com/@janasreports.eu/video/7636713283327741206" },
   { title: "Jak Chiny rozgrywają Europę?", date: "2025-12-11", url: "https://www.tiktok.com/@janasreports.eu/video/7580775293917400322" },
@@ -136,4 +136,21 @@ export const videos = [
   { title: "Europejczycy trzymają majątek w gotówce", date: "2025-10-31", url: "https://www.tiktok.com/@janasreports.eu/video/7566644690921983254" },
   { title: "Trzyetapowy model życia jest martwy", date: "2025-10-30", url: "https://www.tiktok.com/@janasreports.eu/video/7566644126343630102" },
   { title: "Moja emerytura to ćwierć pensji", date: "2025-10-29", url: "https://www.tiktok.com/@janasreports.eu/video/7566626052856974614" },
+];
+
+/** Instagram posts and reels from @janasreports.eu (incl. collabs with The Parliament Magazine), source: profile scrape 2026-12-04. Cover file: src/assets/videos/ig-<code>.jpg */
+export const instagramPosts = [
+  { title: "Rozmowa z Michałem Kobosko (Renew)", date: "2026-11-19", url: "https://www.instagram.com/p/Df7CDONjAlp/", kind: "post" },
+  { title: "EU budget: the red lines", date: "2026-10-16", url: "https://www.instagram.com/p/Dejzb76KEgI/", kind: "reel" },
+  { title: "Brussels Climate Week", date: "2026-10-12", url: "https://www.instagram.com/p/DeZV7fZIaG5/", kind: "reel" },
+  { title: "Serbia’s new political era", date: "2026-10-26", url: "https://www.instagram.com/p/De9toMyqd8W/", kind: "reel" },
+  { title: "Northern Ireland after Brexit", date: "2026-10-14", url: "https://www.instagram.com/p/Ded4mELKlxK/", kind: "reel" },
+  { title: "What awaits Europe in 2027?", date: "2026-11-27", url: "https://www.instagram.com/p/DgPpAEcKXXH/", kind: "reel" },
+  { title: "Chasing a Eurojob in the era of AI", date: "2026-10-21", url: "https://www.instagram.com/p/DewjgEYKcI-/", kind: "reel" },
+  { title: "This week’s top stories", date: "2026-11-27", url: "https://www.instagram.com/p/DgP7LkLq1RB/", kind: "reel" },
+  { title: "Someone stole my voice", date: "2026-06-15", url: "https://www.instagram.com/p/DZmKSfAsNSW/", kind: "reel" },
+  { title: "Zarządzamy unijnym ryzykiem", date: "2026-05-06", url: "https://www.instagram.com/p/DX_hCsmsvNF/", kind: "reel" },
+  { title: "From rapper to explainer", date: "2026-05-07", url: "https://www.instagram.com/p/DYC953DjL6d/", kind: "post" },
+  { title: "Maybe it’s because I’m a Londoner", date: "2026-08-06", url: "https://www.instagram.com/p/DbtvGhssAhz/", kind: "post" },
+  { title: "US midterms and policy on Ukraine", date: "2026-11-06", url: "https://www.instagram.com/p/DfZkAlVq2oo/", kind: "reel" },
 ];

@@ -10,7 +10,7 @@ import { ui, languages, formatDate, type Lang } from "@/i18n/ui";
 import { site, featured, analyses } from "@/data/content";
 import VideoCard from "@/components/VideoCard.astro";
 import { getInterviewCards } from "@/lib/interviews";
-import { videoCards, videosPath } from "@/lib/videos";
+import { socialItems, videosPath } from "@/lib/videos";
 import featuredImg from "@/assets/featured.jpeg";
 
 interface Props {
@@ -36,7 +36,7 @@ const langLinks = (Object.keys(languages) as Lang[]).map((l) => ({
   label: languages[l],
   active: l === lang,
 }));
-const shown = videoCards.slice(0, 5);
+const shown = socialItems.slice(0, 5);
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 const nlProps = {
   placeholder: t.nlPlaceholder,
@@ -196,7 +196,7 @@ const nlProps = {
         </div>
       </section>
 
-      <!-- ===== Brussels in 60 seconds ===== -->
+      <!-- ===== Social media ===== -->
       <section id="wideo" class="scroll-mt-4 px-5 pt-10 pb-12 md:mx-10 md:px-0 md:pt-12" aria-labelledby="shorts-title">
         <SectionHeading title={t.shorts} id="shorts-title" />
         <ul class="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0 md:pb-0">

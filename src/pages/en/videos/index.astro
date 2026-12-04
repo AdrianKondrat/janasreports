@@ -1,27 +1,12 @@
 ---
 import Inner from "@/layouts/Inner.astro";
-import SectionHeading from "@/components/SectionHeading.astro";
-import VideoCard from "@/components/VideoCard.astro";
-import { ArrowUpRight } from "@lucide/astro";
-import { videoCards } from "@/lib/videos";
-import { site } from "@/data/content";
-import { ui } from "@/i18n/ui";
+import SocialList from "@/components/SocialList.astro";
 ---
 
 <Inner
   lang="en"
-  title="Video — Janas Reports EU"
-  description="Short videos from “Brussels in 60 seconds”: key moments from conversations on EU politics, business and regulation (in Polish)."
+  title="Social media — Janas Reports EU"
+  description="Posts and videos from Janas Reports EU on Instagram and TikTok: short conversations, reports and commentary on EU politics and business."
 >
-  <section class="px-5 pt-10 pb-14 md:mx-10 md:px-0 md:pt-12" aria-labelledby="videos-title">
-    <SectionHeading title={ui.en.shorts} id="videos-title" />
-    <p class="-mt-2 mb-7 max-w-2xl font-serif text-[18px] leading-snug text-ink/75">Videos are in Polish and open on TikTok.</p>
-    <ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-x-3 md:gap-y-4 lg:grid-cols-6">
-      {videoCards.map((v) => <li><VideoCard video={v} lang="en" /></li>)}
-    </ul>
-    <p class="mt-10 font-condensed text-[15px] text-ink/70">
-      More on
-      <a href={site.tiktokUrl} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-bold text-ink hover:text-eu-deep">TikTok <ArrowUpRight class="size-4" /></a>.
-    </p>
-  </section>
+  <SocialList lang="en" />
 </Inner>
