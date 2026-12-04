@@ -1,0 +1,95 @@
+---
+import Inner from "@/layouts/Inner.astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import { ChevronDown } from "@lucide/astro";
+import KnowledgeGraph from "@/components/KnowledgeGraph";
+import graph from "@/generated/graph.json";
+import type { Lang } from "@/i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const copy = {
+  pl: {
+    title: "Mapa wiedzy — Janas Reports EU",
+    description:
+      "Interaktywna mapa wywiadów, wideo i tematów z Janas Reports EU: zobacz, jak łączą się rozmowy o unijnej polityce, finansach, obronności i handlu.",
+    heading: "Mapa wiedzy",
+    lede: "Wywiady, wideo i hasła z Janas Reports EU na jednej mapie. Kolor oznacza temat, a im bliżej siebie leżą dwa punkty, tym podobniejsza jest ich treść.",
+    note: "Powiązania są wyliczane automatycznie z treści rozmów. Temat wideo jest zgadywany na podstawie najbliższych wywiadów, więc może się mylić.",
+    list: "Wszystko jako lista",
+    kinds: { int: "Wywiad", ext: "LinkedIn", vid: "TikTok" },
+    other: "Pozostałe",
+  },
+  en: {
+    title: "Knowledge map — Janas Reports EU",
+    description:
+      "An interactive map of Janas Reports EU interviews, videos and topics: see how conversations about EU politics, finance, defence and trade connect.",
+    heading: "Knowledge map",
+    lede: "Interviews, videos and keywords from Janas Reports EU on one map. Colour marks the topic, and the closer two points sit, the more similar their content.",
+    note: "Connections are computed automatically from the content of the conversations. A video’s topic is inferred from its nearest interviews, so it can be wrong.",
+    list: "Everything as a list",
+    kinds: { int: "Interview", ext: "LinkedIn", vid: "TikTok" },
+    other: "Other",
+  },
+}[lang];
+
+const alternates = { pl: "/wiedza/", en: "/en/knowledge/" };
+const rank = { int: 0, ext: 1, vid: 2 } as Record<string, number>;
+const items = graph.nodes.filter((n) => n.t === "int" || n.t === "ext" || n.t === "vid");
+const groups = graph.categories
+  .map((c) => ({ ...c, items: items.filter((n) => n.c === c.id) }))
+  .concat([{ id: "_", l: { pl: "Pozostałe", en: "Other" }, fill: graph.neutral[0], stroke: graph.neutral[1], items: items.filter((n) => !n.c) }])
+  .filter((g) => g.items.length)
+  .map((g) => ({
+    ...g,
+    items: [...g.items].sort((a, b) => rank[a.t] - rank[b.t] || (b.d ?? "").localeCompare(a.d ?? "")),
+  }));
+const titleOf = (n: (typeof items)[number]) => (n.l as Record<string, string>)[lang] || n.l.pl;
+const hrefOf = (n: (typeof items)[number]) => ((n.u as Record<string, string>)?.[lang] ?? (n.u as Record<string, string>)?.pl) as string;
+---
+
+<Inner lang={lang} title={copy.title} description={copy.description} alternates={alternates}>
+  <section class="px-5 pt-10 pb-14 md:mx-10 md:px-0 md:pt-12" aria-labelledby="kg-title">
+    <SectionHeading title={copy.heading} id="kg-title" />
+    <p class="-mt-2 mb-2 max-w-2xl font-serif text-[19px] leading-snug text-ink/85">{copy.lede}</p>
+    <p class="mb-6 max-w-2xl font-condensed text-[14.5px] text-ink/60">{copy.note}</p>
+
+    <KnowledgeGraph client:visible lang={lang} />
+
+    <details class="group mt-10 border-t border-ink/25">
+      <summary class="flex cursor-pointer list-none items-center gap-3 py-4 select-none [&::-webkit-details-marker]:hidden">
+        <h2 id="kg-list" class="kicker text-ink">{copy.list}</h2>
+        <span class="font-condensed text-[14px] text-ink/55">({items.length})</span>
+        <span class="h-px flex-1 bg-ink/25" aria-hidden="true"></span>
+        <ChevronDown class="size-5 text-ink/70 transition-transform duration-200 group-open:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
+      </summary>
+      <div class="grid gap-x-10 gap-y-8 pt-3 md:grid-cols-2">
+        {groups.map((g) => (
+          <section aria-labelledby={`kg-${g.id}`}>
+            <h3 id={`kg-${g.id}`} class="mb-2 flex items-center gap-2 font-serif text-[20px] font-semibold">
+              <span class="size-3.5 rounded-full border-2" style={`background:${g.fill};border-color:${g.stroke}`} aria-hidden="true"></span>
+              {(g.l as Record<string, string>)[lang]}
+            </h3>
+            <ul class="space-y-1.5 border-l border-ink/15 pl-4">
+              {g.items.map((n) => {
+                const href = hrefOf(n);
+                const ext = href?.startsWith("http");
+                return (
+                  <li class="font-condensed text-[16px] leading-snug">
+                    <span class="kicker mr-1.5 text-[11px] text-ink/50">{copy.kinds[n.t as "int" | "ext" | "vid"]}</span>
+                    <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} class="text-ink underline decoration-ink/25 underline-offset-[3px] hover:text-eu-deep hover:decoration-eu">
+                      {n.who ? `${n.who.split(" · ")[0]} — ` : ""}{titleOf(n)}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </details>
+  </section>
+</Inner>

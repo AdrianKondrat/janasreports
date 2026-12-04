@@ -14,6 +14,7 @@ const ui = dict[lang];
 const home = lang === "pl" ? "/" : "/en/";
 const interviewsHref = lang === "pl" ? "/wywiady/" : "/en/interviews/";
 const videoHref = lang === "pl" ? "/wideo/" : "/en/videos/";
+const knowledgeHref = lang === "pl" ? "/wiedza/" : "/en/knowledge/";
 const collabHref = lang === "pl" ? "/wspolpraca/" : "/en/work-with-me/";
 const ext = { target: "_blank", rel: "noopener noreferrer" };
 ---
@@ -32,6 +33,7 @@ const ext = { target: "_blank", rel: "noopener noreferrer" };
         <nav aria-label="Main" class="flex items-center gap-5 font-condensed text-[16px] md:gap-7 md:text-[17px]">
           <a href={interviewsHref} class="text-white/90 hover:text-white">{ui.nav.interviews}</a>
           <a href={videoHref} class="text-white/90 hover:text-white">{ui.nav.video}</a>
+          <a href={knowledgeHref} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.knowledge}</a>
           <a href={lang === "pl" ? "/newsletter/" : "/en/newsletter/"} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.newsletter}</a>
           <a href={collabHref} class="hidden text-white/90 hover:text-white sm:inline">{ui.nav.collab}</a>
         </nav>
