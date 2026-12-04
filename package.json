@@ -7,7 +7,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node --env-file-if-exists=.env scripts/build-rag-index.mjs && astro build",
+    "build": "node --env-file-if-exists=.env scripts/build-rag-index.mjs && node scripts/build-graph.mjs && astro build",
+    "graph:build": "node scripts/build-graph.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "rag:index": "node --env-file-if-exists=.env scripts/build-rag-index.mjs",

@@ -6,7 +6,7 @@ export const ui = {
     tagline: "Przebijanie brukselskiej bańki",
     metaDescription:
       "Jak polski biznes, instytucje oraz europosłowie i europosłanki radzą sobie w unijnej grze o miliardy i regulacje? Wywiady i analizy z Brukseli.",
-    nav: { interviews: "Wywiady", video: "Wideo", newsletter: "Newsletter", collab: "Współpraca" },
+    nav: { interviews: "Wywiady", video: "Wideo", knowledge: "Mapa wiedzy", newsletter: "Newsletter", collab: "Współpraca" },
     latest: "Najnowszy wywiad",
     minRead: "min czytania",
     readInterview: "Czytaj wywiad",
@@ -37,7 +37,7 @@ export const ui = {
     tagline: "Piercing the Brussels bubble",
     metaDescription:
       "How Polish business, institutions and MEPs play the EU game of billions and regulation. Interviews and analysis from Brussels.",
-    nav: { interviews: "Interviews", video: "Video", newsletter: "Newsletter", collab: "Work with me" },
+    nav: { interviews: "Interviews", video: "Video", knowledge: "Knowledge map", newsletter: "Newsletter", collab: "Work with me" },
     latest: "Latest interview",
     minRead: "min read",
     readInterview: "Read the interview",
