@@ -1,0 +1,22 @@
+{
+  "_note": "STARTER set drafted from interview titles, tags and categories only. Someone who knows the interviews should review each expectation and grow this to ~40. `expect` = any of these item ids must appear in the top results.",
+  "questions": [
+    { "q": "Co ZPP mówi o pakietach Omnibus?", "lang": "pl", "expect": ["zpp-binkowski"] },
+    { "q": "Kto rozmawia o SAFE i finansowaniu obronności?", "lang": "pl", "expect": ["pgz-kalbarczyk-golanski", "7567384049895902486"] },
+    { "q": "What does the defence industry say about EDIP and SAFE?", "lang": "en", "expect": ["pgz-kalbarczyk-golanski"] },
+    { "q": "Dlaczego Polaków jest tak mało w instytucjach UE? EPSO", "lang": "pl", "expect": ["tysiac-brakujacych-glosow"] },
+    { "q": "Why are there so few Poles working in the EU institutions?", "lang": "en", "expect": ["tysiac-brakujacych-glosow"] },
+    { "q": "Mercosur i polskie rolnictwo", "lang": "pl", "expect": ["witucki-businesseurope", "7567383439582760214"] },
+    { "q": "What did BusinessEurope say about Draghi and competitiveness?", "lang": "en", "expect": ["witucki-businesseurope"] },
+    { "q": "Reforma celna i e-commerce, stanowisko Allegro", "lang": "pl", "expect": ["allegro-mazur"] },
+    { "q": "Which interview covers customs reform and online marketplaces?", "lang": "en", "expect": ["allegro-mazur"] },
+    { "q": "SPC waiver i polskie firmy farmaceutyczne", "lang": "pl", "expect": ["lewiatan-grafa"] },
+    { "q": "Rola Europejskiej Federacji Bankowej i regulacje dla banków", "lang": "pl", "expect": ["zbp-galazka"] },
+    { "q": "Future Tech Poland i dyplomacja gospodarcza BGK", "lang": "pl", "expect": ["bgk-dabrowski"] },
+    { "q": "Polski biznes i woda w Brukseli", "lang": "pl", "expect": ["fpp-rzeczkowska"] },
+    { "q": "Jak Business & Science Poland zarządza ryzykiem lobbingowym?", "lang": "pl", "expect": ["bsp-czyczerski", "7636713283327741206"] },
+    { "q": "Czy UE powinna zakazać TikToka?", "lang": "pl", "expect": ["7580752548160638230"] },
+    { "q": "Is there anything on retirement age?", "lang": "en", "expect": ["7573030051684355350"] },
+    { "q": "Strategia Polski wobec Chin", "lang": "pl", "expect": ["7580751431905381654", "7580756063855709462"] }
+  ]
+}
