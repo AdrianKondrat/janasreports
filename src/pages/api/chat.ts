@@ -16,7 +16,10 @@ import { answer, loadIndex } from "@/lib/rag/pipeline.js";
  */
 export const prerender = false;
 
-const cfg = env as unknown as Record<string, string | undefined>;
+const raw = env as unknown as Record<string, string | undefined>;
+// Cloudflare does not let the same name be used for a build secret and a runtime secret, so production uses
+// OPENROUTER_RUNTIME_KEY here; locally (.dev.vars) the plain OPENROUTER_API_KEY still works.
+const cfg: Record<string, string | undefined> = { ...raw, OPENROUTER_API_KEY: raw.OPENROUTER_RUNTIME_KEY || raw.OPENROUTER_API_KEY };
 let ix: ReturnType<typeof loadIndex> | undefined;
 const getIndex = () => (ix ??= loadIndex(indexJson as any));
 const catalog = (catalogJson as { items: any[] }).items;
