@@ -35,58 +35,8 @@ export type Interview = {
   topic: string;
 };
 
-export const featured = {
-  slug: "przyborowicz-peih",
-  title: "„W Brukseli nie mówię tylko o gazie, ale przede wszystkim…”",
-  person: "Jakub Przyborowicz",
-  affiliation: "PEIH",
-  date: "2026-11-26",
-  url: "https://pl.linkedin.com/pulse/jakub-przyborowicz-peih-w-brukseli-nie-m%C3%B3wi%C4%99-o-tylko-gazie-janas-exe8e",
-  readingMinutes: 5,
-  points: [
-    "Jak branża energetyczna buduje pozycję Polski w unijnych negocjacjach.",
-    "Dlaczego rozmowa o bezpieczeństwie energetycznym w Brukseli to dużo więcej niż gaz.",
-  ],
-};
-
-export const interviews: Interview[] = [
-  {
-    slug: "kobosko",
-    title: "Tajwan inwestuje w Polsce, a Wielki Brat…",
-    person: "Michał Kobosko",
-    affiliation: "Renew / Unia Centrum",
-    date: "2026-11-19",
-    topic: "Geopolityka",
-    url: "https://pl.linkedin.com/pulse/micha%C5%82-kobosko-renewunia-centrum-tajwan-inwestuje-w-polsce-janas-xubaf",
-  },
-  {
-    slug: "moleda-zdziech",
-    title: "Lobbing to gra zespołowa. Nikogo w Brukseli nie obchodzą nasze kłótnie",
-    person: "Prof. Małgorzata Molęda-Zdziech",
-    affiliation: "SGH",
-    date: "2026-11-12",
-    topic: "Lobbing",
-    url: "https://pl.linkedin.com/pulse/dr-hab-prof-sgh-mol%C4%99da-zdziech-lobbing-gra-zespo%C5%82owa-nikogo-janas-upzee",
-  },
-  {
-    slug: "szymanski",
-    title: "Gdyby nie Unia, wielu praw pracowniczych by nie było",
-    person: "Mateusz Szymański",
-    affiliation: "NSZZ Solidarność",
-    date: "2026-11-03",
-    topic: "Rynek pracy",
-    url: "https://pl.linkedin.com/pulse/mateusz-szyma%C5%84ski-nszz-solidarno%C5%9B%C4%87-gdyby-nie-unia-wielu-janas-wg5ce",
-  },
-  {
-    slug: "bigaj",
-    title: "Jedną ręką zdejmuje się wymogi, drugą tworzy…",
-    person: "Bartosz Bigaj",
-    affiliation: "PIU w Brukseli",
-    date: "2026-10-22",
-    topic: "Regulacje",
-    url: "https://pl.linkedin.com/pulse/bartosz-bigaj-piu-w-brukseli-jedn%C4%85-r%C4%99k%C4%85-zdejmuje-si%C4%99-wymogi-janas-5fk7e",
-  },
-];
+/** LinkedIn-only editions without a hosted page (all current interviews are hosted, see src/content/interviews). */
+export const interviews: Interview[] = [];
 
 export const analyses = [
   {

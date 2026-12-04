@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T12:06:10.469Z",
+  "generated": "2026-12-04T14:45:49.241Z",
   "items": [
     {
       "id": "allegro-mazur",
@@ -15,16 +15,20 @@
         "reforma celna"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "“Koszty? Lepiej być na miejscu niż dolatywać z Warszawy.” Allegro ma pomysł na brukselski lobbing"
+        "pl": "“Koszty? Lepiej być na miejscu niż dolatywać z Warszawy.” Allegro ma pomysł na brukselski lobbing",
+        "en": "“Costs? It is better to be on the ground than to fly in from Warsaw.” Allegro has a plan for Brussels lobbying"
       },
       "summaries": {
-        "pl": "Walka o równe zasady gry z platformami z Azji, reforma celna oraz bariery administracyjne dzielące jednolity rynek - zamiast doraźnego lobbingu, Allegro stawia na stałą obecność w Brukseli. Jak wyglądają kulisy i dlaczego europejskie myślenie często kończy się na linii Odry?"
+        "pl": "Walka o równe zasady gry z platformami z Azji, reforma celna oraz bariery administracyjne dzielące jednolity rynek - zamiast doraźnego lobbingu, Allegro stawia na stałą obecność w Brukseli. Jak wyglądają kulisy i dlaczego europejskie myślenie często kończy się na linii Odry?",
+        "en": "Fighting for a level playing field with Asian platforms, customs reform and administrative barriers dividing the single market: instead of ad hoc lobbying, Allegro is betting on a permanent presence in Brussels. What happens behind the scenes, and why does European thinking so often stop at the Oder River?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/allegro-mazur/"
+        "pl": "https://janasreports.eu/wywiady/allegro-mazur/",
+        "en": "https://janasreports.eu/en/interviews/allegro-mazur/"
       }
     },
     {
@@ -40,16 +44,20 @@
         "Future Tech Poland"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "Jarosław Dąbrowski (BGK): \"W Brukseli stawiamy na twardą dyplomację gospodarczą zamiast lobbingu\""
+        "pl": "Jarosław Dąbrowski (BGK): \"W Brukseli stawiamy na twardą dyplomację gospodarczą zamiast lobbingu\"",
+        "en": "Jarosław Dąbrowski (BGK): “In Brussels, we focus on hard economic diplomacy rather than lobbying”"
       },
       "summaries": {
-        "pl": "Przed polską gospodarką stoją konkretne wyzwania: łatanie luki kapitałowej, nadchodząca zapaść demograficzna i ściągnięcie kapitału z Zachodu. Jak wygląda dyplomacja gospodarcza w praktyce, jak ściągnąć do Polski kapitał zagraniczny i jak negocjuje się flagowe projekty z Brukselą?"
+        "pl": "Przed polską gospodarką stoją konkretne wyzwania: łatanie luki kapitałowej, nadchodząca zapaść demograficzna i ściągnięcie kapitału z Zachodu. Jak wygląda dyplomacja gospodarcza w praktyce, jak ściągnąć do Polski kapitał zagraniczny i jak negocjuje się flagowe projekty z Brukselą?",
+        "en": "The Polish economy faces concrete challenges: closing the capital gap, confronting an impending demographic collapse and attracting Western capital. What does economic diplomacy look like in practice, how can Poland draw in foreign capital, and how are flagship projects negotiated with Brussels?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/bgk-dabrowski/"
+        "pl": "https://janasreports.eu/wywiady/bgk-dabrowski/",
+        "en": "https://janasreports.eu/en/interviews/bgk-dabrowski/"
       }
     },
     {
@@ -65,16 +73,20 @@
         "BSP"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "„Zarządzamy unijnym ryzykiem”. Szef BSP zdradza kulisy polskiego lobbingu w Brukseli"
+        "pl": "„Zarządzamy unijnym ryzykiem”. Szef BSP zdradza kulisy polskiego lobbingu w Brukseli",
+        "en": "“We manage EU risk”: BSP chief reveals the inner workings of Polish lobbying in Brussels"
       },
       "summaries": {
-        "pl": "Jak wygląda w praktyce walka o interesy polskich firm na europejskiej arenie? „Przebijanie brukselskiej bańki” to nowa seria wywiadów o mechanizmach wpływu w Brukseli."
+        "pl": "Jak wygląda w praktyce walka o interesy polskich firm na europejskiej arenie? „Przebijanie brukselskiej bańki” to nowa seria wywiadów o mechanizmach wpływu w Brukseli.",
+        "en": "What does fighting for the interests of Polish businesses on the European stage actually look like? “Piercing the Brussels Bubble” is a new interview series exploring the mechanics of influence in the EU capital."
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/bsp-czyczerski/"
+        "pl": "https://janasreports.eu/wywiady/bsp-czyczerski/",
+        "en": "https://janasreports.eu/en/interviews/bsp-czyczerski/"
       }
     },
     {
@@ -90,16 +102,88 @@
         "woda"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "Polski biznes nie przychodzi i przegrywa na starcie. \"Tutaj w Brukseli lobbing nie jest niczym złym\""
+        "pl": "Polski biznes nie przychodzi i przegrywa na starcie. \"Tutaj w Brukseli lobbing nie jest niczym złym\"",
+        "en": "Polish business fails to show up and loses at the starting line: “Here in Brussels, lobbying is nothing bad”"
       },
       "summaries": {
-        "pl": "Po ostatniej fali upałów woda staje się w Polsce wyzwaniem na miarę transformacji energetycznej. Temat podnosi Federacja Przedsiębiorców Polskich. Jak w praktyce wygląda ich lobbing w Brukseli i jak pokazać polskim przedsiębiorcom, że ignorowanie kryzysu wodnego po prostu przestanie się opłacać?"
+        "pl": "Po ostatniej fali upałów woda staje się w Polsce wyzwaniem na miarę transformacji energetycznej. Temat podnosi Federacja Przedsiębiorców Polskich. Jak w praktyce wygląda ich lobbing w Brukseli i jak pokazać polskim przedsiębiorcom, że ignorowanie kryzysu wodnego po prostu przestanie się opłacać?",
+        "en": "Following the recent heatwave, water is becoming a challenge for Poland on the scale of the energy transition. The issue is being raised by the Federation of Polish Entrepreneurs (FPP). What does its lobbying in Brussels look like in practice, and how can Polish businesses be shown that ignoring the water crisis will simply stop paying off?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/fpp-rzeczkowska/"
+        "pl": "https://janasreports.eu/wywiady/fpp-rzeczkowska/",
+        "en": "https://janasreports.eu/en/interviews/fpp-rzeczkowska/"
+      }
+    },
+    {
+      "id": "ideas-sankowski",
+      "type": "interview",
+      "interviewee": "Piotr Sankowski",
+      "organization": "Instytut Badawczy IDEAS",
+      "date": "2026-12-03",
+      "categories": [
+        "digital-tech",
+        "finance"
+      ],
+      "tags": [
+        "AI",
+        "The54.eu",
+        "28th regime",
+        "coalition of the willing",
+        "ESOP"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Prof. Piotr Sankowski (IDEAS): Innowacyjne spółki uciekają z Europy na starcie i na mecie – od notariusza po giełdę",
+        "en": "Prof. Piotr Sankowski (IDEAS): “Innovative companies are fleeing Europe at the start and at the finish line — from the notary to the stock exchange”"
+      },
+      "summaries": {
+        "pl": "59 europejskich naukowców i przedsiębiorców ostrzegło w liście otwartym The54.eu, że Europa przesypia rewolucję AI. Dlaczego europejskie pieniądze płyną na Wall Street i po co nam „koalicja chętnych”?",
+        "en": "59 European scientists and entrepreneurs warned in the open letter The54.eu that Europe is sleeping through the AI revolution. Why does European money flow to Wall Street, and why do we need a “coalition of the willing”?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/ideas-sankowski/",
+        "en": "https://janasreports.eu/en/interviews/ideas-sankowski/"
+      }
+    },
+    {
+      "id": "kobosko-renew",
+      "type": "interview",
+      "interviewee": "Michał Kobosko",
+      "organization": "Parlament Europejski (Renew Europe / Unia Centrum)",
+      "date": "2026-11-19",
+      "categories": [
+        "digital-tech",
+        "geopolitics"
+      ],
+      "tags": [
+        "Digital Networks Act",
+        "Taiwan",
+        "KGHM",
+        "Critical Raw Materials Act",
+        "ETS2"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Michał Kobosko (Renew/Unia Centrum): “Tajwan inwestuje w Polsce, a Wielki Brat patrzy. Chiny potrzebowały czterech dni, by nas zlokalizować”",
+        "en": "Michał Kobosko (Renew/Unia Centrum): “Taiwan is investing in Poland and Big Brother is watching. It took China four days to locate us”"
+      },
+      "summaries": {
+        "pl": "Gigantyczne inwestycje technologiczne z Tajwanu, gniewne maile od chińskiej dyplomacji i starcie z rządami o miliardy euro z rynku telekomunikacyjnego w ramach Digital Networks Act. A największym wyzwaniem Polski w Brukseli może być brak widoczności narodowych czempionów.",
+        "en": "Massive tech investments from Taiwan, angry emails from Chinese diplomats and a major clash with European governments over billions of euros in the telecoms market under the Digital Networks Act. Poland's biggest challenge in Brussels may be the lack of visibility of its national champions."
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/kobosko-renew/",
+        "en": "https://janasreports.eu/en/interviews/kobosko-renew/"
       }
     },
     {
@@ -115,16 +199,57 @@
         "SPC waiver"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "„Musieliśmy w Brukseli złożyć skargę na Polskę”. Kulisy 25 lat walki Lewiatana o polski biznes w UE"
+        "pl": "„Musieliśmy w Brukseli złożyć skargę na Polskę”. Kulisy 25 lat walki Lewiatana o polski biznes w UE",
+        "en": "“We had to file a complaint against Poland in Brussels”: Inside 25 years of Lewiatan's fight for Polish business in the EU"
       },
       "summaries": {
-        "pl": "Wygrana z europejską Big Pharmą, dziesięcioletnia batalia z polskim rządem przed Trybunałem Sprawiedliwości UE oraz budowa geopolitycznego sojuszu północno-wschodniej flanki Europy: Konfederacja Lewiatan obchodzi 25-lecie stałej obecności w Brukseli. Jak wyglądają kulisy ich lobbingu?"
+        "pl": "Wygrana z europejską Big Pharmą, dziesięcioletnia batalia z polskim rządem przed Trybunałem Sprawiedliwości UE oraz budowa geopolitycznego sojuszu północno-wschodniej flanki Europy: Konfederacja Lewiatan obchodzi 25-lecie stałej obecności w Brukseli. Jak wyglądają kulisy ich lobbingu?",
+        "en": "A victory over Europe's Big Pharma, a ten-year battle against the Polish government before the Court of Justice of the EU, and building a geopolitical alliance on Europe's north-eastern flank: the Polish Confederation Lewiatan is celebrating 25 years of permanent presence in Brussels. What happens behind the scenes of its lobbying?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/lewiatan-grafa/"
+        "pl": "https://janasreports.eu/wywiady/lewiatan-grafa/",
+        "en": "https://janasreports.eu/en/interviews/lewiatan-grafa/"
+      }
+    },
+    {
+      "id": "peih-przyborowicz",
+      "type": "interview",
+      "interviewee": "Jakub Przyborowicz",
+      "organization": "Polish Energy Infrastructure House (PEIH)",
+      "date": "2026-11-26",
+      "categories": [
+        "energy-climate",
+        "defence",
+        "lobbying"
+      ],
+      "tags": [
+        "PEIH",
+        "TEN-E",
+        "hydrogen",
+        "LNG",
+        "PSE",
+        "GAZ-SYSTEM",
+        "PERN"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Jakub Przyborowicz (PEIH): “W Brukseli nie mówię tylko o gazie, ale przede wszystkim o energii i molekułach. A czołgi NATO i tak nie pojadą na prąd”",
+        "en": "Jakub Przyborowicz (PEIH): “In Brussels, I no longer talk just about gas, but above all about energy and molecules. And NATO tanks will not run on electricity anyway”"
+      },
+      "summaries": {
+        "pl": "Trzej państwowi operatorzy, PSE, GAZ-SYSTEM i PERN, połączyli siły i otworzyli w Brukseli Polish Energy Infrastructure House. Jak sprzedać unijnym urzędnikom rurociągi i jak 1,8 etatu ma wygrać z zachodnimi lobbystami?",
+        "en": "Three state-owned operators, PSE, GAZ-SYSTEM and PERN, joined forces to open the Polish Energy Infrastructure House in Brussels. How do you pitch pipelines to EU officials, and how can 1.8 full-time staff compete with Western lobbyists?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/peih-przyborowicz/",
+        "en": "https://janasreports.eu/en/interviews/peih-przyborowicz/"
       }
     },
     {
@@ -141,16 +266,120 @@
         "EDIP"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "PGZ w Brukseli: Francuzi pokazują skuteczny lobbing. Bez podobnej koordynacji przegramy miliardy na zbrojenia"
+        "pl": "PGZ w Brukseli: Francuzi pokazują skuteczny lobbing. Bez podobnej koordynacji przegramy miliardy na zbrojenia",
+        "en": "PGZ in Brussels: The French show how effective lobbying is done. Without similar coordination, we will lose billions in defence funding"
       },
       "summaries": {
-        "pl": "Wraz ze wzrostem skali na zamówienia z Warszawy, polska zbrojeniówka weszła do brukselskiej gry o unijne miliardy. Przedstawiciele PGZ zdradzają kulisy starć o programy SAFE i EDIP. Czy polski przemysł potrafi narzucić własną narrację tak skutecznie jak Paryż i Berlin?"
+        "pl": "Wraz ze wzrostem skali na zamówienia z Warszawy, polska zbrojeniówka weszła do brukselskiej gry o unijne miliardy. Przedstawiciele PGZ zdradzają kulisy starć o programy SAFE i EDIP. Czy polski przemysł potrafi narzucić własną narrację tak skutecznie jak Paryż i Berlin?",
+        "en": "As orders from Warsaw scale up, Poland's defence industry has entered the Brussels race for EU billions. Representatives of PGZ reveal the behind-the-scenes clashes over the SAFE and EDIP programmes. Can Polish industry shape the narrative as effectively as Paris and Berlin?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/pgz-kalbarczyk-golanski/"
+        "pl": "https://janasreports.eu/wywiady/pgz-kalbarczyk-golanski/",
+        "en": "https://janasreports.eu/en/interviews/pgz-kalbarczyk-golanski/"
+      }
+    },
+    {
+      "id": "piu-bigaj",
+      "type": "interview",
+      "interviewee": "Bartosz Bigaj",
+      "organization": "Polska Izba Ubezpieczeń (PIU)",
+      "date": "2026-10-22",
+      "categories": [
+        "finance",
+        "eu-institutions",
+        "lobbying"
+      ],
+      "tags": [
+        "Solvency II",
+        "Savings and Investments Union",
+        "IRRD",
+        "Climate Insurance Alliance"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Bartosz Bigaj, PIU w Brukseli: Jedną ręką zdejmuje się wymogi, drugą tworzy nowe obciążenia. Europejski kapitał wciąż stoi w miejscu",
+        "en": "Bartosz Bigaj, Polish Insurance Association (PIU) in Brussels: “With one hand they lift requirements, with the other they create new burdens. European capital is still standing still”"
+      },
+      "summaries": {
+        "pl": "Bruksela zapowiada walkę o biliony euro oszczędności, a w praktyce przesuwa reformy i dokłada regulacji. Kto zapłaci za kolejne katastrofy klimatyczne i dlaczego unijny fundusz może przynieść więcej szkód niż pożytku?",
+        "en": "Brussels promises to unlock trillions of euros in savings, yet in practice it delays reforms and piles on more regulation. Who will pay for the next climate disasters, and why could an EU fund do more harm than good?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/piu-bigaj/",
+        "en": "https://janasreports.eu/en/interviews/piu-bigaj/"
+      }
+    },
+    {
+      "id": "sgh-moleda-zdziech",
+      "type": "interview",
+      "interviewee": "Małgorzata Molęda-Zdziech",
+      "organization": "Szkoła Główna Handlowa (SGH)",
+      "date": "2026-11-12",
+      "categories": [
+        "lobbying",
+        "eu-institutions"
+      ],
+      "tags": [
+        "Lobbying Act",
+        "evidence-based policy",
+        "PEIH",
+        "KSAP"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Dr hab., prof. SGH, Molęda-Zdziech: „Lobbing to gra zespołowa. Nikogo w Brukseli nie obchodzą nasze kłótnie”",
+        "en": "Prof. Małgorzata Molęda-Zdziech (SGH): “Lobbying is a team sport. Nobody in Brussels cares about our internal squabbles”"
+      },
+      "summaries": {
+        "pl": "Zapytani o polską obecność w UE eksperci i urzędnicy najczęściej odpowiadają jednym słowem: „BRAK”. Badaczka lobbingu z SGH tłumaczy, skąd bierze się brak strategii kadrowej, wiedzy o lobbingu i silnej pozycji dyplomatycznej.",
+        "en": "Asked about Poland's presence in the EU, experts and officials most often answer with a single word: “LACK”. A lobbying researcher from SGH explains where the lack of a staffing strategy, of knowledge about lobbying and of a strong diplomatic position comes from."
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/sgh-moleda-zdziech/",
+        "en": "https://janasreports.eu/en/interviews/sgh-moleda-zdziech/"
+      }
+    },
+    {
+      "id": "solidarnosc-szymanski",
+      "type": "interview",
+      "interviewee": "Mateusz Szymański",
+      "organization": "NSZZ Solidarność",
+      "date": "2026-11-03",
+      "categories": [
+        "labour",
+        "lobbying"
+      ],
+      "tags": [
+        "ETS",
+        "EESC",
+        "EU-Inc",
+        "Platform Work Directive"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Mateusz Szymański, NSZZ Solidarność: “Gdyby nie Unia, wielu praw pracowniczych w Polsce po prostu by nie wprowadzono”",
+        "en": "Mateusz Szymański, Solidarity (NSZZ Solidarność): “Without the EU, many workers' rights in Poland would simply never have been introduced”"
+      },
+      "summaries": {
+        "pl": "O kulisach unijnego lobbingu przy skromnym budżecie, sporze o ETS i projekcie EU-Inc oraz zderzeniu tradycyjnych związków z uberyzacją gospodarki.",
+        "en": "EU lobbying on a shoestring budget, the clash over the ETS and the EU-Inc project, and the collision between traditional trade unions and the gig economy."
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/solidarnosc-szymanski/",
+        "en": "https://janasreports.eu/en/interviews/solidarnosc-szymanski/"
       }
     },
     {
@@ -167,16 +396,20 @@
         "rekrutacja"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "Tysiąc brakujących głosów. Dlaczego nie ma nas w Brukseli?"
+        "pl": "Tysiąc brakujących głosów. Dlaczego nie ma nas w Brukseli?",
+        "en": "A thousand missing voices: Why are Poles absent from Brussels?"
       },
       "summaries": {
-        "pl": "W Komisji Europejskiej, sercu unijnej władzy wykonawczej, powinno pracować o co najmniej tysiąc więcej Polaków, by nasza reprezentacja odpowiadała potencjałowi demograficznemu państwa. Dlaczego, po ponad 20 lat po akcesji, wciąż nie możemy tego miejsca zająć?"
+        "pl": "W Komisji Europejskiej, sercu unijnej władzy wykonawczej, powinno pracować o co najmniej tysiąc więcej Polaków, by nasza reprezentacja odpowiadała potencjałowi demograficznemu państwa. Dlaczego, po ponad 20 lat po akcesji, wciąż nie możemy tego miejsca zająć?",
+        "en": "The European Commission, the heart of the EU's executive power, should employ at least a thousand more Poles for Poland's representation to match its demographic weight. More than 20 years after accession, why has the country still not claimed its rightful place?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/tysiac-brakujacych-glosow/"
+        "pl": "https://janasreports.eu/wywiady/tysiac-brakujacych-glosow/",
+        "en": "https://janasreports.eu/en/interviews/tysiac-brakujacych-glosow/"
       }
     },
     {
@@ -194,16 +427,20 @@
         "Draghi"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "Maciej Witucki, szef BusinessEurope: “W Polsce trwa złoty wiek. Nie widzimy, jak mocno Zachód dostał w kość”"
+        "pl": "Maciej Witucki, szef BusinessEurope: “W Polsce trwa złoty wiek. Nie widzimy, jak mocno Zachód dostał w kość”",
+        "en": "Maciej Witucki, President of BusinessEurope: “Poland is living through a golden age. We do not see how hard the West has been hit”"
       },
       "summaries": {
-        "pl": "W Strasburgu wybrzmiało orędzie o stanie Unii Europejskiej. Za politycznymi hasłami kryje się jednak narastający marazm przemysłu i głębokie pęknięcie między Wschodem a Zachodem. Czy zjednoczona Europa potrafi jeszcze mówić jednym głosem, nim rachunek za brak reform zapłacą wszyscy?"
+        "pl": "W Strasburgu wybrzmiało orędzie o stanie Unii Europejskiej. Za politycznymi hasłami kryje się jednak narastający marazm przemysłu i głębokie pęknięcie między Wschodem a Zachodem. Czy zjednoczona Europa potrafi jeszcze mówić jednym głosem, nim rachunek za brak reform zapłacą wszyscy?",
+        "en": "The State of the Union address has just been delivered in Strasbourg. Behind the political slogans, however, lies growing industrial stagnation and a widening rift between East and West. Can a united Europe still speak with one voice before everyone pays the price for stalled reforms?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/witucki-businesseurope/"
+        "pl": "https://janasreports.eu/wywiady/witucki-businesseurope/",
+        "en": "https://janasreports.eu/en/interviews/witucki-businesseurope/"
       }
     },
     {
@@ -220,16 +457,20 @@
         "IPS"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "Dr Gałązka, ZBP: W Brukseli często pisze się prawo pod swój kraj. Chcemy wyeliminować ten błąd subiektywności"
+        "pl": "Dr Gałązka, ZBP: W Brukseli często pisze się prawo pod swój kraj. Chcemy wyeliminować ten błąd subiektywności",
+        "en": "Dr Gałązka, Polish Bank Association (ZBP): “In Brussels, law is often written for one's own country. We want to eliminate this subjectivity bias”"
       },
       "summaries": {
-        "pl": "Związek Banków Polskich reprezentuje dziś przy unijnych instytucjach nie tylko interesy rodzimego sektora, ale również federacje bankowe z Węgier, Rumunii i Bułgarii. Tylko czy to znaczy, że nasz głos w Brukseli stał się silniejszy?"
+        "pl": "Związek Banków Polskich reprezentuje dziś przy unijnych instytucjach nie tylko interesy rodzimego sektora, ale również federacje bankowe z Węgier, Rumunii i Bułgarii. Tylko czy to znaczy, że nasz głos w Brukseli stał się silniejszy?",
+        "en": "Today, the Polish Bank Association represents not only the interests of Poland's domestic banking sector before the EU institutions, but also banking federations from Hungary, Romania and Bulgaria. Does that mean our voice in Brussels has genuinely grown stronger?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/zbp-galazka/"
+        "pl": "https://janasreports.eu/wywiady/zbp-galazka/",
+        "en": "https://janasreports.eu/en/interviews/zbp-galazka/"
       }
     },
     {
@@ -246,21 +487,26 @@
         "Omnibus"
       ],
       "langs": [
-        "pl"
+        "pl",
+        "en"
       ],
       "titles": {
-        "pl": "ZPP w Brukseli: W unijnym prawie regulator jest sędzią, a lobbysta adwokatem. Udawanie obiektywizmu to błąd"
+        "pl": "ZPP w Brukseli: W unijnym prawie regulator jest sędzią, a lobbysta adwokatem. Udawanie obiektywizmu to błąd",
+        "en": "ZPP in Brussels: “In EU law, the regulator is the judge and the lobbyist is the lawyer. Pretending to be objective is a mistake”"
       },
       "summaries": {
-        "pl": "Związek Przedsiębiorców i Pracodawców zbliża się do dziesięciolecia swojej stałej obecności w Brukseli. Jak przebić się z głosem środkowoeuropejskiego biznesu w Brukseli i dlaczego przy tworzeniu unijnego prawa najlepiej sprawdza się wykładanie kart na stół?"
+        "pl": "Związek Przedsiębiorców i Pracodawców zbliża się do dziesięciolecia swojej stałej obecności w Brukseli. Jak przebić się z głosem środkowoeuropejskiego biznesu w Brukseli i dlaczego przy tworzeniu unijnego prawa najlepiej sprawdza się wykładanie kart na stół?",
+        "en": "The Union of Entrepreneurs and Employers (ZPP) is approaching a decade of permanent presence in Brussels. How do you make the voice of Central European business heard in the EU capital, and why does putting your cards on the table work best when shaping EU law?"
       },
       "urls": {
-        "pl": "https://janasreports.eu/wywiady/zpp-binkowski/"
+        "pl": "https://janasreports.eu/wywiady/zpp-binkowski/",
+        "en": "https://janasreports.eu/en/interviews/zpp-binkowski/"
       }
     },
     {
       "id": "7636713283327741206",
       "type": "video",
+      "platform": "tiktok",
       "date": "2026-05-06",
       "langs": [
         "pl"
@@ -282,6 +528,7 @@
     {
       "id": "7580775293917400322",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-12-11",
       "langs": [
         "pl"
@@ -305,6 +552,7 @@
     {
       "id": "7580774327096724758",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-12-10",
       "langs": [
         "pl"
@@ -328,6 +576,7 @@
     {
       "id": "7580772700570832150",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-12-09",
       "langs": [
         "pl"
@@ -350,6 +599,7 @@
     {
       "id": "7580756063855709462",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-12-08",
       "langs": [
         "pl"
@@ -372,6 +622,7 @@
     {
       "id": "7580752548160638230",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-12-07",
       "langs": [
         "pl"
@@ -395,6 +646,7 @@
     {
       "id": "7580751431905381654",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-12-06",
       "langs": [
         "pl"
@@ -417,6 +669,7 @@
     {
       "id": "7573035908329409794",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-24",
       "langs": [
         "pl"
@@ -439,6 +692,7 @@
     {
       "id": "7573030051684355350",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-23",
       "langs": [
         "pl"
@@ -461,6 +715,7 @@
     {
       "id": "7573027782091967766",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-22",
       "langs": [
         "pl"
@@ -483,6 +738,7 @@
     {
       "id": "7573022410430106883",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-21",
       "langs": [
         "pl"
@@ -506,6 +762,7 @@
     {
       "id": "7573058989299141911",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-20",
       "langs": [
         "pl"
@@ -529,6 +786,7 @@
     {
       "id": "7573025864820985110",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-19",
       "langs": [
         "pl"
@@ -552,6 +810,7 @@
     {
       "id": "7573092198833556758",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-18",
       "langs": [
         "pl"
@@ -577,6 +836,7 @@
     {
       "id": "7573091231165713686",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-17",
       "langs": [
         "pl"
@@ -600,6 +860,7 @@
     {
       "id": "7573090043623918870",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-16",
       "langs": [
         "pl"
@@ -624,6 +885,7 @@
     {
       "id": "7567384516944301314",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-15",
       "langs": [
         "pl"
@@ -647,6 +909,7 @@
     {
       "id": "7567384049895902486",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-14",
       "langs": [
         "pl"
@@ -670,6 +933,7 @@
     {
       "id": "7567383439582760214",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-13",
       "langs": [
         "pl"
@@ -693,6 +957,7 @@
     {
       "id": "7567382923641441558",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-12",
       "langs": [
         "pl"
@@ -717,6 +982,7 @@
     {
       "id": "7567382639393393942",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-11",
       "langs": [
         "pl"
@@ -740,6 +1006,7 @@
     {
       "id": "7567381702952193302",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-10",
       "langs": [
         "pl"
@@ -763,6 +1030,7 @@
     {
       "id": "7567381120493358358",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-09",
       "langs": [
         "pl"
@@ -785,6 +1053,7 @@
     {
       "id": "7567380906319629590",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-08",
       "langs": [
         "pl"
@@ -809,6 +1078,7 @@
     {
       "id": "7567380536507895062",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-07",
       "langs": [
         "pl"
@@ -832,6 +1102,7 @@
     {
       "id": "7567324937640332566",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-06",
       "langs": [
         "pl"
@@ -855,6 +1126,7 @@
     {
       "id": "7567324543988075798",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-05",
       "langs": [
         "pl"
@@ -878,6 +1150,7 @@
     {
       "id": "7566649294829145366",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-04",
       "langs": [
         "pl"
@@ -900,6 +1173,7 @@
     {
       "id": "7566646289803300118",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-02",
       "langs": [
         "pl"
@@ -922,6 +1196,7 @@
     {
       "id": "7566645178459524374",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-11-01",
       "langs": [
         "pl"
@@ -944,6 +1219,7 @@
     {
       "id": "7566644690921983254",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-10-31",
       "langs": [
         "pl"
@@ -966,6 +1242,7 @@
     {
       "id": "7566644126343630102",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-10-30",
       "langs": [
         "pl"
@@ -990,6 +1267,7 @@
     {
       "id": "7566626052856974614",
       "type": "video",
+      "platform": "tiktok",
       "date": "2025-10-29",
       "langs": [
         "pl"
@@ -1010,96 +1288,230 @@
       }
     },
     {
-      "id": "przyborowicz-peih",
-      "type": "external",
-      "interviewee": "Jakub Przyborowicz",
-      "organization": "PEIH",
-      "date": "2026-11-26",
-      "langs": [
-        "pl"
-      ],
-      "titles": {
-        "pl": "„W Brukseli nie mówię tylko o gazie, ale przede wszystkim…”"
-      },
-      "topics": [],
-      "urls": {
-        "pl": "https://pl.linkedin.com/pulse/jakub-przyborowicz-peih-w-brukseli-nie-m%C3%B3wi%C4%99-o-tylko-gazie-janas-exe8e"
-      }
-    },
-    {
-      "id": "kobosko",
-      "type": "external",
-      "interviewee": "Michał Kobosko",
-      "organization": "Renew / Unia Centrum",
+      "id": "ig-Df7CDONjAlp",
+      "type": "video",
+      "platform": "instagram",
       "date": "2026-11-19",
       "langs": [
         "pl"
       ],
       "titles": {
-        "pl": "Tajwan inwestuje w Polsce, a Wielki Brat…"
+        "pl": "Rozmowa z Michałem Kobosko (Renew)"
       },
       "topics": [
-        "Geopolityka"
+        "Michał Kobosko",
+        "Renew",
+        "Unia Centrum",
+        "europosłowie",
+        "rozmowa z europosłem",
+        "Renew Europe",
+        "MEPs",
+        "interview"
       ],
       "urls": {
-        "pl": "https://pl.linkedin.com/pulse/micha%C5%82-kobosko-renewunia-centrum-tajwan-inwestuje-w-polsce-janas-xubaf"
+        "pl": "https://www.instagram.com/p/Df7CDONjAlp/"
       }
     },
     {
-      "id": "moleda-zdziech",
-      "type": "external",
-      "interviewee": "Prof. Małgorzata Molęda-Zdziech",
-      "organization": "SGH",
-      "date": "2026-11-12",
+      "id": "ig-Dejzb76KEgI",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-10-16",
       "langs": [
-        "pl"
+        "en"
       ],
       "titles": {
-        "pl": "Lobbing to gra zespołowa. Nikogo w Brukseli nie obchodzą nasze kłótnie"
+        "en": "EU budget: the red lines"
       },
       "topics": [
-        "Lobbing"
+        "budżet UE",
+        "wieloletni budżet",
+        "nowe źródła dochodów",
+        "EU budget",
+        "MFF",
+        "new levies",
+        "red lines",
+        "member states"
       ],
       "urls": {
-        "pl": "https://pl.linkedin.com/pulse/dr-hab-prof-sgh-mol%C4%99da-zdziech-lobbing-gra-zespo%C5%82owa-nikogo-janas-upzee"
+        "en": "https://www.instagram.com/p/Dejzb76KEgI/"
       }
     },
     {
-      "id": "szymanski",
-      "type": "external",
-      "interviewee": "Mateusz Szymański",
-      "organization": "NSZZ Solidarność",
-      "date": "2026-11-03",
+      "id": "ig-DeZV7fZIaG5",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-10-12",
       "langs": [
-        "pl"
+        "en"
       ],
       "titles": {
-        "pl": "Gdyby nie Unia, wielu praw pracowniczych by nie było"
+        "en": "Brussels Climate Week"
       },
       "topics": [
-        "Rynek pracy"
+        "Brussels Climate Week",
+        "klimat",
+        "zrównoważony rozwój",
+        "konkurencyjność",
+        "climate",
+        "sustainability",
+        "competitiveness",
+        "policy and industry"
       ],
       "urls": {
-        "pl": "https://pl.linkedin.com/pulse/mateusz-szyma%C5%84ski-nszz-solidarno%C5%9B%C4%87-gdyby-nie-unia-wielu-janas-wg5ce"
+        "en": "https://www.instagram.com/p/DeZV7fZIaG5/"
       }
     },
     {
-      "id": "bigaj",
-      "type": "external",
-      "interviewee": "Bartosz Bigaj",
-      "organization": "PIU w Brukseli",
-      "date": "2026-10-22",
+      "id": "ig-De9toMyqd8W",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-10-26",
       "langs": [
-        "pl"
+        "en"
       ],
       "titles": {
-        "pl": "Jedną ręką zdejmuje się wymogi, drugą tworzy…"
+        "en": "Serbia’s new political era"
       },
       "topics": [
-        "Regulacje"
+        "Serbia",
+        "wybory parlamentarne",
+        "Vučić",
+        "ruch studencki",
+        "Bałkany Zachodnie",
+        "Serbia elections",
+        "student movement",
+        "Western Balkans"
       ],
       "urls": {
-        "pl": "https://pl.linkedin.com/pulse/bartosz-bigaj-piu-w-brukseli-jedn%C4%85-r%C4%99k%C4%85-zdejmuje-si%C4%99-wymogi-janas-5fk7e"
+        "en": "https://www.instagram.com/p/De9toMyqd8W/"
+      }
+    },
+    {
+      "id": "ig-Ded4mELKlxK",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-10-14",
+      "langs": [
+        "en"
+      ],
+      "titles": {
+        "en": "Northern Ireland after Brexit"
+      },
+      "topics": [
+        "Irlandia Północna",
+        "Brexit",
+        "jednolity rynek",
+        "relacje UE-Wielka Brytania",
+        "Northern Ireland",
+        "single market",
+        "UK-EU relations",
+        "trade bureaucracy"
+      ],
+      "urls": {
+        "en": "https://www.instagram.com/p/Ded4mELKlxK/"
+      }
+    },
+    {
+      "id": "ig-DgPpAEcKXXH",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-11-27",
+      "langs": [
+        "en"
+      ],
+      "titles": {
+        "en": "What awaits Europe in 2027?"
+      },
+      "topics": [
+        "prognozy na 2027",
+        "wybory we Francji, Włoszech i Polsce",
+        "upały i pożary",
+        "2027 forecast",
+        "elections",
+        "heat and wildfires",
+        "EU politics",
+        "analysts"
+      ],
+      "urls": {
+        "en": "https://www.instagram.com/p/DgPpAEcKXXH/"
+      }
+    },
+    {
+      "id": "ig-DewjgEYKcI-",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-10-21",
+      "langs": [
+        "en"
+      ],
+      "titles": {
+        "en": "Chasing a Eurojob in the era of AI"
+      },
+      "topics": [
+        "kariera w UE",
+        "praca w instytucjach UE",
+        "sztuczna inteligencja",
+        "staże",
+        "Eurojob",
+        "EU careers",
+        "AI",
+        "internships",
+        "graduates"
+      ],
+      "urls": {
+        "en": "https://www.instagram.com/p/DewjgEYKcI-/"
+      }
+    },
+    {
+      "id": "ig-DgP7LkLq1RB",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-11-27",
+      "langs": [
+        "en"
+      ],
+      "titles": {
+        "en": "This week’s top stories"
+      },
+      "topics": [
+        "rosyjski LNG",
+        "zakaz importu gazu",
+        "bezpieczeństwo energetyczne",
+        "Ukraina",
+        "Russian LNG ban",
+        "gas prices",
+        "gas storage",
+        "Ukraine",
+        "weekly news"
+      ],
+      "urls": {
+        "en": "https://www.instagram.com/p/DgP7LkLq1RB/"
+      }
+    },
+    {
+      "id": "ig-DfZkAlVq2oo",
+      "type": "video",
+      "platform": "instagram",
+      "date": "2026-11-06",
+      "langs": [
+        "en"
+      ],
+      "titles": {
+        "en": "US midterms and policy on Ukraine"
+      },
+      "topics": [
+        "wybory połówkowe w USA",
+        "Demokraci",
+        "Ukraina",
+        "polityka zagraniczna USA",
+        "US midterms",
+        "Democrats",
+        "Trump",
+        "transatlantic relations"
+      ],
+      "urls": {
+        "en": "https://www.instagram.com/p/DfZkAlVq2oo/"
       }
     },
     {

@@ -115,7 +115,7 @@ for (const p of content.instagramPosts) {
 if (igSkipped) console.log(`instagram: ${igSkipped} item(s) skipped (no entry in video-topics.json)`);
 
 // ---- external LinkedIn interviews / articles (no transcript on the site) --------------------------------
-for (const e of [content.featured, ...content.interviews]) {
+for (const e of content.interviews) {
   catalog.push({
     id: e.slug,
     type: "external",
