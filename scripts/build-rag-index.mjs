@@ -157,19 +157,50 @@ if (wantEmbed) {
   const todo = chunks.filter((c) => !cache.has(c.hash));
   if (DRY) console.log(`would embed ${todo.length} of ${chunks.length} chunks with ${MODEL}`);
   else if (todo.length) {
-    for (let attempt = 1; attempt <= 3 && !failure; attempt++) {
-      try {
-        const vecs = await embed(todo.map((c) => c.embedText), { apiKey: API_KEY, model: MODEL, dimensions: DIMS, prefix: DOC_PREFIX, site: SITE });
-        todo.forEach((c, i) => cache.set(c.hash, encodeVec(vecs[i])));
-        dimensions = vecs[0].length;
-        embedded = todo.length;
-        break;
-      } catch (e) {
-        console.warn(`! embedding attempt ${attempt}/3 failed: ${String(e.message).slice(0, 200)}`);
-        if (attempt === 3) failure = e;
-        else await new Promise((r) => setTimeout(r, 2000 * attempt));
+    // Embed in small batches. If the provider rejects a batch with HTTP 422 (content safety screening), split it until the
+    // offending chunk is isolated: only that chunk stays keyword-only, everything else still gets a vector.
+    const rejected = [];
+    let rateWaits = 0;
+    const embedBatch = async (list) => {
+      for (let attempt = 1; attempt <= 3; attempt++) {
+        try {
+          const vecs = await embed(list.map((c) => c.embedText), { apiKey: API_KEY, model: MODEL, dimensions: DIMS, prefix: DOC_PREFIX, site: SITE });
+          list.forEach((c, i) => cache.set(c.hash, encodeVec(vecs[i])));
+          dimensions = vecs[0].length;
+          embedded += list.length;
+          return;
+        } catch (e) {
+          if (/ 422:/.test(String(e.message))) {
+            if (list.length === 1) {
+              rejected.push(list[0]);
+              console.warn(`! rejected by the embedding provider (HTTP 422), kept keyword-only: ${list[0].id} | ${list[0].embedText.slice(0, 100).replace(/\s+/g, " ")}…`);
+              return;
+            }
+            const mid = list.length >> 1;
+            await embedBatch(list.slice(0, mid));
+            await embedBatch(list.slice(mid));
+            return;
+          }
+          if (/ 429:/.test(String(e.message)) && rateWaits < 12) {
+            // free models allow ~20 requests a minute: wait for the window to reset instead of burning attempts
+            rateWaits++;
+            console.warn(`! rate limited (HTTP 429), waiting 62 s (${rateWaits}/12)…`);
+            await new Promise((r) => setTimeout(r, 62000));
+            attempt--;
+            continue;
+          }
+          console.warn(`! embedding attempt ${attempt}/3 failed: ${String(e.message).slice(0, 200)}`);
+          if (attempt === 3) throw e;
+          await new Promise((r) => setTimeout(r, 2000 * attempt));
+        }
       }
+    };
+    try {
+      for (let i = 0; i < todo.length; i += 32) await embedBatch(todo.slice(i, i + 32));
+    } catch (e) {
+      failure = e;
     }
+    if (rejected.length && STRICT) failure ??= new Error(`${rejected.length} chunk(s) rejected by the embedding provider`);
     if (failure && STRICT) throw failure;
   }
 }
