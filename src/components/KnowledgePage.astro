@@ -20,7 +20,7 @@ const copy = {
     lede: "Wywiady, wideo i hasła z Janas Reports EU na jednej mapie. Kolor oznacza temat, a im bliżej siebie leżą dwa punkty, tym podobniejsza jest ich treść.",
     note: "Powiązania są wyliczane automatycznie z treści rozmów. Temat wideo jest zgadywany na podstawie najbliższych wywiadów, więc może się mylić.",
     list: "Wszystko jako lista",
-    kinds: { int: "Wywiad", ext: "LinkedIn", vid: "TikTok" },
+    kinds: { int: "Wywiad", ext: "LinkedIn", vid: "TikTok", vig: "Instagram" },
     other: "Pozostałe",
   },
   en: {
@@ -31,7 +31,7 @@ const copy = {
     lede: "Interviews, videos and keywords from Janas Reports EU on one map. Colour marks the topic, and the closer two points sit, the more similar their content.",
     note: "Connections are computed automatically from the content of the conversations. A video’s topic is inferred from its nearest interviews, so it can be wrong.",
     list: "Everything as a list",
-    kinds: { int: "Interview", ext: "LinkedIn", vid: "TikTok" },
+    kinds: { int: "Interview", ext: "LinkedIn", vid: "TikTok", vig: "Instagram" },
     other: "Other",
   },
 }[lang];
@@ -79,7 +79,7 @@ const hrefOf = (n: (typeof items)[number]) => ((n.u as Record<string, string>)?.
                 const ext = href?.startsWith("http");
                 return (
                   <li class="font-condensed text-[16px] leading-snug">
-                    <span class="kicker mr-1.5 text-[11px] text-ink/50">{copy.kinds[n.t as "int" | "ext" | "vid"]}</span>
+                    <span class="kicker mr-1.5 text-[11px] text-ink/50">{copy.kinds[(n.t === "vid" && n.p === "ig" ? "vig" : n.t) as "int" | "ext" | "vid" | "vig"]}</span>
                     <a href={href} {...(ext ? { target: "_blank", rel: "noopener noreferrer" } : {})} class="text-ink underline decoration-ink/25 underline-offset-[3px] hover:text-eu-deep hover:decoration-eu">
                       {n.who ? `${n.who.split(" · ")[0]} — ` : ""}{titleOf(n)}
                     </a>

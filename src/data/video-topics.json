@@ -1,5 +1,5 @@
 {
-  "_note": "DRAFT keywords (PL + EN) per TikTok video id, written from the titles only. Used by the chatbot to match visitors' topics to short videos. Jakub: please review and correct.",
+  "_note": "DRAFT keywords (PL + EN) per video, written from the titles/captions only. Keyed by TikTok video id, or 'ig-<shortcode>' for Instagram. Used by the chatbot and the knowledge graph. Instagram items WITHOUT an entry here are not indexed (skipped on purpose: personal posts, and the Instagram copy of a TikTok video). Jakub: please review and correct.",
   "7636713283327741206": [
     "zarządzanie ryzykiem",
     "ryzyko regulacyjne",
@@ -288,5 +288,97 @@
     "pension",
     "replacement rate",
     "retirement income"
+  ],
+  "ig-Df7CDONjAlp": [
+    "Michał Kobosko",
+    "Renew",
+    "Unia Centrum",
+    "europosłowie",
+    "rozmowa z europosłem",
+    "Renew Europe",
+    "MEPs",
+    "interview"
+  ],
+  "ig-Dejzb76KEgI": [
+    "budżet UE",
+    "wieloletni budżet",
+    "nowe źródła dochodów",
+    "EU budget",
+    "MFF",
+    "new levies",
+    "red lines",
+    "member states"
+  ],
+  "ig-DeZV7fZIaG5": [
+    "Brussels Climate Week",
+    "klimat",
+    "zrównoważony rozwój",
+    "konkurencyjność",
+    "climate",
+    "sustainability",
+    "competitiveness",
+    "policy and industry"
+  ],
+  "ig-De9toMyqd8W": [
+    "Serbia",
+    "wybory parlamentarne",
+    "Vučić",
+    "ruch studencki",
+    "Bałkany Zachodnie",
+    "Serbia elections",
+    "student movement",
+    "Western Balkans"
+  ],
+  "ig-Ded4mELKlxK": [
+    "Irlandia Północna",
+    "Brexit",
+    "jednolity rynek",
+    "relacje UE-Wielka Brytania",
+    "Northern Ireland",
+    "single market",
+    "UK-EU relations",
+    "trade bureaucracy"
+  ],
+  "ig-DgPpAEcKXXH": [
+    "prognozy na 2027",
+    "wybory we Francji, Włoszech i Polsce",
+    "upały i pożary",
+    "2027 forecast",
+    "elections",
+    "heat and wildfires",
+    "EU politics",
+    "analysts"
+  ],
+  "ig-DewjgEYKcI-": [
+    "kariera w UE",
+    "praca w instytucjach UE",
+    "sztuczna inteligencja",
+    "staże",
+    "Eurojob",
+    "EU careers",
+    "AI",
+    "internships",
+    "graduates"
+  ],
+  "ig-DgP7LkLq1RB": [
+    "rosyjski LNG",
+    "zakaz importu gazu",
+    "bezpieczeństwo energetyczne",
+    "Ukraina",
+    "Russian LNG ban",
+    "gas prices",
+    "gas storage",
+    "Ukraine",
+    "weekly news"
+  ],
+  "ig-DfZkAlVq2oo": [
+    "wybory połówkowe w USA",
+    "Demokraci",
+    "Ukraina",
+    "polityka zagraniczna USA",
+    "US midterms",
+    "Democrats",
+    "Trump",
+    "transatlantic relations"
   ]
 }

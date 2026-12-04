@@ -5,7 +5,7 @@
  *   src/generated/rag-index.json chunks (+ int8 embeddings when an API key is available)
  *
  * Sources: src/content/interviews/*.yml (published only, per language with a transcript),
- *          TikTok videos + external LinkedIn interviews/articles from src/data/content.ts,
+ *          TikTok videos + Instagram posts/reels (only those with an entry in video-topics.json) + external LinkedIn interviews/articles from src/data/content.ts,
  *          draft topic keywords for videos from src/data/video-topics.json.
  *
  * Embeddings are cached by content hash, so a run only pays for chunks that changed.
@@ -93,9 +93,26 @@ for (const file of readdirSync(DIR).filter((f) => f.endsWith(".yml")).sort()) {
 for (const v of content.videos) {
   const id = v.url.split("/video/")[1];
   const topics = videoTopics[id] ?? [];
-  catalog.push({ id, type: "video", date: v.date, langs: ["pl"], titles: { pl: v.title }, topics, urls: { pl: v.url } });
+  catalog.push({ id, type: "video", platform: "tiktok", date: v.date, langs: ["pl"], titles: { pl: v.title }, topics, urls: { pl: v.url } });
   chunks.push(chunkLight({ id, type: "video", title: v.title, topics }));
 }
+
+// ---- Instagram posts and reels --------------------------------------------------------------------------
+// Indexed only when video-topics.json has an "ig-<shortcode>" entry, so personal posts and the Instagram copy of a
+// TikTok video stay out of the chatbot and the graph. They count as type "video" (no transcript, title + topics only).
+let igSkipped = 0;
+for (const p of content.instagramPosts) {
+  const id = `ig-${p.url.split("/p/")[1].replace(/\/$/, "")}`;
+  const topics = videoTopics[id];
+  if (!topics) {
+    igSkipped++;
+    continue;
+  }
+  const lang = p.lang ?? "pl";
+  catalog.push({ id, type: "video", platform: "instagram", date: p.date, langs: [lang], titles: { [lang]: p.title }, topics, urls: { [lang]: p.url } });
+  chunks.push(chunkLight({ id, type: "video", lang, title: p.title, topics }));
+}
+if (igSkipped) console.log(`instagram: ${igSkipped} item(s) skipped (no entry in video-topics.json)`);
 
 // ---- external LinkedIn interviews / articles (no transcript on the site) --------------------------------
 for (const e of [content.featured, ...content.interviews]) {
