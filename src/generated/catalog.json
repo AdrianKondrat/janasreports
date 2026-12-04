@@ -1,0 +1,1136 @@
+{
+  "generated": "2026-12-04T12:06:10.469Z",
+  "items": [
+    {
+      "id": "allegro-mazur",
+      "type": "interview",
+      "interviewee": "Anna Mazur",
+      "organization": "Allegro",
+      "date": "2026-08-31",
+      "categories": [
+        "digital-tech",
+        "trade"
+      ],
+      "tags": [
+        "reforma celna"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "“Koszty? Lepiej być na miejscu niż dolatywać z Warszawy.” Allegro ma pomysł na brukselski lobbing"
+      },
+      "summaries": {
+        "pl": "Walka o równe zasady gry z platformami z Azji, reforma celna oraz bariery administracyjne dzielące jednolity rynek - zamiast doraźnego lobbingu, Allegro stawia na stałą obecność w Brukseli. Jak wyglądają kulisy i dlaczego europejskie myślenie często kończy się na linii Odry?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/allegro-mazur/"
+      }
+    },
+    {
+      "id": "bgk-dabrowski",
+      "type": "interview",
+      "interviewee": "Jarosław Dąbrowski",
+      "organization": "BGK",
+      "date": "2026-08-06",
+      "categories": [
+        "finance"
+      ],
+      "tags": [
+        "Future Tech Poland"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Jarosław Dąbrowski (BGK): \"W Brukseli stawiamy na twardą dyplomację gospodarczą zamiast lobbingu\""
+      },
+      "summaries": {
+        "pl": "Przed polską gospodarką stoją konkretne wyzwania: łatanie luki kapitałowej, nadchodząca zapaść demograficzna i ściągnięcie kapitału z Zachodu. Jak wygląda dyplomacja gospodarcza w praktyce, jak ściągnąć do Polski kapitał zagraniczny i jak negocjuje się flagowe projekty z Brukselą?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/bgk-dabrowski/"
+      }
+    },
+    {
+      "id": "bsp-czyczerski",
+      "type": "interview",
+      "interviewee": "Bartek Czyczerski",
+      "organization": "Business & Science Poland",
+      "date": "2026-05-03",
+      "categories": [
+        "lobbying"
+      ],
+      "tags": [
+        "BSP"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "„Zarządzamy unijnym ryzykiem”. Szef BSP zdradza kulisy polskiego lobbingu w Brukseli"
+      },
+      "summaries": {
+        "pl": "Jak wygląda w praktyce walka o interesy polskich firm na europejskiej arenie? „Przebijanie brukselskiej bańki” to nowa seria wywiadów o mechanizmach wpływu w Brukseli."
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/bsp-czyczerski/"
+      }
+    },
+    {
+      "id": "fpp-rzeczkowska",
+      "type": "interview",
+      "interviewee": "Magdalena Rzeczkowska",
+      "organization": "Federacja Przedsiębiorców Polskich",
+      "date": "2026-07-08",
+      "categories": [
+        "energy-climate"
+      ],
+      "tags": [
+        "woda"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Polski biznes nie przychodzi i przegrywa na starcie. \"Tutaj w Brukseli lobbing nie jest niczym złym\""
+      },
+      "summaries": {
+        "pl": "Po ostatniej fali upałów woda staje się w Polsce wyzwaniem na miarę transformacji energetycznej. Temat podnosi Federacja Przedsiębiorców Polskich. Jak w praktyce wygląda ich lobbing w Brukseli i jak pokazać polskim przedsiębiorcom, że ignorowanie kryzysu wodnego po prostu przestanie się opłacać?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/fpp-rzeczkowska/"
+      }
+    },
+    {
+      "id": "lewiatan-grafa",
+      "type": "interview",
+      "interviewee": "Kinga Grafa",
+      "organization": "Konfederacja Lewiatan",
+      "date": "2026-09-09",
+      "categories": [
+        "lobbying"
+      ],
+      "tags": [
+        "SPC waiver"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "„Musieliśmy w Brukseli złożyć skargę na Polskę”. Kulisy 25 lat walki Lewiatana o polski biznes w UE"
+      },
+      "summaries": {
+        "pl": "Wygrana z europejską Big Pharmą, dziesięcioletnia batalia z polskim rządem przed Trybunałem Sprawiedliwości UE oraz budowa geopolitycznego sojuszu północno-wschodniej flanki Europy: Konfederacja Lewiatan obchodzi 25-lecie stałej obecności w Brukseli. Jak wyglądają kulisy ich lobbingu?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/lewiatan-grafa/"
+      }
+    },
+    {
+      "id": "pgz-kalbarczyk-golanski",
+      "type": "interview",
+      "interviewee": "Marek Kalbarczyk, Robert Golański",
+      "organization": "Polska Grupa Zbrojeniowa",
+      "date": "2026-10-01",
+      "categories": [
+        "defence"
+      ],
+      "tags": [
+        "SAFE",
+        "EDIP"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "PGZ w Brukseli: Francuzi pokazują skuteczny lobbing. Bez podobnej koordynacji przegramy miliardy na zbrojenia"
+      },
+      "summaries": {
+        "pl": "Wraz ze wzrostem skali na zamówienia z Warszawy, polska zbrojeniówka weszła do brukselskiej gry o unijne miliardy. Przedstawiciele PGZ zdradzają kulisy starć o programy SAFE i EDIP. Czy polski przemysł potrafi narzucić własną narrację tak skutecznie jak Paryż i Berlin?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/pgz-kalbarczyk-golanski/"
+      }
+    },
+    {
+      "id": "tysiac-brakujacych-glosow",
+      "type": "interview",
+      "interviewee": "Piotr Nowak, Weronika Tołściuk",
+      "organization": "Network PL, PEPN",
+      "date": "2025-12-12",
+      "categories": [
+        "eu-institutions"
+      ],
+      "tags": [
+        "EPSO",
+        "rekrutacja"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Tysiąc brakujących głosów. Dlaczego nie ma nas w Brukseli?"
+      },
+      "summaries": {
+        "pl": "W Komisji Europejskiej, sercu unijnej władzy wykonawczej, powinno pracować o co najmniej tysiąc więcej Polaków, by nasza reprezentacja odpowiadała potencjałowi demograficznemu państwa. Dlaczego, po ponad 20 lat po akcesji, wciąż nie możemy tego miejsca zająć?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/tysiac-brakujacych-glosow/"
+      }
+    },
+    {
+      "id": "witucki-businesseurope",
+      "type": "interview",
+      "interviewee": "Maciej Witucki",
+      "organization": "BusinessEurope",
+      "date": "2026-09-25",
+      "categories": [
+        "trade",
+        "geopolitics"
+      ],
+      "tags": [
+        "Mercosur",
+        "Draghi"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Maciej Witucki, szef BusinessEurope: “W Polsce trwa złoty wiek. Nie widzimy, jak mocno Zachód dostał w kość”"
+      },
+      "summaries": {
+        "pl": "W Strasburgu wybrzmiało orędzie o stanie Unii Europejskiej. Za politycznymi hasłami kryje się jednak narastający marazm przemysłu i głębokie pęknięcie między Wschodem a Zachodem. Czy zjednoczona Europa potrafi jeszcze mówić jednym głosem, nim rachunek za brak reform zapłacą wszyscy?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/witucki-businesseurope/"
+      }
+    },
+    {
+      "id": "zbp-galazka",
+      "type": "interview",
+      "interviewee": "Dr Piotr Gałązka",
+      "organization": "Związek Banków Polskich",
+      "date": "2026-10-05",
+      "categories": [
+        "finance"
+      ],
+      "tags": [
+        "EBF",
+        "IPS"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Dr Gałązka, ZBP: W Brukseli często pisze się prawo pod swój kraj. Chcemy wyeliminować ten błąd subiektywności"
+      },
+      "summaries": {
+        "pl": "Związek Banków Polskich reprezentuje dziś przy unijnych instytucjach nie tylko interesy rodzimego sektora, ale również federacje bankowe z Węgier, Rumunii i Bułgarii. Tylko czy to znaczy, że nasz głos w Brukseli stał się silniejszy?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/zbp-galazka/"
+      }
+    },
+    {
+      "id": "zpp-binkowski",
+      "type": "interview",
+      "interviewee": "Jakub Bińkowski, Lusyne Kesziszjan-Hüllen",
+      "organization": "Związek Przedsiębiorców i Pracodawców",
+      "date": "2026-10-07",
+      "categories": [
+        "lobbying",
+        "trade"
+      ],
+      "tags": [
+        "Omnibus"
+      ],
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "ZPP w Brukseli: W unijnym prawie regulator jest sędzią, a lobbysta adwokatem. Udawanie obiektywizmu to błąd"
+      },
+      "summaries": {
+        "pl": "Związek Przedsiębiorców i Pracodawców zbliża się do dziesięciolecia swojej stałej obecności w Brukseli. Jak przebić się z głosem środkowoeuropejskiego biznesu w Brukseli i dlaczego przy tworzeniu unijnego prawa najlepiej sprawdza się wykładanie kart na stół?"
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/zpp-binkowski/"
+      }
+    },
+    {
+      "id": "7636713283327741206",
+      "type": "video",
+      "date": "2026-05-06",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Zarządzamy unijnym ryzykiem"
+      },
+      "topics": [
+        "zarządzanie ryzykiem",
+        "ryzyko regulacyjne",
+        "compliance",
+        "risk management",
+        "EU regulation"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7636713283327741206"
+      }
+    },
+    {
+      "id": "7580775293917400322",
+      "type": "video",
+      "date": "2025-12-11",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Jak Chiny rozgrywają Europę?"
+      },
+      "topics": [
+        "Chiny",
+        "geopolityka",
+        "Europa",
+        "wpływy Chin",
+        "China",
+        "geopolitics",
+        "influence"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7580775293917400322"
+      }
+    },
+    {
+      "id": "7580774327096724758",
+      "type": "video",
+      "date": "2025-12-10",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Chiny to już nie „tania fabryka”"
+      },
+      "topics": [
+        "Chiny",
+        "przemysł",
+        "technologia",
+        "konkurencja",
+        "China",
+        "manufacturing",
+        "tech competition"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7580774327096724758"
+      }
+    },
+    {
+      "id": "7580772700570832150",
+      "type": "video",
+      "date": "2025-12-09",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Prawa człowieka w relacjach z Chinami"
+      },
+      "topics": [
+        "Chiny",
+        "prawa człowieka",
+        "polityka zagraniczna",
+        "China",
+        "human rights",
+        "foreign policy"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7580772700570832150"
+      }
+    },
+    {
+      "id": "7580756063855709462",
+      "type": "video",
+      "date": "2025-12-08",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Dlaczego polityka UE wobec Chin jest tak skomplikowana?"
+      },
+      "topics": [
+        "Chiny",
+        "polityka UE wobec Chin",
+        "handel",
+        "China",
+        "EU-China relations",
+        "trade"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7580756063855709462"
+      }
+    },
+    {
+      "id": "7580752548160638230",
+      "type": "video",
+      "date": "2025-12-07",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy UE powinna zakazać TikToka?"
+      },
+      "topics": [
+        "TikTok",
+        "zakaz TikToka",
+        "bezpieczeństwo danych",
+        "media społecznościowe",
+        "TikTok ban",
+        "data security",
+        "social media"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7580752548160638230"
+      }
+    },
+    {
+      "id": "7580751431905381654",
+      "type": "video",
+      "date": "2025-12-06",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Jaka strategia Polski wobec Chin?"
+      },
+      "topics": [
+        "Chiny",
+        "strategia Polski",
+        "polityka zagraniczna",
+        "Poland",
+        "China strategy",
+        "foreign policy"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7580751431905381654"
+      }
+    },
+    {
+      "id": "7573035908329409794",
+      "type": "video",
+      "date": "2025-11-24",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy migracja uratuje rynek pracy w UE?"
+      },
+      "topics": [
+        "migracja",
+        "rynek pracy",
+        "demografia",
+        "migration",
+        "labour market",
+        "demographics"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573035908329409794"
+      }
+    },
+    {
+      "id": "7573030051684355350",
+      "type": "video",
+      "date": "2025-11-23",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Wiek emerytalny kobiet i mężczyzn"
+      },
+      "topics": [
+        "wiek emerytalny",
+        "emerytury",
+        "równość płci",
+        "retirement age",
+        "pensions",
+        "gender"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573030051684355350"
+      }
+    },
+    {
+      "id": "7573027782091967766",
+      "type": "video",
+      "date": "2025-11-22",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Emerytura za 40 lat a kredyt hipoteczny"
+      },
+      "topics": [
+        "emerytura",
+        "kredyt hipoteczny",
+        "oszczędności",
+        "pension",
+        "mortgage",
+        "savings"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573027782091967766"
+      }
+    },
+    {
+      "id": "7573022410430106883",
+      "type": "video",
+      "date": "2025-11-21",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Jak społeczeństwo widzi dojrzałe kobiety?"
+      },
+      "topics": [
+        "kobiety",
+        "starzenie się",
+        "społeczeństwo",
+        "równość",
+        "women",
+        "ageing",
+        "society"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573022410430106883"
+      }
+    },
+    {
+      "id": "7573058989299141911",
+      "type": "video",
+      "date": "2025-11-20",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Dlaczego młodzi nie chcą mieć dzieci?"
+      },
+      "topics": [
+        "demografia",
+        "dzietność",
+        "młodzi",
+        "polityka rodzinna",
+        "birth rate",
+        "young people",
+        "family policy"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573058989299141911"
+      }
+    },
+    {
+      "id": "7573025864820985110",
+      "type": "video",
+      "date": "2025-11-19",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Kto zapłaci za kryzys demograficzny?"
+      },
+      "topics": [
+        "kryzys demograficzny",
+        "demografia",
+        "emerytury",
+        "koszty",
+        "demographic crisis",
+        "pensions",
+        "who pays"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573025864820985110"
+      }
+    },
+    {
+      "id": "7573092198833556758",
+      "type": "video",
+      "date": "2025-11-18",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy biurokracja zabija innowacyjność?"
+      },
+      "topics": [
+        "biurokracja",
+        "innowacje",
+        "regulacje",
+        "uproszczenie",
+        "Omnibus",
+        "bureaucracy",
+        "innovation",
+        "red tape",
+        "simplification"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573092198833556758"
+      }
+    },
+    {
+      "id": "7573091231165713686",
+      "type": "video",
+      "date": "2025-11-17",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy UE uzależnia się od Pekinu?"
+      },
+      "topics": [
+        "uzależnienie od Chin",
+        "surowce",
+        "łańcuchy dostaw",
+        "strategiczna autonomia",
+        "dependence on China",
+        "supply chains",
+        "critical raw materials"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573091231165713686"
+      }
+    },
+    {
+      "id": "7573090043623918870",
+      "type": "video",
+      "date": "2025-11-16",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Budżet UE: kto zapłaci za transformację?"
+      },
+      "topics": [
+        "budżet UE",
+        "WRF",
+        "transformacja",
+        "finansowanie",
+        "EU budget",
+        "MFF",
+        "transition",
+        "funding"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7573090043623918870"
+      }
+    },
+    {
+      "id": "7567384516944301314",
+      "type": "video",
+      "date": "2025-11-15",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy OZE to tylko klimat?"
+      },
+      "topics": [
+        "OZE",
+        "odnawialne źródła energii",
+        "klimat",
+        "energetyka",
+        "renewables",
+        "energy",
+        "climate"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567384516944301314"
+      }
+    },
+    {
+      "id": "7567384049895902486",
+      "type": "video",
+      "date": "2025-11-14",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Skąd UE ma wziąć pieniądze na obronność?"
+      },
+      "topics": [
+        "obronność",
+        "finansowanie obrony",
+        "SAFE",
+        "wydatki zbrojeniowe",
+        "defence",
+        "defence financing",
+        "EU funds"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567384049895902486"
+      }
+    },
+    {
+      "id": "7567383439582760214",
+      "type": "video",
+      "date": "2025-11-13",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Mercosur a polskie rolnictwo"
+      },
+      "topics": [
+        "Mercosur",
+        "rolnictwo",
+        "handel",
+        "umowa handlowa",
+        "agriculture",
+        "trade deal",
+        "farmers"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567383439582760214"
+      }
+    },
+    {
+      "id": "7567382923641441558",
+      "type": "video",
+      "date": "2025-11-12",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Klimat czy konkurencyjność?"
+      },
+      "topics": [
+        "klimat",
+        "konkurencyjność",
+        "Zielony Ład",
+        "przemysł",
+        "climate",
+        "competitiveness",
+        "Green Deal",
+        "industry"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567382923641441558"
+      }
+    },
+    {
+      "id": "7567382639393393942",
+      "type": "video",
+      "date": "2025-11-11",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "ETS i cel redukcji emisji o 90%"
+      },
+      "topics": [
+        "ETS",
+        "emisje CO2",
+        "cel 90%",
+        "polityka klimatyczna",
+        "emissions trading",
+        "2040 target",
+        "climate policy"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567382639393393942"
+      }
+    },
+    {
+      "id": "7567381702952193302",
+      "type": "video",
+      "date": "2025-11-10",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Bez stali nie ma przemysłu zbrojeniowego"
+      },
+      "topics": [
+        "stal",
+        "przemysł zbrojeniowy",
+        "obronność",
+        "przemysł",
+        "steel",
+        "defence industry",
+        "industrial policy"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567381702952193302"
+      }
+    },
+    {
+      "id": "7567381120493358358",
+      "type": "video",
+      "date": "2025-11-09",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Zielony Ład jako pole bitwy"
+      },
+      "topics": [
+        "Zielony Ład",
+        "polityka klimatyczna",
+        "spór polityczny",
+        "Green Deal",
+        "climate policy",
+        "political fight"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567381120493358358"
+      }
+    },
+    {
+      "id": "7567380906319629590",
+      "type": "video",
+      "date": "2025-11-08",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Lobby chińskie a polityka klimatyczna"
+      },
+      "topics": [
+        "lobbing",
+        "Chiny",
+        "polityka klimatyczna",
+        "wpływy",
+        "lobbying",
+        "China",
+        "climate policy",
+        "influence"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567380906319629590"
+      }
+    },
+    {
+      "id": "7567380536507895062",
+      "type": "video",
+      "date": "2025-11-07",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Kto zamyka polskie kopalnie?"
+      },
+      "topics": [
+        "górnictwo",
+        "kopalnie",
+        "węgiel",
+        "transformacja energetyczna",
+        "mining",
+        "coal",
+        "energy transition"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567380536507895062"
+      }
+    },
+    {
+      "id": "7567324937640332566",
+      "type": "video",
+      "date": "2025-11-06",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy banki zamrożą nasze oszczędności?"
+      },
+      "topics": [
+        "banki",
+        "oszczędności",
+        "bankowość",
+        "ryzyko",
+        "banks",
+        "savings",
+        "banking union"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567324937640332566"
+      }
+    },
+    {
+      "id": "7567324543988075798",
+      "type": "video",
+      "date": "2025-11-05",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Dlaczego PEPP okazał się klapą?"
+      },
+      "topics": [
+        "PEPP",
+        "emerytury",
+        "oszczędności emerytalne",
+        "produkty finansowe",
+        "pan-European pension product",
+        "pensions",
+        "retail finance"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7567324543988075798"
+      }
+    },
+    {
+      "id": "7566649294829145366",
+      "type": "video",
+      "date": "2025-11-04",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Czy nasze oszczędności sfinansują Europę?"
+      },
+      "topics": [
+        "oszczędności",
+        "Unia Oszczędności i Inwestycji",
+        "rynek kapitałowy",
+        "savings and investments union",
+        "capital markets",
+        "EU funding"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7566649294829145366"
+      }
+    },
+    {
+      "id": "7566646289803300118",
+      "type": "video",
+      "date": "2025-11-02",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Polska bezgotówkowa"
+      },
+      "topics": [
+        "bezgotówkowa Polska",
+        "płatności",
+        "gotówka",
+        "cashless",
+        "payments",
+        "cash"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7566646289803300118"
+      }
+    },
+    {
+      "id": "7566645178459524374",
+      "type": "video",
+      "date": "2025-11-01",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Oszczędności emerytalne zamiast gotówki"
+      },
+      "topics": [
+        "emerytury",
+        "oszczędności emerytalne",
+        "gotówka",
+        "pension savings",
+        "cash",
+        "retirement"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7566645178459524374"
+      }
+    },
+    {
+      "id": "7566644690921983254",
+      "type": "video",
+      "date": "2025-10-31",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Europejczycy trzymają majątek w gotówce"
+      },
+      "topics": [
+        "gotówka",
+        "majątek Europejczyków",
+        "oszczędności",
+        "household wealth",
+        "cash",
+        "savings"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7566644690921983254"
+      }
+    },
+    {
+      "id": "7566644126343630102",
+      "type": "video",
+      "date": "2025-10-30",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Trzyetapowy model życia jest martwy"
+      },
+      "topics": [
+        "model życia",
+        "edukacja",
+        "praca",
+        "emerytura",
+        "life stages",
+        "work",
+        "retirement",
+        "education"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7566644126343630102"
+      }
+    },
+    {
+      "id": "7566626052856974614",
+      "type": "video",
+      "date": "2025-10-29",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Moja emerytura to ćwierć pensji"
+      },
+      "topics": [
+        "emerytury",
+        "świadczenia emerytalne",
+        "pensje",
+        "pension",
+        "replacement rate",
+        "retirement income"
+      ],
+      "urls": {
+        "pl": "https://www.tiktok.com/@janasreports.eu/video/7566626052856974614"
+      }
+    },
+    {
+      "id": "przyborowicz-peih",
+      "type": "external",
+      "interviewee": "Jakub Przyborowicz",
+      "organization": "PEIH",
+      "date": "2026-11-26",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "„W Brukseli nie mówię tylko o gazie, ale przede wszystkim…”"
+      },
+      "topics": [],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/jakub-przyborowicz-peih-w-brukseli-nie-m%C3%B3wi%C4%99-o-tylko-gazie-janas-exe8e"
+      }
+    },
+    {
+      "id": "kobosko",
+      "type": "external",
+      "interviewee": "Michał Kobosko",
+      "organization": "Renew / Unia Centrum",
+      "date": "2026-11-19",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Tajwan inwestuje w Polsce, a Wielki Brat…"
+      },
+      "topics": [
+        "Geopolityka"
+      ],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/micha%C5%82-kobosko-renewunia-centrum-tajwan-inwestuje-w-polsce-janas-xubaf"
+      }
+    },
+    {
+      "id": "moleda-zdziech",
+      "type": "external",
+      "interviewee": "Prof. Małgorzata Molęda-Zdziech",
+      "organization": "SGH",
+      "date": "2026-11-12",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Lobbing to gra zespołowa. Nikogo w Brukseli nie obchodzą nasze kłótnie"
+      },
+      "topics": [
+        "Lobbing"
+      ],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/dr-hab-prof-sgh-mol%C4%99da-zdziech-lobbing-gra-zespo%C5%82owa-nikogo-janas-upzee"
+      }
+    },
+    {
+      "id": "szymanski",
+      "type": "external",
+      "interviewee": "Mateusz Szymański",
+      "organization": "NSZZ Solidarność",
+      "date": "2026-11-03",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Gdyby nie Unia, wielu praw pracowniczych by nie było"
+      },
+      "topics": [
+        "Rynek pracy"
+      ],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/mateusz-szyma%C5%84ski-nszz-solidarno%C5%9B%C4%87-gdyby-nie-unia-wielu-janas-wg5ce"
+      }
+    },
+    {
+      "id": "bigaj",
+      "type": "external",
+      "interviewee": "Bartosz Bigaj",
+      "organization": "PIU w Brukseli",
+      "date": "2026-10-22",
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Jedną ręką zdejmuje się wymogi, drugą tworzy…"
+      },
+      "topics": [
+        "Regulacje"
+      ],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/bartosz-bigaj-piu-w-brukseli-jedn%C4%85-r%C4%99k%C4%85-zdejmuje-si%C4%99-wymogi-janas-5fk7e"
+      }
+    },
+    {
+      "id": "analysis-1",
+      "type": "external",
+      "date": null,
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Co polski biznes naprawdę może w Brukseli? 5 wniosków z 5 rozmów zza kulis lobbingu"
+      },
+      "topics": [],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/co-polski-biznes-naprawd%C4%99-mo%C5%BCe-w-brukseli-cz%C4%99%C5%9B%C4%87-1-5-wniosk%C3%B3w-janas-s7sqe"
+      }
+    },
+    {
+      "id": "analysis-2",
+      "type": "external",
+      "date": null,
+      "langs": [
+        "pl"
+      ],
+      "titles": {
+        "pl": "Co polski biznes naprawdę może w Brukseli? Kolejne 5 lekcji zza kulis lobbingu"
+      },
+      "topics": [],
+      "urls": {
+        "pl": "https://pl.linkedin.com/pulse/co-polski-biznes-naprawd%C4%99-mo%C5%BCe-w-brukseli-cz%C4%99%C5%9B%C4%87-2-kolejne-janas-qbjbe"
+      }
+    }
+  ]
+}

@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # newsletter dry-run output
 newsletter-preview/
+
+# Cloudflare local dev secrets / state
+.dev.vars
+.wrangler/

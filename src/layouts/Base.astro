@@ -1,6 +1,7 @@
 ---
 import "@/styles/global.css";
 import type { Lang } from "@/i18n/ui";
+import ChatWidget from "@/components/chat/ChatWidget";
 
 interface Props {
   lang: Lang;
@@ -42,5 +43,7 @@ const canonical = new URL(Astro.url.pathname, "https://janasreports.eu");
       >Skip to content</a
     >
     <slot />
+    {/* Hidden until PUBLIC_CHAT_ENABLED=1 is set as a build variable (after OPENROUTER_API_KEY exists on the Worker). */}
+    {import.meta.env.PUBLIC_CHAT_ENABLED === "1" && <ChatWidget client:idle lang={lang} />}
   </body>
 </html>
