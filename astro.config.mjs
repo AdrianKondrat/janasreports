@@ -9,6 +9,8 @@ import tailwindcss from '@tailwindcss/vite';
 export default defineConfig({
   // Pages stay prerendered (static); only routes with `export const prerender = false` (src/pages/api/chat.ts) run in the Worker.
   adapter: cloudflare(),
+  // We do not use Astro sessions. Without this the adapter adds a SESSION KV binding that `wrangler preview` cannot provision.
+  session: false,
   integrations: [react()],
 
   vite: {
