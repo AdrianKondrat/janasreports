@@ -1,0 +1,168 @@
+{
+  "views": {
+    "brussels": { "center": [4.386, 50.8402], "lonSpan": 0.052 },
+    "warsaw": { "center": [21.0122, 52.2255], "lonSpan": 0.125 }
+  },
+  "hubs": {
+    "brussels": { "lonlat": [4.3831, 50.8423], "label": { "pl": "Bruksela", "en": "Brussels" } },
+    "warsaw": { "lonlat": [21.0122, 52.2297], "label": { "pl": "Warszawa", "en": "Warsaw" } }
+  },
+  "places": [
+    {
+      "id": "bsp",
+      "view": "brussels",
+      "lonlat": [4.37173, 50.8421],
+      "short": "BSP · PGZ",
+      "name": { "pl": "Business & Science Poland · Polska Grupa Zbrojeniowa", "en": "Business & Science Poland · Polska Grupa Zbrojeniowa" },
+      "address": "Rue Belliard 40, 1040 Bruxelles",
+      "note": { "pl": "PGZ działa w ramach hubu BSP", "en": "PGZ operates within the BSP hub" },
+      "interviews": ["bsp-czyczerski", "pgz-kalbarczyk-golanski"],
+      "labelDir": "t"
+    },
+    {
+      "id": "cortenbergh",
+      "view": "brussels",
+      "lonlat": [4.39126, 50.84583],
+      "short": "BusinessEurope · Lewiatan",
+      "name": { "pl": "BusinessEurope · Konfederacja Lewiatan", "en": "BusinessEurope · Konfederacja Lewiatan" },
+      "address": "Avenue de Cortenbergh 168, 1000 Bruxelles",
+      "interviews": ["witucki-businesseurope", "lewiatan-grafa"],
+      "labelDir": "t"
+    },
+    {
+      "id": "zpp",
+      "view": "brussels",
+      "lonlat": [4.36873, 50.84054],
+      "short": "ZPP",
+      "name": { "pl": "Związek Przedsiębiorców i Pracodawców (ZPP)", "en": "Employers and Entrepreneurs Association (ZPP)" },
+      "address": "Square de Meeûs 38/40, 1000 Bruxelles",
+      "interviews": ["zpp-binkowski"],
+      "labelDir": "b"
+    },
+    {
+      "id": "zbp",
+      "view": "brussels",
+      "lonlat": [4.36671, 50.8411],
+      "short": "ZBP",
+      "name": { "pl": "Związek Banków Polskich (ZBP)", "en": "Polish Bank Association (ZBP)" },
+      "address": "Avenue des Arts 56, 1000 Bruxelles",
+      "interviews": ["zbp-galazka"],
+      "labelDir": "l"
+    },
+    {
+      "id": "allegro",
+      "view": "brussels",
+      "lonlat": [4.36768, 50.84293],
+      "short": "Allegro",
+      "name": { "pl": "Allegro / European Tech Alliance (EUTA)", "en": "Allegro / European Tech Alliance (EUTA)" },
+      "address": "Clockwise Brussels, Avenue des Arts 44, 1040 Bruxelles",
+      "interviews": ["allegro-mazur"],
+      "labelDir": "t"
+    },
+    {
+      "id": "bgk",
+      "view": "brussels",
+      "lonlat": [4.37134, 50.84079],
+      "short": "BGK",
+      "name": { "pl": "Bank Gospodarstwa Krajowego (BGK)", "en": "Bank Gospodarstwa Krajowego (BGK)" },
+      "address": "Rue Montoyer 51, 1000 Bruxelles",
+      "interviews": ["bgk-dabrowski"],
+      "labelDir": "b"
+    },
+    {
+      "id": "fpp",
+      "view": "brussels",
+      "lonlat": [4.39955, 50.83814],
+      "short": "FPP",
+      "name": { "pl": "Federacja Przedsiębiorców Polskich (FPP)", "en": "Federation of Polish Entrepreneurs (FPP)" },
+      "address": "Rue Abbé Cuypers 3, 1040 Bruxelles",
+      "interviews": ["fpp-rzeczkowska"],
+      "labelDir": "b"
+    },
+    {
+      "id": "piu",
+      "view": "brussels",
+      "lonlat": [4.36631, 50.83856],
+      "short": "PIU",
+      "name": { "pl": "Polska Izba Ubezpieczeń (PIU)", "en": "Polish Insurance Association (PIU)" },
+      "address": "Rue du Champ de Mars 23, 1050 Bruxelles",
+      "interviews": ["piu-bigaj"],
+      "labelDir": "l"
+    },
+    {
+      "id": "peih",
+      "view": "brussels",
+      "lonlat": [4.40564, 50.83478],
+      "short": "PEIH",
+      "name": { "pl": "Polish Energy Infrastructure House (PEIH)", "en": "Polish Energy Infrastructure House (PEIH)" },
+      "address": "Boulevard Saint-Michel 47, 1040 Bruxelles",
+      "interviews": ["peih-przyborowicz"],
+      "labelDir": "l"
+    },
+    {
+      "id": "ep",
+      "view": "brussels",
+      "lonlat": [4.37519, 50.83866],
+      "short": "Parlament Europejski",
+      "shortEn": "European Parliament",
+      "name": { "pl": "Parlament Europejski", "en": "European Parliament" },
+      "address": "Rue Wiertz 60, 1047 Bruxelles",
+      "interviews": ["kobosko-renew"],
+      "labelDir": "b"
+    },
+    {
+      "id": "eesc",
+      "view": "brussels",
+      "lonlat": [4.37727, 50.8406],
+      "short": "EKES",
+      "shortEn": "EESC",
+      "name": { "pl": "Europejski Komitet Ekonomiczno-Społeczny (EKES)", "en": "European Economic and Social Committee (EESC)" },
+      "address": "Rue Belliard 99-101, 1040 Bruxelles",
+      "note": { "pl": "NSZZ „Solidarność” w EKES", "en": "NSZZ “Solidarność” at the EESC" },
+      "interviews": ["solidarnosc-szymanski"],
+      "labelDir": "r"
+    },
+    {
+      "id": "pl-rep",
+      "view": "brussels",
+      "lonlat": [4.3851, 50.84373],
+      "short": "Przedstawicielstwo RP",
+      "shortEn": "Permanent Rep. of Poland",
+      "name": { "pl": "Stałe Przedstawicielstwo RP przy UE", "en": "Permanent Representation of Poland to the EU" },
+      "address": "Rue Stevin 139, 1000 Bruxelles",
+      "note": { "pl": "Network PL i PEPN", "en": "Network PL and PEPN" },
+      "interviews": ["tysiac-brakujacych-glosow"],
+      "labelDir": "t"
+    },
+    {
+      "id": "sgh",
+      "view": "warsaw",
+      "lonlat": [21.00949, 52.20914],
+      "short": "SGH",
+      "name": { "pl": "Szkoła Główna Handlowa (SGH)", "en": "Warsaw School of Economics (SGH)" },
+      "address": "al. Niepodległości 162, 02-554 Warszawa",
+      "note": { "pl": "Brak stałego biura w Brukseli", "en": "No permanent office in Brussels" },
+      "interviews": ["sgh-moleda-zdziech"],
+      "labelDir": "r"
+    },
+    {
+      "id": "ideas",
+      "view": "warsaw",
+      "lonlat": [21.01506, 52.24193],
+      "short": "IDEAS",
+      "name": { "pl": "Instytut Badawczy IDEAS", "en": "IDEAS Research Institute" },
+      "address": "Krakowskie Przedmieście 13, 00-071 Warszawa",
+      "note": { "pl": "Brak stałego biura w Brukseli", "en": "No permanent office in Brussels" },
+      "interviews": ["ideas-sankowski"],
+      "labelDir": "r"
+    }
+  ],
+  "landmarks": [
+    { "id": "berlaymont", "view": "brussels", "osm": 117777680, "kind": "institution", "dx": 30, "dy": 48, "anchor": "start", "label": { "pl": "Komisja Europejska", "en": "European Commission" } },
+    { "id": "europa", "view": "brussels", "osm": 235593434, "kind": "institution", "dx": -44, "dy": -26, "anchor": "middle", "label": { "pl": "Rada UE", "en": "Council of the EU" } },
+    { "id": "cinquantenaire", "view": "brussels", "lonlat": [4.39349, 50.84104], "kind": "park", "label": { "pl": "Park Jubileuszowy", "en": "Cinquantenaire Park" } },
+    { "id": "leopold", "view": "brussels", "lonlat": [4.37887, 50.83823], "kind": "park", "label": { "pl": "Park Leopolda", "en": "Parc Léopold" } },
+    { "id": "pkin", "view": "warsaw", "lonlat": [21.0058, 52.23177], "kind": "landmark", "label": { "pl": "Pałac Kultury i Nauki", "en": "Palace of Culture and Science" } }
+  ],
+  "institutionBuildings": [13550784, 117777680, 235593434, 236195168, 546817781]
+}

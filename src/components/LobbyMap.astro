@@ -1,0 +1,650 @@
+---
+import { Image } from "astro:assets";
+import { ArrowLeft, ArrowUpRight } from "@lucide/astro";
+import SectionHeading from "@/components/SectionHeading.astro";
+import mapData from "@/data/map-places.json";
+import views from "@/generated/map-views.json";
+import { getInterviews, interviewPath } from "@/lib/interviews";
+import type { Lang } from "@/i18n/ui";
+
+/**
+ * "Map of Polish lobbying": a flat, site-styled map (no tiles, no third-party scripts) that places every interview at the
+ * address of the organisation it is about. Europe -> city (Brussels EU Quarter, central Warsaw) -> pin -> interview.
+ * Basemaps and projected pin positions come from `npm run map:build` (scripts/build-map-geo.mjs).
+ */
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+
+const copy = {
+  pl: {
+    title: "Mapa polskiego lobbingu",
+    intro: "Gdzie pracują rozmówcy serii „Przebijanie brukselskiej bańki”. Wybierz miasto, potem pinezkę, żeby zobaczyć rozmowę.",
+    pick: "Wybierz miasto",
+    europe: "Europa",
+    backToEurope: "Cała mapa",
+    brussels: { name: "Bruksela", area: "Dzielnica Europejska", blurb: "Biura i hub polskiego biznesu kilka kroków od instytucji UE" },
+    warsaw: { name: "Warszawa", area: "Centrum", blurb: "Rozmówcy z Polski, bez stałego biura w Brukseli" },
+    hint: "Kliknij pinezkę",
+    seeInterview: "Zobacz rozmowę",
+    address: "Adres",
+    readMore: "Czytaj wywiad",
+    mapLabel: "Interaktywna mapa rozmówców",
+    one: "rozmowa",
+    few: "rozmowy",
+    many: "rozmów",
+    attribution: "Dane mapy",
+  },
+  en: {
+    title: "The map of Polish lobbying",
+    intro: "Where the guests of “Piercing the Brussels Bubble” work. Pick a city, then a pin, to see the interview.",
+    pick: "Pick a city",
+    europe: "Europe",
+    backToEurope: "Whole map",
+    brussels: { name: "Brussels", area: "EU Quarter", blurb: "Offices and hubs of Polish business steps from the EU institutions" },
+    warsaw: { name: "Warsaw", area: "Central Warsaw", blurb: "Guests based in Poland, with no permanent office in Brussels" },
+    hint: "Select a pin",
+    seeInterview: "See the interview",
+    address: "Address",
+    readMore: "Read the interview",
+    mapLabel: "Interactive map of interview guests",
+    one: "interview",
+    few: "interviews",
+    many: "interviews",
+    attribution: "Map data",
+  },
+}[lang];
+
+const count = (n: number) => {
+  if (lang === "en") return `${n} ${n === 1 ? copy.one : copy.many}`;
+  const word = n === 1 ? copy.one : n % 10 >= 2 && n % 10 <= 4 && !(n % 100 >= 12 && n % 100 <= 14) ? copy.few : copy.many;
+  return `${n} ${word}`;
+};
+
+// English pages use English transcripts when there are any, otherwise the Polish ones (same rule as the homepage).
+const dataLang: Lang = lang === "en" && (await getInterviews("en")).length ? "en" : "pl";
+const byId = new Map((await getInterviews(dataLang)).map((i) => [i.id, i]));
+
+const places = mapData.places
+  .map((p, index) => ({
+    ...p,
+    items: p.interviews.map((id) => byId.get(id)).filter((i): i is NonNullable<typeof i> => Boolean(i)),
+    note: (p as { note?: Record<Lang, string> }).note?.[lang],
+    short: (lang === "en" && (p as { shortEn?: string }).shortEn) || p.short,
+    index,
+  }))
+  .filter((p) => p.items.length > 0);
+
+const cityViews = ["brussels", "warsaw"] as const;
+const byView = Object.fromEntries(
+  cityViews.map((v) => {
+    const list = places.filter((p) => p.view === v).map((p, i) => ({ ...p, n: i + 1, xy: (views[v].places as Record<string, number[]>)[p.id] }));
+    return [v, list];
+  }),
+);
+const total = (v: (typeof cityViews)[number]) => byView[v].reduce((sum, p) => sum + p.items.length, 0);
+
+const pct = ([x, y]: number[], v: "europe" | (typeof cityViews)[number]) => `${((x / views[v].w) * 100).toFixed(2)}%`.concat(" ", `${((y / views[v].h) * 100).toFixed(2)}%`);
+
+// Pin label offsets by direction (SVG units; the viewBox is 1200 x 720).
+const LABEL = {
+  t: { x: 0, y: -33, anchor: "middle" },
+  b: { x: 0, y: 49, anchor: "middle" },
+  l: { x: -32, y: 8, anchor: "end" },
+  r: { x: 32, y: 8, anchor: "start" },
+} as const;
+
+const landmarks = (v: (typeof cityViews)[number]) =>
+  mapData.landmarks
+    .filter((l) => l.view === v)
+    .map((l) => ({ ...l, xy: (views[v].landmarks as Record<string, number[]>)[l.id], text: l.label[lang] }));
+---
+
+<section id="mapa" class="scroll-mt-4 px-5 pt-10 md:mx-10 md:px-0 md:pt-12" aria-labelledby="map-title">
+  <SectionHeading title={copy.title} id="map-title" />
+  <p class="-mt-2 mb-5 max-w-2xl text-[14.5px] leading-snug text-ink/70">{copy.intro}</p>
+
+  <div data-lobby-map data-view="europe" class="grid gap-4 lg:grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)]">
+    <!-- ===== Map stage ===== -->
+    <div class="relative overflow-hidden rounded-md bg-[#0d131a] shadow-[0_18px_40px_-26px_rgba(0,0,0,.6)]">
+      <div data-scroller class="map-scroll overflow-x-auto lg:overflow-visible" role="group" aria-label={copy.mapLabel}>
+        <div data-stage class="relative aspect-[5/3] min-w-[700px] lg:min-w-0">
+          <!-- Europe -->
+          <div data-pane="europe" data-active class="pane">
+            <img src="/map/europe.svg" alt="" width="1200" height="720" class="absolute inset-0 size-full select-none" draggable="false" />
+            <svg viewBox={`0 0 ${views.europe.w} ${views.europe.h}`} class="absolute inset-0 size-full" aria-label={copy.europe}>
+              <path d={views.europe.route} fill="none" stroke="#2a9bd8" stroke-opacity="0.55" stroke-width="2.2" stroke-dasharray="2 9" stroke-linecap="round"></path>
+              {(["brussels", "warsaw"] as const).map((v) => {
+                const [x, y] = (views.europe.hubs as Record<string, number[]>)[v];
+                return (
+                  <g class="hub" data-goto={v} data-origin={pct([x, y], "europe")} transform={`translate(${x} ${y})`} tabindex="0" role="button" aria-label={`${copy[v].name}: ${count(total(v))}`}>
+                    <circle class="hub-hit" r="56"></circle>
+                    <circle class="hub-pulse" r="30"></circle>
+                    <circle class="hub-dot" r="30"></circle>
+                    <text class="hub-count" y="10">{total(v)}</text>
+                    <text class="hub-label" y="68" text-anchor="middle">{copy[v].name}</text>
+                  </g>
+                );
+              })}
+            </svg>
+          </div>
+
+          <!-- City views -->
+          {cityViews.map((v) => (
+            <div data-pane={v} class="pane">
+              <img src={`/map/${v}.svg`} alt="" width="1200" height="720" loading="lazy" decoding="async" class="absolute inset-0 size-full select-none" draggable="false" />
+              <svg viewBox={`0 0 ${views[v].w} ${views[v].h}`} class="absolute inset-0 size-full" aria-label={copy[v].name}>
+                {landmarks(v).map((l) => (
+                  <text class={`lm lm-${l.kind}`} x={l.xy[0] + (l.dx ?? 0)} y={l.xy[1] + (l.dy ?? 0)} text-anchor={l.anchor ?? "middle"} aria-hidden="true">{l.text}</text>
+                ))}
+                {byView[v].map((p) => {
+                  const dir = LABEL[p.labelDir as keyof typeof LABEL];
+                  return (
+                    <g class="pin" data-pin={p.id} transform={`translate(${p.xy[0]} ${p.xy[1]})`} tabindex="0" role="button" aria-pressed="false" aria-label={`${p.n}. ${p.name[lang]} (${count(p.items.length)})`}>
+                      <circle class="pin-hit" r="38"></circle>
+                      <circle class="pin-pulse" r="21"></circle>
+                      <circle class="pin-ring" r="21"></circle>
+                      <circle class="pin-dot" r="16.5"></circle>
+                      <text class="pin-num" y="7.5">{p.n}</text>
+                      <text class="pin-label" x={dir.x} y={dir.y} text-anchor={dir.anchor} aria-hidden="true">{p.short}</text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Overlays (outside the scroller so they stay put on phones) -->
+      <div class="pointer-events-none absolute top-3 left-3 flex items-center gap-2 sm:top-4 sm:left-4">
+        <button type="button" data-goto="europe" class="back pointer-events-auto" hidden>
+          <ArrowLeft class="size-3.5" aria-hidden="true" /> {copy.backToEurope}
+        </button>
+        <p data-crumb class="kicker rounded-[3px] bg-ink/70 px-2 py-1 text-[11px] text-white/90 backdrop-blur-sm">
+          <span data-crumb-text>{copy.europe}</span>
+        </p>
+      </div>
+      <button type="button" data-sel-card hidden class="sel-card lg:!hidden">
+        <span data-sel-num class="grid size-6 shrink-0 place-items-center rounded-full bg-eu font-condensed text-[12.5px] font-bold text-white"></span>
+        <span data-sel-name class="min-w-0 flex-1 truncate text-left font-serif text-[15px] font-semibold"></span>
+        <span class="shrink-0 font-condensed text-[13px] font-bold text-eu">{copy.seeInterview} ↓</span>
+      </button>
+      <p class="pointer-events-none absolute right-3 bottom-2 text-[10.5px] text-white/40 sm:right-4">
+        {copy.attribution}: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="pointer-events-auto underline decoration-white/30 underline-offset-2 hover:text-white/70">© OpenStreetMap</a>, Natural Earth
+      </p>
+    </div>
+
+    <!-- ===== Side panel ===== -->
+    <div class="relative min-h-0">
+      <div class="panel-scroll rounded-md border border-ink/10 bg-white lg:absolute lg:inset-0 lg:overflow-y-auto">
+        <!-- Europe: pick a city -->
+        <div data-panel="europe" class="p-5">
+          <h3 class="kicker text-eu-deep">{copy.pick}</h3>
+          <ul class="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+            {(["brussels", "warsaw"] as const).map((v) => (
+              <li>
+                <button type="button" data-goto={v} class="group flex w-full items-start gap-4 py-4 text-left focus-visible:outline-none">
+                  <span class="mt-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-eu font-condensed text-[16px] font-bold text-white transition-colors group-hover:bg-eu-deep group-focus-visible:ring-3 group-focus-visible:ring-eu/50">{total(v)}</span>
+                  <span>
+                    <span class="block font-serif text-[22px] leading-tight font-semibold group-hover:text-eu-deep">{copy[v].name}</span>
+                    <span class="mt-0.5 block font-condensed text-[14px] text-ink/60">{count(total(v))} · {copy[v].area}</span>
+                    <span class="mt-1.5 block text-[14px] leading-snug text-ink/70">{copy[v].blurb}</span>
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- City panels -->
+        {cityViews.map((v) => (
+          <div data-panel={v} class="p-5" hidden>
+            <div class="flex items-baseline justify-between gap-3">
+              <h3 class="font-serif text-[22px] leading-tight font-semibold">{copy[v].name} <span class="font-condensed text-[14px] font-normal text-ink/55">· {copy[v].area}</span></h3>
+              <button type="button" data-goto="europe" class="back-inline">
+                <ArrowLeft class="size-3.5" aria-hidden="true" /> {copy.backToEurope}
+              </button>
+            </div>
+            <p class="mt-1 font-condensed text-[13.5px] text-ink/55">{copy.hint} · {count(total(v))}</p>
+            <ol class="mt-3 divide-y divide-ink/10 border-y border-ink/10">
+              {byView[v].map((p) => (
+                <li data-row={p.id} class="row">
+                  <button type="button" class="flex w-full items-start gap-3 py-3 text-left focus-visible:outline-none" aria-expanded="false" aria-controls={`row-${p.id}`}>
+                    <span class="row-num mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-ink font-condensed text-[12.5px] font-bold text-white">{p.n}</span>
+                    <span class="min-w-0">
+                      <span class="row-name block font-serif text-[16.5px] leading-snug font-semibold">{p.name[lang]}</span>
+                      <span class="block font-condensed text-[13px] text-ink/55">{p.address}</span>
+                    </span>
+                  </button>
+                  <div id={`row-${p.id}`} data-row-body hidden class="pb-4 pl-9">
+                    {p.note && <p class="mb-3 font-condensed text-[13px] text-eu-deep">{p.note}</p>}
+                    <ul class="space-y-3">
+                      {p.items.map((i) => (
+                        <li>
+                          <a href={interviewPath(dataLang, i.id)} class="group/i flex gap-3 focus-visible:outline-none">
+                            {i.photo ? (
+                              <Image src={i.photo} alt="" widths={[96, 192]} sizes="64px" class="size-16 shrink-0 rounded-sm bg-ink object-cover" />
+                            ) : i.photoUrl ? (
+                              <img src={i.photoUrl} alt="" loading="lazy" class="size-16 shrink-0 rounded-sm bg-ink object-cover" />
+                            ) : null}
+                            <span class="min-w-0">
+                              <span class="block font-serif text-[15.5px] leading-[1.25] font-semibold text-pretty group-hover/i:text-eu-deep group-focus-visible/i:underline">{i.short}</span>
+                              <span class="mt-1 flex items-center gap-1 font-condensed text-[13px] text-ink/65">
+                                {i.interviewee}
+                                <ArrowUpRight class="size-3.5 shrink-0 text-ink/40 transition-transform group-hover/i:-translate-y-0.5 group-hover/i:translate-x-0.5 group-hover/i:text-eu-deep" aria-hidden="true" />
+                              </span>
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* ---- view switching: Europe zooms toward the chosen city, the city map settles in ---- */
+  .pane {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.94);
+    transition:
+      opacity 0.45s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+      visibility 0s linear 0.45s;
+  }
+  .pane[data-active] {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .pane[data-pane="europe"] {
+    transform-origin: var(--origin, 50% 50%);
+  }
+  .pane[data-pane="europe"]:not([data-active]) {
+    transform: scale(1.7);
+  }
+  [data-lobby-map]:not([data-view="europe"]) .pane[data-pane="europe"] {
+    transform-origin: var(--origin, 50% 50%);
+  }
+
+  /* ---- pins ---- */
+  .pin,
+  .hub {
+    cursor: pointer;
+    outline: none;
+  }
+  .pin-hit,
+  .hub-hit {
+    fill: transparent;
+  }
+  .pin-ring {
+    fill: #0d131a;
+    stroke: #fff;
+    stroke-width: 2.6;
+    transition: stroke 0.2s;
+  }
+  .pin-dot {
+    fill: var(--eu);
+    transition: fill 0.2s;
+  }
+  .pin-num {
+    fill: #fff;
+    font-family: var(--font-condensed);
+    font-size: 20px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .pin-label {
+    fill: #fff;
+    font-family: var(--font-condensed);
+    font-size: 23px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: #0d131a;
+    stroke-width: 6px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .pin-pulse,
+  .hub-pulse {
+    fill: none;
+    stroke: var(--eu);
+    stroke-width: 2;
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+    pointer-events: none;
+  }
+  .pin.is-active .pin-ring,
+  .pin.is-hover .pin-ring {
+    stroke: var(--eu);
+  }
+  .pin.is-active .pin-dot {
+    fill: #fff;
+  }
+  .pin.is-active .pin-num {
+    fill: var(--ink);
+  }
+  .pin.is-active .pin-pulse,
+  .hub .hub-pulse {
+    animation: pulse 2.4s ease-out infinite;
+  }
+  .pin:focus-visible .pin-ring,
+  .hub:focus-visible .hub-dot {
+    stroke: var(--eu);
+    stroke-width: 4;
+  }
+
+  .hub-dot {
+    fill: var(--eu);
+    stroke: #fff;
+    stroke-width: 2.5;
+    transition: fill 0.2s;
+  }
+  .hub:hover .hub-dot,
+  .hub:focus-visible .hub-dot {
+    fill: #1f86c4;
+  }
+  .hub-count {
+    fill: #fff;
+    font-family: var(--font-condensed);
+    font-size: 29px;
+    font-weight: 700;
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  .hub-label {
+    fill: #fff;
+    font-family: var(--font-serif);
+    font-size: 36px;
+    font-weight: 600;
+    paint-order: stroke;
+    stroke: #0d131a;
+    stroke-width: 8px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .lm {
+    fill: #fff;
+    fill-opacity: 0.42;
+    font-family: var(--font-condensed);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    paint-order: stroke;
+    stroke: #0d131a;
+    stroke-width: 5px;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .lm-institution {
+    fill: var(--eu);
+    fill-opacity: 0.95;
+  }
+
+  @keyframes pulse {
+    0% {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(2.1);
+    }
+  }
+
+  /* ---- chrome ---- */
+  .back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    height: 1.75rem;
+    padding: 0 0.6rem;
+    border-radius: 3px;
+    background: var(--eu);
+    color: #fff;
+    font-family: var(--font-condensed);
+    font-size: 12.5px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: background 0.2s;
+  }
+  .back:hover {
+    background: #1f86c4;
+  }
+  .back[hidden] {
+    display: none;
+  }
+  .sel-card {
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 1.6rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.55rem 0.7rem;
+    border-radius: 6px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+  }
+  .sel-card[hidden] {
+    display: none;
+  }
+  .back-inline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-shrink: 0;
+    font-family: var(--font-condensed);
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+  .back-inline:hover {
+    color: var(--eu-deep);
+  }
+  .row.is-active,
+  .row.is-hover {
+    background: color-mix(in oklab, var(--eu) 7%, white);
+  }
+  .row.is-active .row-num,
+  .row.is-hover .row-num {
+    background: var(--eu);
+  }
+  .row.is-active .row-name {
+    color: var(--eu-deep);
+  }
+  .row > button:focus-visible {
+    box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--eu) 60%, transparent);
+  }
+
+  /* On phones the map is wider than the screen and scrolls sideways; labels stay off until a pin is picked. */
+  @media (max-width: 1023px) {
+    .map-scroll {
+      scrollbar-width: none;
+    }
+    .map-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  @media (max-width: 639px) {
+    /* the back button already says where you are */
+    [data-lobby-map]:not([data-view="europe"]) [data-crumb] {
+      display: none;
+    }
+  }
+  @media (max-width: 767px) {
+    .pin-label {
+      display: none;
+    }
+    .pin.is-active .pin-label {
+      display: block;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pane {
+      transition: opacity 0.2s ease;
+      transform: none !important;
+    }
+    .pin.is-active .pin-pulse,
+    .hub .hub-pulse {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-lobby-map]");
+
+  if (root) {
+    const panes = [...root.querySelectorAll<HTMLElement>("[data-pane]")];
+    const panels = [...root.querySelectorAll<HTMLElement>("[data-panel]")];
+    const pins = [...root.querySelectorAll<SVGElement>("[data-pin]")];
+    const rows = [...root.querySelectorAll<HTMLElement>("[data-row]")];
+    const scroller = root.querySelector<HTMLElement>("[data-scroller]")!;
+    const stage = root.querySelector<HTMLElement>("[data-stage]")!;
+    const backBtn = root.querySelector<HTMLElement>("button.back")!;
+    const crumb = root.querySelector<HTMLElement>("[data-crumb-text]")!;
+    const panelScroll = root.querySelector<HTMLElement>(".panel-scroll")!;
+    const card = root.querySelector<HTMLElement>("[data-sel-card]")!;
+    const desktop = matchMedia("(min-width: 1024px)");
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    const labels: Record<string, string> = {};
+    root.querySelectorAll<HTMLElement>("[data-panel] h3").forEach((h) => {
+      const name = h.closest<HTMLElement>("[data-panel]")!.dataset.panel!;
+      if (name !== "europe") labels[name] = h.textContent!.replace(/\s+/g, " ").trim();
+    });
+    const europeLabel = crumb.textContent!;
+
+    let view = "europe";
+    let active: string | null = null;
+
+    const centerOn = (xPct: number, smooth = true) => {
+      if (scroller.scrollWidth <= scroller.clientWidth) return;
+      scroller.scrollTo({ left: (xPct / 100) * stage.offsetWidth - scroller.clientWidth / 2, behavior: smooth && !reduced.matches ? "smooth" : "auto" });
+    };
+
+    function setPlace(id: string | null, { reveal = true } = {}) {
+      active = id;
+      for (const pin of pins) {
+        const on = pin.dataset.pin === id;
+        pin.classList.toggle("is-active", on);
+        pin.setAttribute("aria-pressed", String(on));
+      }
+      for (const row of rows) {
+        const on = row.dataset.row === id;
+        row.classList.toggle("is-active", on);
+        row.querySelector("button")!.setAttribute("aria-expanded", String(on));
+        row.querySelector<HTMLElement>("[data-row-body]")!.hidden = !on;
+      }
+      const row = id ? rows.find((r) => r.dataset.row === id)! : null;
+      card.hidden = !row;
+      if (row) {
+        card.querySelector("[data-sel-num]")!.textContent = row.querySelector(".row-num")!.textContent;
+        card.querySelector("[data-sel-name]")!.textContent = row.querySelector(".row-name")!.textContent;
+      }
+      if (row && reveal) {
+        // Wide layout: the side panel scrolls to the row. Phones: the page stays put (the card over the map offers a jump).
+        if (desktop.matches) panelScroll.scrollTo({ top: row.offsetTop - 12, behavior: reduced.matches ? "auto" : "smooth" });
+        const pin = pins.find((p) => p.dataset.pin === id);
+        const m = pin?.getAttribute("transform")?.match(/translate\(([\d.]+)/);
+        if (m) centerOn((parseFloat(m[1]) / 1200) * 100);
+      }
+    }
+
+    function setView(next: string, origin?: string) {
+      if (origin) root!.style.setProperty("--origin", origin);
+      view = next;
+      root!.dataset.view = next;
+      for (const pane of panes) {
+        const on = pane.dataset.pane === next;
+        pane.toggleAttribute("data-active", on);
+        pane.toggleAttribute("inert", !on);
+        pane.setAttribute("aria-hidden", String(!on));
+      }
+      for (const panel of panels) panel.hidden = panel.dataset.panel !== next;
+      backBtn.hidden = next === "europe";
+      crumb.textContent = next === "europe" ? europeLabel : `${europeLabel} › ${labels[next]}`;
+      setPlace(null);
+      requestAnimationFrame(() => centerOn(50));
+    }
+
+    // Phones: start with the middle of the map in view (again on load, once styles and images have settled).
+    centerOn(50, false);
+    addEventListener("load", () => view === "europe" && centerOn(50, false), { once: true });
+
+    // initial inert state for the hidden panes
+    for (const pane of panes) {
+      if (pane.dataset.pane !== "europe") {
+        pane.setAttribute("inert", "");
+        pane.setAttribute("aria-hidden", "true");
+      }
+    }
+
+    root.addEventListener("click", (e) => {
+      const target = e.target as Element;
+      const go = target.closest<HTMLElement | SVGElement>("[data-goto]");
+      if (go) {
+        setView(go.getAttribute("data-goto")!, (go as HTMLElement).dataset.origin ?? (go as SVGElement).getAttribute("data-origin") ?? undefined);
+        return;
+      }
+      const pin = target.closest<SVGElement>("[data-pin]");
+      if (pin) {
+        setPlace(active === pin.dataset.pin ? null : pin.dataset.pin!);
+        return;
+      }
+      const rowBtn = target.closest("[data-row] > button");
+      if (rowBtn) {
+        const id = rowBtn.closest<HTMLElement>("[data-row]")!.dataset.row!;
+        setPlace(active === id ? null : id, { reveal: false });
+        return;
+      }
+      if (target.closest("[data-sel-card]")) {
+        rows.find((r) => r.dataset.row === active)?.scrollIntoView({ block: "start", behavior: reduced.matches ? "auto" : "smooth" });
+      }
+    });
+
+    root.addEventListener("keydown", (e) => {
+      const target = e.target as Element;
+      if ((e.key === "Enter" || e.key === " ") && target.matches("[data-pin], [data-goto]")) {
+        e.preventDefault();
+        (target as unknown as HTMLElement).dispatchEvent(new MouseEvent("click", { bubbles: true }));
+      }
+      if (e.key === "Escape") {
+        if (active) setPlace(null);
+        else if (view !== "europe") setView("europe");
+      }
+    });
+
+    // hover links the pin on the map with its row in the panel
+    const hover = (id: string | undefined, on: boolean) => {
+      if (!id) return;
+      pins.find((p) => p.dataset.pin === id)?.classList.toggle("is-hover", on);
+      rows.find((r) => r.dataset.row === id)?.classList.toggle("is-hover", on);
+    };
+    for (const type of ["mouseover", "mouseout"] as const) {
+      root.addEventListener(type, (e) => {
+        const el = (e.target as Element).closest<HTMLElement | SVGElement>("[data-pin], [data-row]");
+        if (!el) return;
+        hover(el.getAttribute("data-pin") ?? el.getAttribute("data-row") ?? undefined, type === "mouseover");
+      });
+    }
+  }
+</script>

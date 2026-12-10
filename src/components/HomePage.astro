@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Play } from "@lucide/astro";
 import Base from "@/layouts/Base.astro";
 import SectionHeading from "@/components/SectionHeading.astro";
 import InterviewCard from "@/components/InterviewCard.astro";
+import LobbyMap from "@/components/LobbyMap.astro";
 import NewsletterForm from "@/components/NewsletterForm";
 import MobileNav from "@/components/MobileNav";
 import { ui, languages, formatDate, type Lang } from "@/i18n/ui";
@@ -168,6 +169,9 @@ const nlProps = {
           </a>
         </div>
       </section>
+
+      <!-- ===== Map of Polish lobbying ===== -->
+      <LobbyMap lang={lang} />
 
       <!-- ===== Moderation & collaboration ===== -->
       <section id="wspolpraca" class="scroll-mt-4 px-5 pt-10 md:mx-10 md:px-0 md:pt-12" aria-labelledby="collab-title">

@@ -26,6 +26,9 @@ pnpm-debug.log*
 # newsletter dry-run output
 newsletter-preview/
 
+# OpenStreetMap extracts downloaded by scripts/build-map-geo.mjs
+.cache/
+
 # Cloudflare local dev secrets / state
 .dev.vars
 .wrangler/

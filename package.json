@@ -9,6 +9,7 @@
     "dev": "astro dev",
     "build": "node --env-file-if-exists=.env scripts/build-rag-index.mjs && node scripts/build-graph.mjs && astro build",
     "graph:build": "node scripts/build-graph.mjs",
+    "map:build": "node scripts/build-map-geo.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "rag:index": "node --env-file-if-exists=.env scripts/build-rag-index.mjs",
@@ -45,6 +46,9 @@
   },
   "devDependencies": {
     "d3-force": "^3.0.1",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2",
     "yaml": "^2.9.1"
   }
 }
