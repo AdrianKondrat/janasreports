@@ -70,6 +70,17 @@
       "labelDir": "b"
     },
     {
+      "id": "polsca",
+      "view": "brussels",
+      "lonlat": [4.3704, 50.83697],
+      "short": "PolSCA",
+      "name": { "pl": "Biuro Promocji Nauki PolSCA (PAN)", "en": "Polish Science Contact Agency (PolSCA)" },
+      "address": "Rue du Trône 98, 1050 Bruxelles",
+      "note": { "pl": "Od lutego przenosi się do budynku BSP", "en": "Moving into the BSP building from February" },
+      "interviews": ["polsca-poprawka"],
+      "labelDir": "b"
+    },
+    {
       "id": "fpp",
       "view": "brussels",
       "lonlat": [4.39955, 50.83814],
