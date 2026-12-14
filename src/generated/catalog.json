@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04T14:51:49.733Z",
+  "generated": "2026-12-14T14:01:33.779Z",
   "items": [
     {
       "id": "allegro-mazur",
@@ -314,6 +314,41 @@
       "urls": {
         "pl": "https://janasreports.eu/wywiady/piu-bigaj/",
         "en": "https://janasreports.eu/en/interviews/piu-bigaj/"
+      }
+    },
+    {
+      "id": "polsca-poprawka",
+      "type": "interview",
+      "interviewee": "Dr Tomasz Poprawka",
+      "organization": "PolSCA, Polska Akademia Nauk",
+      "date": "2026-12-14",
+      "categories": [
+        "eu-institutions",
+        "lobbying"
+      ],
+      "tags": [
+        "Horyzont Europa",
+        "Horizon Europe",
+        "ERC",
+        "MSCA",
+        "PAN",
+        "FP10"
+      ],
+      "langs": [
+        "pl",
+        "en"
+      ],
+      "titles": {
+        "pl": "Dr Tomasz Poprawka, PolSCA: „Czasami laureaci europejskich grantów naukowych byli uznawani raczej za obciążenie niż atut”",
+        "en": "Dr Tomasz Poprawka, PolSCA: “At times, laureates of European research grants were seen as a burden rather than an asset”"
+      },
+      "summaries": {
+        "pl": "Polska wciąż wpłaca do unijnego budżetu na badania więcej niż z niego wyciąga, a Europa Środkowo-Wschodnia uzyskuje zaledwie 5% najważniejszych europejskich grantów naukowych.",
+        "en": "Poland still contributes more to the EU research budget than it gets back, while Central and Eastern Europe secures just 5% of Europe's most prestigious research grants."
+      },
+      "urls": {
+        "pl": "https://janasreports.eu/wywiady/polsca-poprawka/",
+        "en": "https://janasreports.eu/en/interviews/polsca-poprawka/"
       }
     },
     {
